@@ -95,9 +95,21 @@ const es = {
       skip: "Saltar la galería",
     },
     food: {
-      line1: "Gastronomía",
-      line2: "en Buenos Aires",
-      text: "Platos para la carta y las redes de un bar: luz cálida, texturas y materiales que cuentan de dónde viene la comida.",
+      title: "Gastronomía",
+      text: "Platos para la carta y las redes: luz cálida, texturas y materiales que cuentan de dónde viene la comida.",
+      indexLabel: "Lugares",
+      places: {
+        "el-muro": {
+          name: "El Muro",
+          place: "El Chaltén",
+          text: "Cocina de montaña al pie de la cordillera: el cordero en la cruz del patio, el locro y el bife, para su carta y su sitio.",
+        },
+        "bar-buenos-aires": {
+          name: "Un bar venezolano",
+          place: "Buenos Aires",
+          text: "Arepas, tequeños y caraotas sobre hoja de plátano, para la carta y las redes del bar.",
+        },
+      },
     },
     huemul: {
       line1: "Vuelta al Huemul,",
@@ -239,6 +251,10 @@ const es = {
     "tequenos-plato": "Tequeños recién fritos",
     "arepa-carne": "Arepa de carne mechada con tomate",
     "ensalada-cuencos": "Ensalada de queso y hierbas en cuencos",
+    "el-muro-cordero-cruz": "Cordero en la cruz sobre las brasas, en el patio de El Muro, con el cerro detrás",
+    "el-muro-bife": "Bife de chorizo con papas al horno, salsa criolla y una copa de tinto",
+    "el-muro-lasagna": "Lasagna gratinada en su fuente, recién salida del horno",
+    "el-muro-locro": "Locro en cazuela de barro, con maíz y pimentón",
     "refugio-mates-cartas": "Mates y cartas en el refugio",
     "nevada-refugio-bn": "Nevada junto al refugio",
     "torre-bn-nubes": "Agujas del Torre entre nubes",
@@ -364,9 +380,21 @@ const en: Dict = {
       skip: "Skip the gallery",
     },
     food: {
-      line1: "Food",
-      line2: "in Buenos Aires",
-      text: "Dishes for a bar's menu and social media: warm light, textures and props that tell where the food comes from.",
+      title: "Food",
+      text: "Dishes for menus and social media: warm light, textures and props that tell where the food comes from.",
+      indexLabel: "Places",
+      places: {
+        "el-muro": {
+          name: "El Muro",
+          place: "El Chaltén",
+          text: "Mountain cooking at the foot of the Andes: lamb on the cross in the courtyard, locro and steak, for their menu and website.",
+        },
+        "bar-buenos-aires": {
+          name: "A Venezuelan bar",
+          place: "Buenos Aires",
+          text: "Arepas, tequeños and black beans on banana leaf, for the bar's menu and social media.",
+        },
+      },
     },
     huemul: {
       line1: "Huemul Circuit,",
@@ -506,6 +534,10 @@ const en: Dict = {
     "tequenos-plato": "Freshly fried tequeños",
     "arepa-carne": "Arepa with shredded beef and tomato",
     "ensalada-cuencos": "Cheese and herb salad in bowls",
+    "el-muro-cordero-cruz": "Lamb on the cross over the embers in El Muro's courtyard, with the mountain behind",
+    "el-muro-bife": "Sirloin steak with roast potatoes, salsa criolla and a glass of red",
+    "el-muro-lasagna": "Baked lasagna in its dish, fresh from the oven",
+    "el-muro-locro": "Locro in a clay bowl, with corn and paprika",
     "refugio-mates-cartas": "Mate and cards in the refugio",
     "nevada-refugio-bn": "Snowfall by the refugio",
     "torre-bn-nubes": "The Torre spires in the clouds",

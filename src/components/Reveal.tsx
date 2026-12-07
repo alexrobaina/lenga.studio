@@ -54,7 +54,7 @@ export function Title({
   id?: string;
   eyebrow?: string;
   line1: string;
-  line2: string;
+  line2?: string;
   light?: boolean;
   center?: boolean;
   accent?: boolean;
@@ -84,8 +84,13 @@ export function Title({
         </motion.p>
       )}
       <H id={id} className="display h2">
-        {line(line1, 0)}{" "}
-        {line(line2, 1, accent ? "accent" : undefined)}
+        {line(line1, 0)}
+        {line2 && (
+          <>
+            {" "}
+            {line(line2, 1, accent ? "accent" : undefined)}
+          </>
+        )}
       </H>
     </motion.div>
   );

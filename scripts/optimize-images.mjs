@@ -51,6 +51,12 @@ const PHOTOS = [
   "gastronomia/tequenos-plato",
   "gastronomia/arepa-carne",
   "gastronomia/ensalada-cuencos",
+  // El Muro, El Chaltén (season 2026–27). Originals: ~/Desktop/el muro/el muro fotos
+  // (H24A5470, el_muro-070, el_muro-103, el_muro-221).
+  "gastronomia/el-muro-cordero-cruz",
+  "gastronomia/el-muro-bife",
+  "gastronomia/el-muro-lasagna",
+  "gastronomia/el-muro-locro",
 ];
 
 // Team portraits (optional): 04-fotos/todas/equipo/alex.jpg and agostina.jpg (also .jpeg, .png, .webp).

@@ -351,6 +351,50 @@
     ],
     "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoYAAkAPu1iqU2ppaOiMAgBMB2JQBOmUABfmRJraP34dRgA/t7dj3tnVESgAtIWGA6GKfJuZNDuV9Hye66Zbts18AAAAA=="
   },
+  "el-muro-cordero-cruz": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoYABAALrV2u12jqampiYC0SygE6AEyIdrXCmPKrO8zygAA/u7CQAMyUntbsb2/T2crcOSuKa8PFgINDMnEEO78AhSyyA6zfJ3hw3r9Fi9rNT2MAAA="
+  },
+  "el-muro-bife": {
+    "width": 1280,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ],
+    "blur": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADQBwCdASoYACQAPulcpE2pJSMiNVgMASAdCWwArDKEgCyBLDsDIBzdbJC6KRMtymMEDUsZ2kwIffWme3gzlV5vhAPXpBsA8AD+3pThvjvBiRfTXubHc0PeChbj3jrvFlq4U5F/xNpRMSKk2M2NLRDCvV+LEp+PeoaRYjH5I47KjKp+O6pskiM/RrHaL+O4OlHP83m9G3wCewxRkhsFoViC1yp4dfOmuz2qW3SIznYqJWQ9f52WqEglKlEE418wfv09Bh4k47Mr22B1TMHFcGdd8KemY+oAAAA="
+  },
+  "el-muro-lasagna": {
+    "width": 1280,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ],
+    "blur": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAQBwCdASoYACQAPuVip02pJaOiNVgIASAciWYAnTKDPCVH6ONo3rbL1msGUrHrI1YzrLg9UBFUK3v1LyD7m1sToAD+6+KmsVQByb91eNU4BgkMMLjPzKa7TPkbGgy/zpt/4PV+/P5dkkEZQxbXG2BjLZsqM448lyn5X5+JGZlh32s23LlcdGM9LrB4tctyx4RtUd3Zwd30utbGNMwvQlu3X66i6cZD1j9yBx4tBD1Nk/rmwePS2uGtPVT/9lECefG/3w+iyRuJAAAA"
+  },
+  "el-muro-locro": {
+    "width": 1280,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1280
+    ],
+    "blur": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAQBwCdASoYACQAPu1iqU4ppaOiMBVdUTAdiWoAnTlBUz4u0BQD6ycnalpXoKas7kIxPVUamdH/LKJ786QSq/NEAAD+VGfuRs38xtO9qm+xZAD33ETwuLsZOz8XnQED4or93kPbw8ngK8tHtJSNIm4BCEICs2ahwKRRGD6hVQjAgJgAHDru3zGA3o95rIn3Gp4y3HT37CYK0/BZja/hlNW9O78fzlj6weXM1jBhQUyNkHiSoyPPxq97vAYdhQxOUAzMg1zAAAA="
+  },
   "alex": {
     "width": 960,
     "height": 1200,
