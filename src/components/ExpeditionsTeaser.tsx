@@ -19,7 +19,7 @@ export default function ExpeditionsTeaser({ t }: { t: Dict }) {
     <section ref={ref} className={`xt ${inView ? "is-in" : ""}`} aria-labelledby="xt-title">
       {/* Torn-paper edges, as in "Cómo trabajamos": the photo enters and leaves the cream paper. */}
       <svg className="paper-edge paper-edge--top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
-        <path filter="url(#torn)" d="M0 0 H1440 V14 L1330 24 L1210 12 L1090 26 L960 14 L840 28 L720 16 L600 27 L470 13 L350 25 L230 15 L110 26 L0 16 Z" fill="var(--crema)" />
+        <path filter="url(#torn)" d="M0 0 H1440 V14 L1330 24 L1210 12 L1090 26 L960 14 L840 28 L720 16 L600 27 L470 13 L350 25 L230 15 L110 26 L0 16 Z" fill="var(--cream)" />
       </svg>
       <figure className="xt-photo">
         {/* Canvas with the photo's aspect ratio: the line matches the ridge at any crop. */}
@@ -42,7 +42,7 @@ export default function ExpeditionsTeaser({ t }: { t: Dict }) {
         </a>
       </div>
       <svg className="paper-edge paper-edge--bottom" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
-        <path filter="url(#torn)" d="M0 40 H1440 V24 L1320 14 L1200 27 L1080 15 L950 28 L830 13 L700 25 L580 14 L450 27 L330 15 L200 26 L90 14 L0 24 Z" fill="var(--crema)" />
+        <path filter="url(#torn)" d="M0 40 H1440 V24 L1320 14 L1200 27 L1080 15 L950 28 L830 13 L700 25 L580 14 L450 27 L330 15 L200 26 L90 14 L0 24 Z" fill="var(--cream)" />
       </svg>
     </section>
   );

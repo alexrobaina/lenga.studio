@@ -13,7 +13,7 @@ import sharp from "sharp";
 import WatercolorDefs from "../src/components/WatercolorDefs";
 import * as fitz from "../src/components/scenes/fitzroy";
 import * as night from "../src/components/scenes/night";
-import * as refugio from "../src/components/scenes/refugio";
+import * as refuge from "../src/components/scenes/refuge";
 import { RidgeScene } from "../src/components/scenes/ridge";
 import { Blot } from "../src/components/scenes/blots";
 
@@ -32,6 +32,7 @@ const HERO = { w: 1600, h: 1000, scale: 1.6, out: 2400, mobile: { x: 410, w: 780
 const NIGHT = { w: 1600, h: 900, scale: 1.6, out: 2400, mobile: { x: 450, w: 700, out: 1050 } };
 const STRIP = { w: 1440, h: 360, scale: 2, out: 2400 };
 
+// Each `id` is also the output file name in public/art/ (a published URL), so ids like "refugio-back" stay as they are.
 const SPECS: Spec[] = [
   { id: "hero-sky-dawn", el: <fitz.SkyDawn />, ...HERO, opaque: true },
   { id: "hero-sky-day", el: <fitz.SkyDay />, ...HERO, opaque: true },
@@ -50,9 +51,9 @@ const SPECS: Spec[] = [
   { id: "night-glacier", el: <night.Glacier />, ...NIGHT },
   { id: "night-front", el: <night.NightFront />, ...NIGHT },
   { id: "ridge", el: <RidgeScene />, w: 800, h: 640, scale: 2, out: 1600, opaque: true },
-  { id: "refugio-back", el: <refugio.RefugioBack />, ...STRIP, mobile: { x: 420, w: 600, out: 1200 } },
-  { id: "refugio-mid", el: <refugio.RefugioMid />, ...STRIP, mobile: { x: 420, w: 600, out: 1200 } },
-  { id: "refugio-front", el: <refugio.RefugioFront />, ...STRIP, mobile: { x: 420, w: 600, out: 1200 } },
+  { id: "refugio-back", el: <refuge.RefugeBack />, ...STRIP, mobile: { x: 420, w: 600, out: 1200 } },
+  { id: "refugio-mid", el: <refuge.RefugeMid />, ...STRIP, mobile: { x: 420, w: 600, out: 1200 } },
+  { id: "refugio-front", el: <refuge.RefugeFront />, ...STRIP, mobile: { x: 420, w: 600, out: 1200 } },
   { id: "bleed", el: <BleedBlot />, w: 600, h: 600, scale: 1, out: 600 },
   ...[0, 1, 2, 3, 4, 5].map((i) => ({ id: `blot-${i}`, el: <Blot i={i} />, w: 140, h: 140, scale: 2, out: 280 })),
 ];

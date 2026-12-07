@@ -189,9 +189,9 @@ function CaseStudy({ c, t }: { c: Case; t: Dict }) {
 
 export default function Cases({ t }: { t: Dict }) {
   return (
-    <section id="clientes" className="cases" aria-labelledby="clientes-title">
+    <section id="clientes" className="cases" aria-labelledby="cases-title">
       <div className="cases-head wrap">
-        <Title id="clientes-title" line1={t.cases.line1} line2={t.cases.line2} />
+        <Title id="cases-title" line1={t.cases.line1} line2={t.cases.line2} />
         <Reveal>
           <p className="lead">{t.cases.text}</p>
         </Reveal>

@@ -65,13 +65,13 @@ export default function About({ t, text = t.about.text }: { t: Dict; text?: stri
             <defs>
               <path id="stamp-circle" d="M120 120 m-92 0 a92 92 0 1 1 184 0 a92 92 0 1 1 -184 0" />
             </defs>
-            <circle cx="120" cy="120" r="112" fill="var(--crema)" stroke="var(--bosque)" strokeWidth="2" />
+            <circle cx="120" cy="120" r="112" fill="var(--cream)" stroke="var(--forest)" strokeWidth="2" />
             <g transform="translate(64 92) scale(0.47)">
-              <path d="M8 84 H78 C89 84 95 80 99 73 L113 41 L121.5 14 L129.5 45 L138.5 27 L146 55 L152 62 L157 71 L168 84 H232" stroke="var(--bosque)" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M8 84 H78 C89 84 95 80 99 73 L113 41 L121.5 14 L129.5 45 L138.5 27 L146 55 L152 62 L157 71 L168 84 H232" stroke="var(--forest)" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
               <circle cx="198" cy="30" r="10" fill="var(--lenga)" />
             </g>
             <g className="ring">
-              <text fontFamily="var(--font-sans)" fontSize="13" fontWeight="600" letterSpacing="5.4" fill="var(--bosque)">
+              <text fontFamily="var(--font-sans)" fontSize="13" fontWeight="600" letterSpacing="5.4" fill="var(--forest)">
                 <textPath href="#stamp-circle">LENGA STUDIO · EL CHALTÉN · PATAGONIA ·</textPath>
               </text>
             </g>

@@ -98,7 +98,7 @@ function Chalten({ t, copy, ids, skipTo, open }: { t: Dict; copy: StripCopy; ids
           ))}
           <div className="chalten-end" aria-hidden="true">
             <svg viewBox="0 0 240 110" fill="none">
-              <path d="M8 84 H78 C89 84 95 80 99 73 L113 41 L121.5 14 L129.5 45 L138.5 27 L146 55 L152 62 L157 71 L168 84 H232" stroke="var(--bosque)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M8 84 H78 C89 84 95 80 99 73 L113 41 L121.5 14 L129.5 45 L138.5 27 L146 55 L152 62 L157 71 L168 84 H232" stroke="var(--forest)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               <circle cx="198" cy="30" r="5.5" fill="var(--lenga)" />
             </svg>
           </div>

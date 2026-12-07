@@ -8,7 +8,7 @@ import { rng, round } from "@/lib/rng";
 import { Reveal, Title } from "./Reveal";
 import Art from "./Art";
 import Picture, { hasPhoto } from "./Picture";
-import { CHIMNEY, WINDOW } from "./scenes/refugio";
+import { CHIMNEY, WINDOW } from "./scenes/refuge";
 import { useReduceMotion } from "@/lib/reducedMotion";
 
 const r = rng(77);
@@ -78,7 +78,7 @@ export default function Contact({ t, copy = t.contact, message }: { t: Dict; cop
         </Reveal>
       </div>
 
-      <div ref={ref} className="refugio" role="img" aria-label={t.contact.illustrationLabel}>
+      <div ref={ref} className="refuge" role="img" aria-label={t.contact.illustrationLabel}>
         <div className="snow" aria-hidden="true">
           {FLAKES.map((f, i) => (
             <span
@@ -94,13 +94,13 @@ export default function Contact({ t, copy = t.contact, message }: { t: Dict; cop
             />
           ))}
         </div>
-        <motion.div className="refugio-layer" style={{ y: reduce ? 0 : yBack }}>
+        <motion.div className="refuge-layer" style={{ y: reduce ? 0 : yBack }}>
           <Art id="refugio-back" />
         </motion.div>
-        <motion.div className="refugio-layer" style={{ y: reduce ? 0 : yMid }}>
+        <motion.div className="refuge-layer" style={{ y: reduce ? 0 : yMid }}>
           <Art id="refugio-mid" />
           {/* Smoke and window light: the only live parts, aligned with the painted mountain hut. */}
-          <svg className="refugio-live" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <svg className="refuge-live" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             <defs>
               <radialGradient id="window-glow">
                 <stop offset="0" stopColor="#F6C27A" stopOpacity="0.55" />
@@ -115,7 +115,7 @@ export default function Contact({ t, copy = t.contact, message }: { t: Dict; cop
             </g>
           </svg>
         </motion.div>
-        <div className="refugio-layer">
+        <div className="refuge-layer">
           <Art id="refugio-front" />
         </div>
       </div>

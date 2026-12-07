@@ -43,14 +43,14 @@ const es = {
     note: "Armamos el presupuesto según tu negocio. Escribinos y te respondemos el mismo día.",
     items: [
       {
-        key: "mesas",
+        key: "tables",
         title: "Llenar mesas",
         for: "Restaurantes, cafés y cervecerías",
         includes: ["Sesión de fotos de platos y del lugar", "Carta en español e inglés, con fotos", "Contenido para un mes de Instagram"],
         message: "Hola Lenga Studio, me interesa el paquete «Llenar mesas» para mi local.",
       },
       {
-        key: "camas",
+        key: "beds",
         title: "Vender más noches",
         for: "Hosterías, cabañas y hostels",
         includes: ["Fotos de habitaciones, vistas y espacios", "Listas para Booking, Airbnb y Google", "Web con reserva directa, sin comisión (opcional)"],
@@ -64,7 +64,7 @@ const es = {
         message: "Hola Lenga Studio, me interesa el paquete «Que te encuentren» (web) para mi negocio.",
       },
       {
-        key: "temporada",
+        key: "season",
         title: "Instagram toda la temporada",
         for: "De octubre a abril",
         includes: ["Una sesión de fotos por mes", "Posts, reels e historias en español e inglés", "Publicación y reporte mensual"],
@@ -312,14 +312,14 @@ const en: Dict = {
     note: "We quote according to your business. Message us and we'll reply the same day.",
     items: [
       {
-        key: "mesas",
+        key: "tables",
         title: "Fill your tables",
         for: "Restaurants, cafés and breweries",
         includes: ["Photo shoot of your dishes and space", "Menu in Spanish and English, with photos", "Content for a month of Instagram"],
         message: "Hi Lenga Studio, I'm interested in the “Fill your tables” package for my place.",
       },
       {
-        key: "camas",
+        key: "beds",
         title: "Sell more nights",
         for: "Lodges, cabins and hostels",
         includes: ["Photos of rooms, views and common areas", "Ready for Booking, Airbnb and Google", "Website with direct, commission-free booking (optional)"],
@@ -333,7 +333,7 @@ const en: Dict = {
         message: "Hi Lenga Studio, I'm interested in the “Get found” (website) package for my business.",
       },
       {
-        key: "temporada",
+        key: "season",
         title: "Instagram all season",
         for: "October to April",
         includes: ["One photo shoot per month", "Posts, reels and stories in Spanish and English", "Publishing and a monthly report"],

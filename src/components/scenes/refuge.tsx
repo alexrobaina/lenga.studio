@@ -80,7 +80,7 @@ const MASSIF =
 const MASSIF_SNOW =
   "M520 690 L590 650 L640 660 L700 646 L756 616 L800 646 L858 614 L920 644 L996 606 L1050 576 L1110 604 L1060 642 L984 664 L904 684 L824 674 L744 694 L664 694 L584 706 Z";
 
-export function RefugioBack() {
+export function RefugeBack() {
   return (
     <svg {...svgProps}>
       <g filter="url(#wc-1)">
@@ -111,7 +111,7 @@ export function RefugioBack() {
   );
 }
 
-export function RefugioMid() {
+export function RefugeMid() {
   return (
     <svg {...svgProps}>
       <g filter="url(#wc-3)">
@@ -129,7 +129,7 @@ export function RefugioMid() {
           <Lenga key={t.seed} t={t} />
         ))}
       </g>
-      <Refugio />
+      <Refuge />
       <g filter="url(#wc-2)">
         {nearTrees.filter((t) => t.h < 78).map((t) => (
           <Lenga key={t.seed} t={t} />
@@ -140,7 +140,7 @@ export function RefugioMid() {
 }
 
 // The mountain hut: a gabled wooden cabin, lit front and shaded side, red sheet-metal roof.
-function Refugio() {
+function Refuge() {
   return (
     <g>
       <ellipse cx="760" cy="306" rx="130" ry="9" fill="#2C3D31" opacity="0.35" filter="url(#soft)" />
@@ -200,7 +200,7 @@ const tufts = (() => {
   });
 })();
 
-export function RefugioFront() {
+export function RefugeFront() {
   return (
     <svg {...svgProps}>
       <g filter="url(#wc-5)">

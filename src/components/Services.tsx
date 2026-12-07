@@ -15,7 +15,7 @@ const ICONS: Record<string, string[]> = {
 };
 
 // Packages with a Works series that showcases them: the owner sees photos of their trade before writing.
-const SAMPLES: Record<string, string> = { mesas: "#gastronomia" };
+const SAMPLES: Record<string, string> = { tables: "#gastronomia" };
 
 // Packages by the owner's goal (not by service): each one opens WhatsApp with the message already written.
 export default function Services({ t }: { t: Dict }) {
