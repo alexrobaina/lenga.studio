@@ -1,15 +1,15 @@
 import type { NextConfig } from "next";
 
-// Dirección pública del sitio, fijada en el build para que servidor y navegador usen la misma:
-// NEXT_PUBLIC_SITE_URL (dominio propio) → dominio de producción de Vercel → dominio previsto.
+// Public site address, fixed at build time so the server and the browser use the same one:
+// NEXT_PUBLIC_SITE_URL (custom domain) → Vercel production domain → intended domain.
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
   "https://lengastudio.com"
 ).replace(/\/+$/, "");
 
-// Sitio 100 % estático: `npm run build` genera la carpeta `out/`,
-// que se puede subir a cualquier hosting (Netlify, Vercel, Cloudflare Pages, un FTP).
+// 100% static site: `npm run build` generates the `out/` folder,
+// which can be uploaded to any host (Netlify, Vercel, Cloudflare Pages, an FTP server).
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,

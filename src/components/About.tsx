@@ -17,7 +17,7 @@ export default function About({ t, text = t.about.text }: { t: Dict; text?: stri
   const rotate = useTransform(scrollYProgress, [0, 1], [-2.5, 1.5]);
   const y2 = useTransform(scrollYProgress, [0, 1], ["16%", "-14%"]);
   const rotate2 = useTransform(scrollYProgress, [0, 1], [3, -1]);
-  // Cuando estén los dos retratos (04-fotos/todas/equipo/), reemplazan a la ilustración.
+  // Once both portraits exist (04-fotos/todas/equipo/), they replace the illustration.
   const withPortraits = t.about.team.every((m) => hasPhoto(m.id));
 
   return (

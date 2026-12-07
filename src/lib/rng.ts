@@ -1,5 +1,5 @@
-// Generador pseudoaleatorio con semilla: el mismo resultado en el servidor y en el navegador
-// (necesario para que las ilustraciones no cambien entre el HTML estático y la hidratación).
+// Seeded pseudo-random generator: the same result on the server and in the browser
+// (needed so the illustrations don't change between the static HTML and hydration).
 export function rng(seed: number) {
   let a = seed >>> 0;
   return () => {

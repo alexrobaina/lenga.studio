@@ -1,4 +1,4 @@
-// Logo C2.1 "Agujas" (refinado de C2): horizonte que sube en dos agujas, reflejo en el agua y luna.
+// Logo C2.1 "Agujas" (refined from C2): a horizon rising into two spires, a reflection in the water and a moon.
 export const LOGO_PATH =
   "M8 84 H78 C89 84 95 80 99 73 L113 41 L121.5 14 L129.5 45 L138.5 27 L146 55 L152 62 L157 71 L168 84 H232";
 export const LOGO_REFLECTION = "M60 97 H146 M156 97 H184";

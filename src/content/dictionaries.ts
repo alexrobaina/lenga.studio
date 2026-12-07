@@ -173,7 +173,7 @@ const es = {
     ctaNote: "Contanos la salida y las fechas, y te pasamos una propuesta.",
     illustrationLabel: "Ilustración: noche en el glaciar con una carpa encendida, la luna y las agujas del Torre",
   },
-  // Página de expediciones (/expediciones/): para agencias y guías.
+  // Expeditions page (/expediciones/): for agencies and guides.
   expPage: {
     meta: {
       title: "Fotógrafos de expediciones en El Chaltén · Glaciar y trekking | Lenga Studio",
@@ -194,7 +194,7 @@ const es = {
       line2: "esta temporada?",
       text: "Contanos la ruta, las fechas y cuántos son en el grupo, y te pasamos una propuesta.",
     },
-    // Franja en el inicio que lleva a esta página.
+    // Band on the home page that leads to this page.
     teaser: {
       eyebrow: "Agencias y guías",
       title: "¿Organizás trekkings o salidas al glaciar?",

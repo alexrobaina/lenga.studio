@@ -15,12 +15,12 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: clamp(16px, 4vw, 40px);
 
-  /* Escala tipográfica (26/11/2026): razón 1,25 sobre 17 px (14 · 17 · 21 · 27 · 33 · 52 · 65).
-     Va de celular a escritorio con clamp. 13 y 15 px son las dos excepciones de interfaz:
-     13 es el mínimo absoluto del sitio (legales, etiquetas), 15 es navegación y botones. */
+  /* Type scale (26/11/2026): ratio 1.25 over 17 px (14 · 17 · 21 · 27 · 33 · 52 · 65).
+     Goes from mobile to desktop with clamp. 13 and 15 px are the two UI exceptions:
+     13 is the site's absolute minimum (legal text, labels), 15 is navigation and buttons. */
   --fs-xs: 0.8125rem; /* 13 */
-  --fs-sm: 0.875rem; /* 14 · pies de foto, notas */
-  --fs-ui: 0.9375rem; /* 15 · navegación, botones, metadatos */
+  --fs-sm: 0.875rem; /* 14 · captions, notes */
+  --fs-ui: 0.9375rem; /* 15 · navigation, buttons, metadata */
   --fs-body: clamp(1rem, 0.9759rem + 0.099vw, 1.062rem); /* 16 → 17 */
   --fs-lead: clamp(1.062rem, 0.966rem + 0.396vw, 1.312rem); /* 17 → 21 */
   --fs-h4: clamp(1.312rem, 1.168rem + 0.594vw, 1.688rem); /* 21 → 27 */
@@ -132,9 +132,9 @@ button {
   font-style: italic;
   font-weight: 430;
 }
-/* Fraunces por nivel: tamaño óptico y peso según el tamaño en pantalla.
-   Hasta 48 px: opsz 36 y peso 500 (trazos firmes, se lee bien chico).
-   Desde 48 px: más opsz (letra más fina y elegante) y peso 400; la itálica acompaña. */
+/* Fraunces per level: optical size and weight according to the on-screen size.
+   Up to 48 px: opsz 36 and weight 500 (firm strokes, reads well small).
+   From 48 px: higher opsz (finer, more elegant letterforms) and weight 400; the italic follows. */
 @media (min-width: 1100px) {
   .h2 {
     --opsz: 48;
@@ -2303,11 +2303,11 @@ h3.h2 {
   }
 }
 
-/* ═════════════════════ Mejoras de la home (26/11/2026) ═════════════════════
-   Sobre la versión de acuarela: hero más claro y con menos scroll, hojas detrás del texto,
-   y la franja de expediciones con la foto del atardecer y la línea de la cresta. */
+/* ═════════════════════ Home page improvements (26/11/2026) ═════════════════════
+   On top of the watercolor version: a lighter hero with less scroll, leaves behind the text,
+   and the expeditions band with the sunset photo and the ridge line. */
 
-/* Hero: menos tramo de scroll antes de llegar a los trabajos (antes 150vh). */
+/* Hero: less scroll distance before reaching the work section (was 150vh). */
 .hero {
   height: 125vh;
 }
@@ -2316,8 +2316,8 @@ h3.h2 {
     height: 120vh;
   }
 }
-/* Halo de luz detrás del texto para que se lea sobre el cielo. Reemplaza al text-shadow por palabra,
-   que la máscara de cada palabra recortaba en rectángulos. */
+/* Light halo behind the text so it reads over the sky. Replaces the per-word text-shadow,
+   which each word's mask clipped into rectangles. */
 .hero-copy::before {
   content: "";
   position: absolute;
@@ -2335,7 +2335,7 @@ h3.h2 {
   text-wrap: balance;
 }
 
-/* ───── Franja para agencias y guías: foto a sangre con la línea de la cresta ───── */
+/* ───── Band for agencies and guides: full-bleed photo with the ridge line ───── */
 .xt {
   position: relative;
   margin-top: clamp(72px, 10vw, 150px);
@@ -2349,7 +2349,7 @@ h3.h2 {
 .xt .paper-edge {
   z-index: 3;
 }
-/* El filtro de papel rasgado deja huecos chicos cerca del borde: una franja crema detrás los tapa. */
+/* The torn-paper filter leaves small gaps near the edge: a cream strip behind covers them. */
 .xt .paper-edge--top {
   background: linear-gradient(var(--crema) 30%, transparent 30%);
 }
@@ -2385,7 +2385,7 @@ h3.h2 {
   overflow: visible;
   pointer-events: none;
 }
-/* Grosor en unidades de la foto (1200 de ancho): ~1,6 px en pantalla. */
+/* Thickness in photo units (1200 wide): ~1.6 px on screen. */
 .xt-ridge path {
   fill: none;
   stroke: var(--crema);
@@ -2432,7 +2432,7 @@ h3.h2 {
     animation: none !important;
   }
 }
-/* La nieve en sombra se funde con el bosque, donde va el texto. */
+/* The shaded snow blends into the forest, where the text goes. */
 .xt-photo::after {
   content: "";
   position: absolute;
@@ -2474,7 +2474,7 @@ h3.h2 {
 .xt .xt-btn {
   margin-top: 28px;
 }
-/* Celular vertical: la foto se recorta centrada en las agujas del Torre. */
+/* Portrait mobile: the photo is cropped centered on the Torre spires. */
 @media (max-width: 760px) and (orientation: portrait) {
   .xt-photo {
     aspect-ratio: auto;
@@ -2499,10 +2499,10 @@ h3.h2 {
   }
 }
 
-/* ---------- Trabajamos con ellos (casos de clientes) ----------
-   El encabezado va con la piel de Lenga; cada caso se pinta con los colores de su cliente
-   (variables --case-* desde src/content/cases.ts). Lo memorable: el sitio real del cliente
-   recorriéndose solo dentro del navegador y del celular mientras se baja. */
+/* ---------- "Trabajamos con ellos" (client case studies) ----------
+   The header wears Lenga's skin; each case is painted in its client's colors
+   (--case-* variables from src/content/cases.ts). The memorable part: the client's real site
+   scrolling by itself inside the browser and the phone as you scroll down. */
 .cases {
   padding-top: clamp(80px, 14vh, 160px);
 }
@@ -2623,7 +2623,7 @@ h3.h2 {
   height: 22px;
 }
 
-/* Marcos */
+/* Frames */
 .case.is-pinned .case-stage {
   perspective: 1800px;
 }
@@ -2632,7 +2632,7 @@ h3.h2 {
   position: relative;
 }
 @media (min-width: 900px) {
-  /* Los marcos se estiran hacia el borde derecho; el texto queda alineado con el resto del sitio. */
+  /* The frames stretch towards the right edge; the text stays aligned with the rest of the site. */
   .case-visual {
     margin-right: min(0px, calc((1240px - 100vw) / 2 + 48px));
   }

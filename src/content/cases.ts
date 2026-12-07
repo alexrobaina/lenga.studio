@@ -1,7 +1,7 @@
-// Clientes del portfolio (sección "Trabajamos con ellos"). El texto de cada caso va en t.cases.items[id].
-// Capturas del sitio del cliente: public/casos/<id>/web-escritorio y web-celular (.avif + .webp), página completa.
-// Para sumar un cliente: capturar su sitio con `npm run snap -- <url> --size desktop,mobile --full --reduced-motion`,
-// pasar las capturas a 1120 px (escritorio) y 600 px (celular, recortada) y agregarlo acá.
+// Portfolio clients ("Trabajamos con ellos" section). Each case's copy lives in t.cases.items[id].
+// Screenshots of the client's site: public/casos/<id>/web-escritorio and web-celular (.avif + .webp), full page.
+// To add a client: capture their site with `npm run snap -- <url> --size desktop,mobile --full --reduced-motion`,
+// resize the captures to 1120 px (desktop) and 600 px (mobile, cropped) and add it here.
 export type CaseId = "samay";
 
 export type Case = {
@@ -10,14 +10,14 @@ export type Case = {
   url: string;
   domain: string;
   year: string;
-  // Logo en negativo (va sobre el fondo del caso) y su proporción ancho/alto.
+  // Reversed logo (sits on the case background) and its width/height ratio.
   logo: string;
   logoRatio: number;
-  // Proporción ancho/alto de cada captura de página completa.
+  // Width/height ratio of each full-page screenshot.
   shots: { desktop: number; mobile: number };
-  // Cuánto de la página de escritorio se recorre (0 a 1): lo que viene después es pie y preguntas.
+  // How much of the desktop page gets scrolled through (0 to 1): what comes after is footer and FAQ.
   travel: number;
-  // El caso se pinta con los colores del cliente, no con los de Lenga.
+  // The case is painted in the client's colors, not Lenga's.
   theme: { bg: string; fg: string; soft: string; line: string; accent: string };
   palette: { name: string; hex: string }[];
 };

@@ -15,7 +15,7 @@ import { useReduceMotion } from "@/lib/reducedMotion";
 
 type Geo = { w: number; h: number; d: string; stops: { x: number; y: number }[] };
 
-// Sendero que se dibuja mientras bajás y marca cada etapa al pasar.
+// Trail that draws itself as you scroll down and marks each step as it passes.
 export default function Process({ t }: { t: Dict }) {
   const box = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);

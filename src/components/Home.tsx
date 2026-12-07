@@ -15,8 +15,8 @@ import Footer from "./Footer";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 import MotionRoot from "./MotionRoot";
 
-// Una misma estructura para las dos páginas del sitio:
-// inicio (negocios del pueblo) y expediciones (agencias y guías).
+// One shared structure for the site's two pages:
+// home (local businesses) and expeditions (agencies and guides).
 export default function Home({ lang, page = "home" }: { lang: Lang; page?: Page }) {
   const t = dictionaries[lang];
   const jsonLd = structuredData(lang, page);

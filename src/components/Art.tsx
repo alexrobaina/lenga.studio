@@ -3,9 +3,9 @@ import art from "@/content/art.generated.json";
 type Entry = { w: number; h: number; m?: { w: number; h: number } };
 const manifest = art as Record<string, Entry>;
 
-// Ilustración de acuarela "horneada" (scripts/render-illustrations.tsx).
-// Se comporta como el SVG original con preserveAspectRatio="xMidYMax slice":
-// cubre el contenedor y se apoya abajo. En pantallas verticales usa el recorte para celular.
+// "Baked" watercolor illustration (scripts/render-illustrations.tsx).
+// Behaves like the original SVG with preserveAspectRatio="xMidYMax slice":
+// it covers the container and sits at the bottom. On portrait screens it uses the mobile crop.
 export default function Art({
   id,
   className,
@@ -18,7 +18,7 @@ export default function Art({
   priority?: boolean;
 }) {
   const e = manifest[id];
-  if (!e) throw new Error(`Ilustración no encontrada: ${id} (correr npm run illustrations)`);
+  if (!e) throw new Error(`Illustration not found: ${id} (run npm run illustrations)`);
   const mq = "(max-aspect-ratio: 4/5)";
   return (
     <picture className={className}>

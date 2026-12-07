@@ -4,7 +4,7 @@ import type { Dict } from "@/content/dictionaries";
 import { whatsappHref } from "@/content/site";
 import { Reveal, Title } from "./Reveal";
 
-// Íconos de trazo 1,75 px, puntas redondeadas (sistema de marca).
+// 1.75 px stroke icons with rounded caps (brand system).
 const ICONS: Record<string, string[]> = {
   photo: ["M4 8h3l2-3h6l2 3h3v11H4z", "M15.5 13a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0"],
   video: ["M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z", "M10 9.5v5l4.5-2.5z"],
@@ -14,10 +14,10 @@ const ICONS: Record<string, string[]> = {
   expedition: ["M3 19l6-10 4 6 2-3 6 7z", "M9 9V4l4 1.5L9 7"],
 };
 
-// Paquetes con una serie de Trabajos que los muestra: el dueño ve fotos de su rubro antes de escribir.
+// Packages with a Works series that showcases them: the owner sees photos of their trade before writing.
 const SAMPLES: Record<string, string> = { mesas: "#gastronomia" };
 
-// Paquetes por objetivo del dueño (no por servicio): cada uno abre WhatsApp con el mensaje ya escrito.
+// Packages by the owner's goal (not by service): each one opens WhatsApp with the message already written.
 export default function Services({ t }: { t: Dict }) {
   const p = t.packages;
   return (
@@ -54,7 +54,7 @@ export default function Services({ t }: { t: Dict }) {
           <ul id="servicios" className="services-strip" aria-label={t.services.eyebrow}>
             {t.services.items.map((s, i) => (
               <li key={s.key}>
-                {/* Cada servicio abre WhatsApp con el servicio ya escrito; Expediciones tiene su propia sección. */}
+                {/* Each service opens WhatsApp with the service already written; Expeditions has its own section. */}
                 <a
                   className="services-link"
                   href={s.key === "expedition" ? "#expediciones" : whatsappHref(`${t.contact.whatsappMessage} ${s.title.toLowerCase()}`)}

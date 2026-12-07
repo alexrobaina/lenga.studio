@@ -1,6 +1,6 @@
-// Datos estructurados (schema.org, JSON-LD) para buscadores y asistentes de IA.
-// Un solo grafo por página: el estudio (servicio profesional local), el equipo, el sitio, la página
-// y las fotos con autoría. Todo sale de los mismos textos que se ven en la web.
+// Structured data (schema.org, JSON-LD) for search engines and AI assistants.
+// A single graph per page: the studio (local professional service), the team, the site, the page
+// and the photos with authorship. Everything comes from the same copy shown on the site.
 import { dictionaries, type Lang } from "@/content/dictionaries";
 import { site } from "@/content/site";
 import { galleryPhotos } from "@/content/gallery";
@@ -72,7 +72,7 @@ export function structuredData(lang: Lang, page: Page = "home") {
     name: m.name,
     jobTitle: m.role,
     worksFor: { "@id": studio },
-    // Estudiantes de primer año (no egresados): afiliación, no "alumniOf".
+    // First-year students (not graduates): affiliation, not "alumniOf".
     affiliation: EPGAMT,
     description: es ? "Estudiante de primer año de la EPGAMT" : "First-year student at EPGAMT",
     knowsLanguage: ["es", "en"],
@@ -80,7 +80,7 @@ export function structuredData(lang: Lang, page: Page = "home") {
     ...(contactOf(m.id) ? { telephone: `+${contactOf(m.id)!.whatsapp}` } : {}),
   }));
 
-  // Solo las fotos que se ven en esta página.
+  // Only the photos shown on this page.
   const shots = [
     ...(page === "expeditions" ? t.expeditions.shots.map((s) => ({ id: s.id, caption: s.caption })) : []),
     ...galleryPhotos(page).map((id) => ({ id, caption: t.photos[id] })),

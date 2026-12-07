@@ -1,4 +1,4 @@
-// Noche en el glaciar: agujas del Torre, la luna y una carpa encendida. Capas para parallax.
+// Night on the glacier: the Torre spires, the moon and a lit tent. Layers for parallax.
 import { rng, round } from "@/lib/rng";
 
 const svgProps = {
@@ -72,8 +72,8 @@ export function NightSpires() {
   );
 }
 
-// Glaciar a la luz de la luna: lavado suave (sin manchas), ondulaciones de nieve en sombra azul
-// y algunas grietas finas cerca del horizonte.
+// Glacier in the moonlight: soft wash (no blotches), snow ripples in blue shadow
+// and a few thin crevasses near the horizon.
 export function Glacier() {
   return (
     <svg {...svgProps}>
@@ -87,9 +87,9 @@ export function Glacier() {
       <g filter="url(#wc-soft)">
         <path d="M-20 690 C200 664 420 670 640 678 C880 686 1100 654 1340 662 C1460 666 1540 672 1620 670 L1620 900 L-20 900 Z" fill="url(#night-ice)" />
       </g>
-      {/* Reflejo de la luna sobre el hielo */}
+      {/* Moon reflection on the ice */}
       <ellipse cx="1180" cy="712" rx="320" ry="26" fill="#E6ECF5" opacity="0.28" filter="url(#soft)" />
-      {/* Ondulaciones de nieve (sastrugi) en sombra */}
+      {/* Snow ripples (sastrugi) in shadow */}
       <g filter="url(#wc-soft)" fill="#6E81A3">
         <path d="M-20 742 C260 724 520 734 820 728 C1100 722 1360 736 1620 728 L1620 740 C1340 750 1080 738 820 746 C540 754 260 744 -20 760 Z" opacity="0.22" />
         <path d="M-20 806 C300 786 600 800 940 790 C1220 782 1420 796 1620 788 L1620 806 C1400 816 1200 802 940 812 C620 824 300 812 -20 830 Z" opacity="0.18" />
@@ -126,8 +126,8 @@ export function Tent() {
   );
 }
 
-// Borde de bosque de lengas en primer plano, en sombra de noche: enmarca la carpa y termina en un
-// verde oscuro parejo (NIGHT_FOREST) que continúa en la sección siguiente, sin franjas.
+// Edge of a lenga forest in the foreground, in night shadow: it frames the tent and ends in an
+// even dark green (NIGHT_FOREST) that continues into the next section, with no bands.
 export const NIGHT_FOREST = "#1F2B27";
 const BASE = NIGHT_FOREST;
 type Blob = { x: number; y: number; rx: number; ry: number; c: string; r: number };
@@ -149,7 +149,7 @@ function canopy(seed: number, n: number, x0: number, x1: number, top: (x: number
   }
   return out.sort((a, b) => a.y - b.y);
 }
-// Más alto en los costados (enmarca), más bajo en el centro (deja ver la carpa).
+// Taller at the sides (frames), lower in the center (lets the tent show).
 const edge = (x: number) => 856 - 120 * Math.pow(Math.abs(x - 800) / 820, 1.6);
 const FRONT = canopy(61, 96, -60, 1660, edge, [26, 58]);
 
@@ -167,7 +167,7 @@ export function NightFront() {
           <ellipse key={i} cx={b.x + b.rx * 0.2} cy={b.y - b.ry * 0.55} rx={b.rx * 0.7} ry={b.ry * 0.28} />
         ))}
       </g>
-      {/* Las copas se oscurecen hacia abajo hasta el verde de noche: sin línea de corte con la sección. */}
+      {/* The canopies darken downwards to the night green: no seam with the section. */}
       <defs>
         <linearGradient id="night-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={BASE} stopOpacity="0" />

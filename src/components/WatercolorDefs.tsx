@@ -1,8 +1,8 @@
-// Filtros SVG compartidos por todas las ilustraciones (se definen una sola vez en la página).
-// - wc-N: acuarela. Borde irregular (displacement), variación de pigmento (noise) y borde más oscuro
-//   donde el agua deposita pigmento (erode + out). Cada N usa otra semilla para que las capas no se repitan.
-// - torn: papel rasgado, solo borde irregular.
-// - soft: lavado difuso para nieblas y halos.
+// SVG filters shared by all the illustrations (defined only once per page).
+// - wc-N: watercolor. Irregular edge (displacement), pigment variation (noise) and a darker rim
+//   where the water deposits pigment (erode + out). Each N uses a different seed so the layers don't repeat.
+// - torn: torn paper, irregular edge only.
+// - soft: diffuse wash for mists and halos.
 
 const SEEDS = [3, 11, 23, 37, 51, 68];
 
@@ -34,7 +34,7 @@ export default function WatercolorDefs() {
             </feMerge>
           </filter>
         ))}
-        {/* Lavado suave para superficies grandes (hielo, cielo): borde de acuarela pero pigmento parejo. */}
+        {/* Soft wash for large surfaces (ice, sky): watercolor edge but even pigment. */}
         <filter id="wc-soft" x="-4%" y="-10%" width="108%" height="120%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.01 0.03" numOctaves={3} seed={29} result="warp" />
           <feDisplacementMap in="SourceGraphic" in2="warp" scale={14} xChannelSelector="R" yChannelSelector="G" result="shape" />
@@ -49,7 +49,7 @@ export default function WatercolorDefs() {
             <feMergeNode in="rimDark" />
           </feMerge>
         </filter>
-        {/* Acuarela para piezas chicas (el refugio): borde apenas irregular, pigmento con variación y borde más oscuro. */}
+        {/* Watercolor for small pieces (the mountain hut): barely irregular edge, varied pigment and a darker rim. */}
         <filter id="wc-fine" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={3} seed={17} result="warp" />
           <feDisplacementMap in="SourceGraphic" in2="warp" scale={4} xChannelSelector="R" yChannelSelector="G" result="shape" />

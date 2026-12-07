@@ -21,15 +21,15 @@ type LayerProps = {
   progress: MotionValue<number>;
   px: MotionValue<number>;
   py: MotionValue<number>;
-  depth: number; // cuánto sube con el scroll (vh)
-  drop: number; // cuánto arranca más abajo (vh), para dejarle cielo al título
-  pointer: number; // cuánto se mueve con el mouse (px)
+  depth: number; // how far it rises with scroll (vh)
+  drop: number; // how much lower it starts (vh), to leave sky for the heading
+  pointer: number; // how far it moves with the mouse (px)
   delay: number;
   still: boolean;
   ready: boolean;
   className?: string;
   children: React.ReactNode;
-  extend?: string; // color que continúa la capa hacia abajo
+  extend?: string; // color that continues the layer downwards
 };
 
 function Layer({ progress, px, py, depth, drop, pointer, delay, still, ready, className, children, extend }: LayerProps) {
@@ -43,8 +43,8 @@ function Layer({ progress, px, py, depth, drop, pointer, delay, still, ready, cl
     >
       <motion.div
         className="hero-layer-inner"
-        // Solo sube (sin desvanecer): la capa se ve desde el primer cuadro, aun antes de que cargue el JS.
-        // Así el navegador (y Google) la cuentan como contenido visible enseguida (mejor LCP en celular).
+        // Only rises (no fade): the layer is visible from the first frame, even before the JS loads.
+        // That way the browser (and Google) count it as visible content right away (better LCP on mobile).
         initial={{ y: 40 + depth * 2 }}
         animate={ready ? { y: 0 } : undefined}
         transition={{ duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] }}
@@ -62,10 +62,10 @@ export default function Hero({ t, ready }: { t: Dict; ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  // Suaviza el scroll (sobre todo en celular y trackpads): las capas "flotan" en vez de saltar.
+  // Smooths the scroll (especially on mobile and trackpads): the layers "float" instead of jumping.
   const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
   const mobile = useMedia("(max-width: 760px)");
-  // En celular el movimiento es más calmo.
+  // On mobile the motion is calmer.
   const calm = mobile ? 0.7 : 1;
   const progress = useTransform(smooth, (v) => v * calm);
 
@@ -91,7 +91,7 @@ export default function Hero({ t, ready }: { t: Dict; ready: boolean }) {
   const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   const d = 0;
-  // Con movimiento reducido, MotionConfig (MotionRoot) saltea los desplazamientos: las entradas quedan en su lugar.
+  // With reduced motion, MotionConfig (MotionRoot) skips the transforms: entrances stay in place.
   const on = ready;
   const common = { progress, px, py, still: reduce, ready };
   const words1 = t.hero.line1.split(" ");

@@ -1,4 +1,4 @@
-// Manchas de acuarela detrás de los íconos de servicios.
+// Watercolor blots behind the service icons.
 export const TINTS = ["#F2C2A6", "#A9CCD6", "#A6AD72", "#EDB596", "#93B0A0", "#C9A063"];
 const BLOBS = [
   "M60 8 C88 6 112 26 110 56 C108 88 84 112 54 108 C24 104 6 82 10 52 C14 24 34 10 60 8 Z",

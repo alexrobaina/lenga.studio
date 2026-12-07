@@ -1,4 +1,4 @@
-// /llms.txt: resumen del estudio en texto plano para asistentes de IA (ChatGPT, Perplexity, etc.).
+// /llms.txt: plain-text summary of the studio for AI assistants (ChatGPT, Perplexity, etc.).
 import { dictionaries } from "@/content/dictionaries";
 import { site } from "@/content/site";
 import { ROUTES } from "@/content/routes";

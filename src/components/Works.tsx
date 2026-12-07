@@ -85,7 +85,7 @@ function Chalten({ t, copy, ids, skipTo, open }: { t: Dict; copy: StripCopy; ids
     <section
       ref={ref}
       className={`chalten ${pinned ? "is-pinned" : ""}`}
-      // Cuánto scroll vertical cuesta recorrer la galería: menos de 1 a 1 para que no canse.
+      // How much vertical scroll it takes to go through the gallery: less than 1:1 so it doesn't get tiring.
       style={pinned ? { height: `calc(100vh + ${Math.round(dist * 0.4)}px)` } : undefined}
       aria-labelledby="chalten-title"
     >
@@ -108,7 +108,7 @@ function Chalten({ t, copy, ids, skipTo, open }: { t: Dict; copy: StripCopy; ids
             <div className="chalten-progress" aria-hidden="true">
               <motion.span style={{ width: bar }} />
             </div>
-            {/* Fijo mientras dura la galería, para quien quiere seguir de largo. */}
+            {/* Pinned for as long as the gallery lasts, for anyone who wants to skip past it. */}
             <a className="chalten-skip" href={`#${skipTo}`}>
               {t.work.chalten.skip} ↓
             </a>
@@ -138,7 +138,7 @@ function Column({ ids, progress, speed, t, open, offset }: { ids: string[]; prog
   );
 }
 
-// Serie en tres columnas con parallax (Gastronomía, Mendoza).
+// Three-column series with parallax (Food, Mendoza).
 function Series({
   id,
   copy,
@@ -174,7 +174,7 @@ function Series({
   );
 }
 
-// Franja de cierre: un solo llamado a la acción.
+// Closing band: a single call to action.
 function Soon({ t }: { t: Dict }) {
   return (
     <div className="soon wrap">
@@ -203,7 +203,7 @@ function Lightbox({ t, all, index, setIndex }: { t: Dict; all: string[]; index: 
     if (index === null) return;
     const prev = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    document.documentElement.classList.add("menu-open"); // bloquea el scroll de fondo
+    document.documentElement.classList.add("menu-open"); // locks background scrolling
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIndex(null);
       if (e.key === "ArrowRight") go(1);

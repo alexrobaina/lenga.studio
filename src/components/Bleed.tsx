@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { useInView } from "motion/react";
 import { useReduceMotion } from "@/lib/reducedMotion";
 
-// Las fotos aparecen "sangrando" como acuarela húmeda: una mancha de bordes irregulares
-// se expande y descubre la imagen. Al terminar se quita la máscara (sin costo extra).
+// Photos appear "bleeding" in like wet watercolor: a blot with irregular edges
+// expands and uncovers the image. When it finishes, the mask is removed (no extra cost).
 export default function Bleed({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReduceMotion();

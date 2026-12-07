@@ -20,7 +20,7 @@ export default function Expeditions({ t }: { t: Dict }) {
   const ySpires = useTransform(p, [0, 1], ["4%", "-4%"]);
   const yIce = useTransform(p, [0, 1], ["8%", "-8%"]);
   const yFront = useTransform(p, [0, 1], ["14%", "-10%"]);
-  // Las fotos chicas flotan apenas distinto que la grande (profundidad sutil).
+  // The small photos float slightly differently from the large one (subtle depth).
   const body = useRef<HTMLDivElement>(null);
   const { scrollYProgress: pb } = useScroll({ target: body, offset: ["start end", "end start"] });
   const yShotA = useTransform(pb, [0, 1], ["24px", "-24px"]);

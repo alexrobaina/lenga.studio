@@ -7,7 +7,7 @@ import { ROUTES, type Page } from "@/content/routes";
 
 export const dynamic = "force-static";
 
-// Las dos páginas en sus dos idiomas, enlazadas entre sí (hreflang), cada una con sus fotos para Google Imágenes.
+// Both pages in both languages, linked to each other (hreflang), each with its photos for Google Images.
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const manifest = images as Record<string, { widths: number[] }>;

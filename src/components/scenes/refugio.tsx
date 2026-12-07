@@ -1,14 +1,14 @@
-// Escena del contacto, en acuarela: el Fitz Roy de fondo, lomas con bosque de lengas y un refugio
-// de madera con la ventana encendida. Tres capas para el parallax:
-//   back  → cordón y macizo (se mueve poco)
-//   mid   → lomas, bosque, refugio y lengas (se mueve más)
-//   front → el suelo, fijo, que se funde con el verde del footer (#3D5338)
+// Contact scene, in watercolor: the Fitz Roy in the background, hills with lenga forest and a wooden
+// mountain hut with a lit window. Three layers for the parallax:
+//   back  → range and massif (moves a little)
+//   mid   → hills, forest, hut and lengas (moves more)
+//   front → the ground, fixed, blending into the footer green (#3D5338)
 import { rng, round } from "@/lib/rng";
 
 const svgProps = { viewBox: "0 0 1440 360", preserveAspectRatio: "xMidYMax slice", "aria-hidden": true, focusable: "false" } as const;
 
 export const GROUND = "#3D5338";
-// Coordenadas que comparte la capa animada (humo y brillo de la ventana) en Contact.tsx.
+// Coordinates shared with the animated layer (smoke and window glow) in Contact.tsx.
 export const CHIMNEY = { x: 836, y: 186 };
 export const WINDOW = { x: 812, y: 276 };
 
@@ -42,7 +42,7 @@ function band(seed: number, n: number, base: (x: number) => number, size: [numbe
   return out.sort((a, b) => a.y + a.ry - (b.y + b.ry));
 }
 
-// Una lenga pintada con tres manchas superpuestas del mismo tono (copa con volumen) y el tronco.
+// A lenga tree painted with three overlapping blots of the same tone (a canopy with volume) and the trunk.
 type Tree = { x: number; base: number; h: number; c: string; seed: number };
 function Lenga({ t }: { t: Tree }) {
   const r = rng(t.seed);
@@ -74,7 +74,7 @@ const nearTrees: Tree[] = [
   T(1330, 66, "#4F6847", 10),
 ];
 
-// Macizo del Fitz Roy (mismo perfil que el hero, a escala).
+// Fitz Roy massif (same profile as the hero, scaled).
 const MASSIF =
   "M-20 842 L160 806 L300 784 L384 760 L470 704 L540 670 L590 642 L622 592 L640 522 L652 468 L664 528 L684 562 L700 540 L722 470 L748 410 L770 372 L790 348 L806 338 L820 345 L836 372 L852 420 L866 470 L886 500 L902 470 L914 436 L926 476 L940 506 L958 488 L972 460 L986 498 L1004 530 L1050 570 L1110 602 L1180 630 L1260 662 L1340 700 L1420 740 L1620 800 L1620 1000 L-20 1000 Z";
 const MASSIF_SNOW =
@@ -123,7 +123,7 @@ export function RefugioMid() {
           <ellipse key={i} cx={b.x} cy={b.y} rx={b.rx} ry={b.ry} fill={b.c} opacity="0.9" transform={`rotate(${b.r} ${b.x} ${b.y})`} />
         ))}
       </g>
-      {/* Lengas detrás del refugio */}
+      {/* Lengas behind the hut */}
       <g filter="url(#wc-4)">
         {nearTrees.filter((t) => t.h >= 78).map((t) => (
           <Lenga key={t.seed} t={t} />
@@ -139,27 +139,27 @@ export function RefugioMid() {
   );
 }
 
-// El refugio: cabaña de madera a dos aguas, frente iluminado y costado en sombra, techo de chapa roja.
+// The mountain hut: a gabled wooden cabin, lit front and shaded side, red sheet-metal roof.
 function Refugio() {
   return (
     <g>
       <ellipse cx="760" cy="306" rx="130" ry="9" fill="#2C3D31" opacity="0.35" filter="url(#soft)" />
       <g filter="url(#wc-fine)">
-        {/* costado en sombra */}
+        {/* shaded side */}
         <path d="M770 252 L862 248 L862 312 L770 314 Z" fill="#9A7044" />
-        {/* frente a dos aguas, madera al sol */}
+        {/* gabled front, sunlit wood */}
         <path d="M666 314 L666 254 L718 214 L770 254 L770 314 Z" fill="#CFA066" />
-        {/* techo: faldón lateral */}
+        {/* roof: side slope */}
         <path d="M716 204 L818 200 L878 252 L772 258 Z" fill="#A9432A" />
-        {/* chimenea de piedra */}
+        {/* stone chimney */}
         <path d="M826 194 L846 194 L846 230 L826 232 Z" fill="#77706A" />
         <path d="M822 190 L850 190 L850 197 L822 197 Z" fill="#5C5650" />
-        {/* puerta y ventanas */}
+        {/* door and windows */}
         <path d="M705 314 L705 274 C705 266 731 266 731 274 L731 314 Z" fill="#5A3A28" />
         <circle cx="718" cy="240" r="7.5" fill="#F2B866" />
         <path d="M796 266 L828 265 L828 288 L796 289 Z" fill="#F2B866" />
       </g>
-      {/* tablas, marcos y el borde del techo: trazo fino de pincel */}
+      {/* planks, frames and the roof edge: fine brush stroke */}
       <g fill="none" strokeLinecap="round" filter="url(#wc-round)">
         <path d="M658 260 L718 206 L780 260" stroke="#7E2E1C" strokeWidth="7" strokeLinejoin="round" />
         <g stroke="#A87A45" strokeWidth="1.4" opacity="0.55">
@@ -175,7 +175,7 @@ function Refugio() {
           <path d="M710.5 240 L725.5 240 M718 232.5 L718 247.5" opacity="0.7" />
         </g>
       </g>
-      {/* leña apilada al costado */}
+      {/* firewood stacked at the side */}
       <g filter="url(#wc-round)">
         <path d="M866 300 L904 300 L904 314 L866 314 Z" fill="#8A6A48" />
         <g fill="#C9A063">
@@ -212,9 +212,9 @@ export function RefugioFront() {
           <path key={i} d={`M${t.x} ${t.y} l${t.l ? -3 : 3} ${-t.h} M${t.x + 3} ${t.y} l0 ${-t.h * 1.2} M${t.x + 6} ${t.y} l${t.l ? 3 : -3} ${-t.h * 0.9}`} />
         ))}
       </g>
-      {/* Sendero hasta la puerta */}
+      {/* Path up to the door */}
       <path filter="url(#wc-round)" d="M712 312 C716 324 700 336 680 348 C664 356 650 362 640 370 L612 370 C628 356 660 340 690 326 C702 320 704 316 704 312 Z" fill="#8E9A5C" opacity="0.55" />
-      {/* Base sólida: se continúa sin corte con el footer. */}
+      {/* Solid base: continues seamlessly into the footer. */}
       <rect x="-20" y="346" width="1480" height="16" fill={GROUND} />
     </svg>
   );

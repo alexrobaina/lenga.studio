@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { whatsappHref } from "@/content/site";
 
-// Botón de WhatsApp siempre a mano: aparece después del paisaje inicial
-// y se esconde al llegar a Contacto (ahí ya está el botón grande).
-// Mientras se baja leyendo se corre para no tapar texto; vuelve al subir o al frenar.
+// WhatsApp button always at hand: it appears after the opening landscape
+// and hides when reaching Contact (the big button is already there).
+// While scrolling down to read it moves out of the way so it doesn't cover text; it returns when scrolling up or stopping.
 const IDLE_MS = 700;
 
 export default function FloatingWhatsApp({ label, message }: { label: string; message: string }) {
@@ -33,7 +33,7 @@ export default function FloatingWhatsApp({ label, message }: { label: string; me
         setShow(true);
       }
     };
-    // Estado inicial (por ejemplo, al recargar a mitad de página) en el primer frame.
+    // Initial state (for example, when reloading halfway down the page) on the first frame.
     const raf = requestAnimationFrame(() => setShow(inRange()));
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

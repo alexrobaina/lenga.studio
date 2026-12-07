@@ -1,7 +1,7 @@
 import type { Lang } from "./dictionaries";
 
-// Dos páginas para dos públicos: negocios del pueblo (inicio) y agencias y guías (expediciones).
-// Cada mensaje de venta lleva a la página que le habla a quien lo recibe.
+// Two pages for two audiences: local businesses (home) and agencies and guides (expeditions).
+// Each sales message links to the page that speaks to whoever receives it.
 export type Page = "home" | "expeditions";
 
 export const ROUTES: Record<Lang, Record<Page, string>> = {

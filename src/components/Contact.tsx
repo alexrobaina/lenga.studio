@@ -44,7 +44,7 @@ export default function Contact({ t, copy = t.contact, message }: { t: Dict; cop
               href={whatsappHref(message, p.whatsapp)}
               aria-label={`${t.contact.whatsappTo} ${p.name} · WhatsApp ${p.whatsappDisplay}`}
             >
-              {/* La cara de quien responde genera más confianza que un ícono; el ícono de WhatsApp queda como insignia. */}
+              {/* The face of whoever replies builds more trust than an icon; the WhatsApp icon stays as a badge. */}
               <span className="btn-wa-avatar" aria-hidden="true">
                 {hasPhoto(p.id) && (
                   <span
@@ -99,7 +99,7 @@ export default function Contact({ t, copy = t.contact, message }: { t: Dict; cop
         </motion.div>
         <motion.div className="refugio-layer" style={{ y: reduce ? 0 : yMid }}>
           <Art id="refugio-mid" />
-          {/* Humo y luz de la ventana: lo único vivo, alineado con el refugio pintado. */}
+          {/* Smoke and window light: the only live parts, aligned with the painted mountain hut. */}
           <svg className="refugio-live" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             <defs>
               <radialGradient id="window-glow">

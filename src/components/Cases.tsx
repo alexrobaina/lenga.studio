@@ -8,11 +8,11 @@ import { useMedia } from "@/lib/useMedia";
 import { useReduceMotion } from "@/lib/reducedMotion";
 import { Reveal, Title } from "./Reveal";
 
-// Proporción ancho/alto de la pantalla de cada marco.
+// Width/height ratio of each frame's screen.
 const BROWSER = 16 / 10;
 const PHONE = 9 / 19;
 
-// Captura de página completa que se desplaza dentro de su marco. Con `travel` = 1 llega al final.
+// Full-page screenshot that scrolls inside its frame. With `travel` = 1 it reaches the end.
 function Shot({
   src,
   alt,
@@ -32,7 +32,7 @@ function Shot({
   move: boolean;
   sizes: string;
 }) {
-  // Parte de la captura que entra en la pantalla: con eso se calcula cuánto se puede correr sin dejar hueco.
+  // Portion of the screenshot that fits on the screen: used to work out how far it can move without leaving a gap.
   const visible = ratio / screen;
   const end = `-${(travel * (1 - visible) * 100).toFixed(2)}%`;
   const y = useTransform(progress, [0.1, 0.9], ["0%", end]);
@@ -146,8 +146,8 @@ function Info({ c, t }: { c: Case; t: Dict }) {
   );
 }
 
-// Un caso: en escritorio queda fijo mientras el sitio del cliente se recorre solo dentro del navegador
-// y del celular. En el celular no se fija: las capturas se corren mientras el caso pasa por la pantalla.
+// One case: on desktop it stays pinned while the client's site scrolls by itself inside the browser
+// and the phone. On mobile it isn't pinned: the screenshots move while the case passes through the viewport.
 function CaseStudy({ c, t }: { c: Case; t: Dict }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReduceMotion();
@@ -157,7 +157,7 @@ function CaseStudy({ c, t }: { c: Case; t: Dict }) {
     target: ref,
     offset: pinned ? ["start start", "end end"] : ["start 0.85", "end 0.15"],
   });
-  // Entrada: los marcos se asientan mientras el caso sube hasta el borde de arriba.
+  // Entrance: the frames settle while the case rises to the top edge.
   const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start start"] });
   const lift = useTransform(enter, [0, 1], [90, 0]);
   const phoneLift = useTransform(enter, [0, 1], [180, 0]);

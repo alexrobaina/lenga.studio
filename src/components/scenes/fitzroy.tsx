@@ -1,6 +1,6 @@
-// Escena del hero: el macizo del Fitz Roy al amanecer, en capas de acuarela.
-// Cada capa es un SVG independiente (mismo viewBox) para poder moverla con parallax
-// sin volver a calcular los filtros en cada cuadro.
+// Hero scene: the Fitz Roy massif at dawn, in watercolor layers.
+// Each layer is a separate SVG (same viewBox) so it can move with parallax
+// without recomputing the filters on every frame.
 import { rng, round } from "@/lib/rng";
 
 export const VB = "0 0 1600 1000";
@@ -11,7 +11,7 @@ const svgProps = {
   focusable: "false",
 } as const;
 
-// Línea de una ladera como función, para que los árboles se apoyen sobre ella.
+// A hillside line as a function, so the trees can sit on it.
 const slope = (x: number) => 812 + 14 * Math.sin(x / 170 + 1) + 7 * Math.sin(x / 63);
 const meadow = (x: number) => 892 + 16 * Math.sin(x / 230 + 2.2) + 6 * Math.sin(x / 81);
 
@@ -142,7 +142,7 @@ export function Massif() {
   );
 }
 
-// Nube lenticular sobre la cumbre: "Chaltén" significa montaña que humea.
+// Lenticular cloud over the summit: "Chaltén" means smoking mountain.
 export function SummitCloud() {
   return (
     <svg {...svgProps}>
@@ -242,7 +242,7 @@ export function Foreground() {
         d="M-20 1040 L-20 984 L90 978 L200 986 L330 976 L460 984 L600 974 L740 986 L880 976 L1020 984 L1160 974 L1300 986 L1440 978 L1620 984 L1620 1040 Z"
         fill="#F3EEE4"
       />
-      {/* Base sólida: el borde rasgado nunca deja ver el verde en la última fila de píxeles. */}
+      {/* Solid base: the torn edge never lets the green show through on the last row of pixels. */}
       <rect x="-20" y="990" width="1640" height="12" fill="#F3EEE4" />
     </svg>
   );

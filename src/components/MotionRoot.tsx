@@ -2,7 +2,7 @@
 
 import { MotionConfig } from "motion/react";
 
-// Con movimiento reducido, Motion saltea los desplazamientos y deja solo las apariciones.
+// With reduced motion, Motion skips the transforms and keeps only the fades.
 export default function MotionRoot({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

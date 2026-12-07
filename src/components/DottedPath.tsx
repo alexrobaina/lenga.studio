@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { motion, type MotionValue } from "motion/react";
 
-// Sendero punteado que se "dibuja": el punteado real queda fijo y una máscara sólida lo va descubriendo.
+// Dotted trail that "draws itself": the real dotted line stays fixed and a solid mask gradually reveals it.
 export default function DottedPath({
   d,
   progress,

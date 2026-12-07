@@ -1,6 +1,6 @@
 import { rng, round } from "@/lib/rng";
 
-// Hojas de lenga que caen (otoño en El Chaltén). Animación CSS: livianas y sin JavaScript.
+// Falling lenga leaves (autumn in El Chaltén). CSS animation: lightweight and JavaScript-free.
 const COLORS = ["#B4482C", "#CF6B3C", "#C9A063", "#9C3B24"];
 const r = rng(91);
 const LEAVES = Array.from({ length: 14 }, () => ({

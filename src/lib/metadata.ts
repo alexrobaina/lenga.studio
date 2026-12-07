@@ -3,9 +3,9 @@ import { dictionaries, type Lang } from "@/content/dictionaries";
 import { site } from "@/content/site";
 import { ROUTES, type Page } from "@/content/routes";
 
-// Metadatos por idioma: título y descripción con las búsquedas que importan
+// Per-language metadata: title and description with the searches that matter
 // ("fotógrafos El Chaltén", "fotografía de montaña Patagonia", "web y redes"),
-// canonical + hreflang (es, en, x-default), Open Graph / X y permisos para mostrar imágenes grandes.
+// canonical + hreflang (es, en, x-default), Open Graph / X and permission to show large images.
 export function buildMetadata(lang: Lang, page: Page = "home"): Metadata {
   const t = dictionaries[lang];
   const m = page === "home" ? t.meta : t.expPage.meta;
@@ -54,7 +54,7 @@ export function buildMetadata(lang: Lang, page: Page = "home"): Metadata {
     },
     manifest: "/manifest.webmanifest",
     formatDetection: { telephone: false, address: false, email: false },
-    // Verificación de Google Search Console (opcional): NEXT_PUBLIC_GSC_VERIFICATION=<código>
+    // Google Search Console verification (optional): NEXT_PUBLIC_GSC_VERIFICATION=<code>
     ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   };
 }

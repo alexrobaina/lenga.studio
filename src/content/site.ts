@@ -1,13 +1,13 @@
-// Datos de contacto del estudio.
-// WhatsApp en formato internacional sin "+" ni espacios: 54 9 + código de área sin 0 + número sin 15.
-// El primero de `people` es el número principal: el que usan los botones generales (header, paquetes, flotante).
+// Studio contact details.
+// WhatsApp in international format without "+" or spaces: 54 9 + area code without 0 + number without 15.
+// The first entry in `people` is the main number: the one used by the general buttons (header, packages, floating).
 const people = [
   {
     id: "alex",
     name: "Alex",
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "5491138997032",
     whatsappDisplay: "+54 9 11 3899-7032",
-    // Recorte del retrato para el avatar de Contacto: centro de la cara (en % de la foto) y zoom.
+    // Portrait crop for the Contact avatar: center of the face (in % of the photo) and zoom.
     face: { x: 53, y: 73, zoom: 4 },
   },
   {
@@ -23,8 +23,8 @@ export type Person = (typeof people)[number];
 
 export const site = {
   name: "Lenga Studio",
-  // Dirección pública (canonical, sitemap, Open Graph, datos estructurados). Se resuelve en next.config.ts:
-  // NEXT_PUBLIC_SITE_URL (dominio propio) → dominio de producción de Vercel → dominio previsto.
+  // Public address (canonical, sitemap, Open Graph, structured data). Resolved in next.config.ts:
+  // NEXT_PUBLIC_SITE_URL (custom domain) → Vercel production domain → intended domain.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://lengastudio.com",
   people,
   whatsapp: people[0]?.whatsapp ?? "",

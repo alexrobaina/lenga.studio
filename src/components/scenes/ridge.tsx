@@ -1,4 +1,4 @@
-// Loma frente al Fitz Roy, a la tarde. (Se reemplaza por los retratos reales de Alex y Agostina cuando estén.)
+// Hill facing the Fitz Roy, in the afternoon. (Replaced by the real portraits of Alex and Agostina once they exist.)
 export function RidgeScene() {
   return (
     <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">

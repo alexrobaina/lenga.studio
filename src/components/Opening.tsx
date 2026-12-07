@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import type { Dict } from "@/content/dictionaries";
 import Hero from "./Hero";
 
-// Sin pantalla de entrada: la página se puede usar desde el primer momento
-// y el paisaje se arma en menos de un segundo.
+// No intro screen: the page is usable from the very first moment
+// and the landscape assembles in under a second.
 export default function Opening({ t }: { t: Dict }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {

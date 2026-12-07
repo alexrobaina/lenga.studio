@@ -1,4 +1,4 @@
-// Pájaros de dos trazos que cruzan el cielo (CSS puro, se apagan con prefers-reduced-motion).
+// Two-stroke birds crossing the sky (pure CSS, turned off with prefers-reduced-motion).
 const BIRDS = [
   { top: 18, delay: 0, dur: 38, s: 1 },
   { top: 21, delay: 1.4, dur: 38, s: 0.8 },

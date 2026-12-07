@@ -7,9 +7,9 @@ import { ROUTES } from "@/content/routes";
 import { RIDGE, RIDGE_MOON, RIDGE_PHOTO } from "@/content/ridge";
 import Picture from "./Picture";
 
-// En el inicio, para negocios: una franja de foto a sangre que lleva a las agencias y guías a su página.
-// La foto es el atardecer sobre el cordón del Torre; al entrar en pantalla se dibuja sobre la cresta real
-// la línea del logo y aparece la luna (animación CSS, apagada con movimiento reducido).
+// On the home page, for businesses: a full-bleed photo band that sends agencies and guides to their page.
+// The photo is the sunset over the Torre range; when it enters the viewport the logo line is drawn over the
+// real ridge and the moon appears (CSS animation, turned off with reduced motion).
 export default function ExpeditionsTeaser({ t }: { t: Dict }) {
   const c = t.expPage.teaser;
   const shot = t.expeditions.shots.find((s) => s.id === RIDGE_PHOTO) ?? t.expeditions.shots[0];
@@ -17,12 +17,12 @@ export default function ExpeditionsTeaser({ t }: { t: Dict }) {
   const inView = useInView(ref, { once: true, margin: "0px 0px -25% 0px" });
   return (
     <section ref={ref} className={`xt ${inView ? "is-in" : ""}`} aria-labelledby="xt-title">
-      {/* Bordes de papel rasgado, como en "Cómo trabajamos": la foto entra y sale del papel crema. */}
+      {/* Torn-paper edges, as in "Cómo trabajamos": the photo enters and leaves the cream paper. */}
       <svg className="paper-edge paper-edge--top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
         <path filter="url(#torn)" d="M0 0 H1440 V14 L1330 24 L1210 12 L1090 26 L960 14 L840 28 L720 16 L600 27 L470 13 L350 25 L230 15 L110 26 L0 16 Z" fill="var(--crema)" />
       </svg>
       <figure className="xt-photo">
-        {/* Lienzo con la proporción de la foto: la línea calza con la cresta en cualquier recorte. */}
+        {/* Canvas with the photo's aspect ratio: the line matches the ridge at any crop. */}
         <div className="xt-canvas">
           <Picture id={RIDGE_PHOTO} alt={shot.caption} sizes="(max-width: 760px) 1000px, 100vw" className="xt-img" />
           <svg className="xt-ridge" viewBox="0 0 1200 580" aria-hidden="true">

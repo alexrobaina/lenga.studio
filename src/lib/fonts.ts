@@ -1,12 +1,12 @@
 import { Schibsted_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 
-// Fraunces: titulares. Tamaño óptico (opsz) por nivel en globals.css y SOFT 50 (la Fraunces "domada").
-// Va local y recortada (scripts/instance-fonts.py): SOFT fijo en 50, peso 400–600 y opsz 18–72.
-// El mismo dibujo que la de Google, en 50 KB la normal y 62 KB la itálica en lugar de 117 y 145:
-// en celular eran los archivos que hacían esperar a la ilustración del hero (LCP).
-// La itálica se precarga: la segunda línea del titular del hero (inicio y expediciones) está arriba
-// del pliegue y sin precarga se vería el salto de fuente.
+// Fraunces: headings. Optical size (opsz) per level in globals.css and SOFT 50 (the "tamed" Fraunces).
+// Self-hosted and trimmed (scripts/instance-fonts.py): SOFT fixed at 50, weight 400–600 and opsz 18–72.
+// The same design as Google's, at 50 KB regular and 62 KB italic instead of 117 and 145:
+// on mobile these were the files that held up the hero illustration (LCP).
+// The italic is preloaded: the second line of the hero heading (home and expeditions) is above
+// the fold, and without preloading the font swap would be visible.
 export const serif = localFont({
   src: [
     { path: "./fonts/fraunces-latin.woff2", weight: "400 600", style: "normal" },
@@ -17,8 +17,8 @@ export const serif = localFont({
   adjustFontFallback: "Times New Roman",
 });
 
-// Schibsted Grotesk: textos e interfaz (26/11/2026, reemplaza a Figtree).
-// Más firme y editorial: da contraste con Fraunces y separa a Lenga de Cordada, que usa Figtree.
+// Schibsted Grotesk: body text and UI (26/11/2026, replaces Figtree).
+// Firmer and more editorial: contrasts with Fraunces and sets Lenga apart from Cordada, which uses Figtree.
 export const sans = Schibsted_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",

@@ -2,11 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 
-// prefers-reduced-motion sin romper la hidratación: el servidor no conoce la preferencia,
-// así que durante la hidratación se usa "sin preferencia" (igual que el HTML del servidor)
-// y enseguida React vuelve a renderizar con el valor real del navegador.
-// (useReducedMotion de Motion devuelve el valor real ya en la hidratación, y React no corrige
-// los atributos distintos: con movimiento reducido quedaban títulos y botones ocultos.)
+// prefers-reduced-motion without breaking hydration: the server doesn't know the preference,
+// so hydration uses "no preference" (same as the server HTML)
+// and React re-renders right away with the browser's real value.
+// (Motion's useReducedMotion already returns the real value during hydration, and React doesn't patch
+// mismatched attributes: with reduced motion, headings and buttons stayed hidden.)
 const QUERY = "(prefers-reduced-motion: reduce)";
 
 function subscribe(onChange: () => void) {

@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { useReduceMotion } from "@/lib/reducedMotion";
 
-// Aparición suave al entrar en pantalla.
+// Gentle fade-in when entering the viewport.
 export function Reveal({
   children,
   delay = 0,
@@ -32,10 +32,10 @@ export function Reveal({
   );
 }
 
-// Titular en dos líneas. La segunda va en itálica color lenga solo con `accent` (el recurso de marca va
-// una sola vez por página: en el titular principal). Cada línea sube desde una máscara.
-// La animación se dispara desde el bloque (no desde cada línea): una línea escondida dentro de su
-// máscara nunca "entra en pantalla" para el IntersectionObserver.
+// Two-line heading. The second line is italic in lenga color only with `accent` (the brand device is used
+// once per page: in the main heading). Each line rises out of a mask.
+// The animation is triggered from the block (not from each line): a line hidden inside its
+// mask never "enters the viewport" for the IntersectionObserver.
 const lineVariants = {
   hidden: { y: "105%" },
   show: (i: number) => ({ y: "0%", transition: { duration: 1.25, delay: 0.08 + i * 0.14, ease: [0.16, 1, 0.3, 1] as const } }),

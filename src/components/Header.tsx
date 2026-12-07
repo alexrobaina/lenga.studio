@@ -43,7 +43,7 @@ export default function Header({ t, page, message }: { t: Dict; page: Page; mess
         ];
   const other = otherLang(t.lang);
   const switchHref = ROUTES[other][page];
-  // Expediciones arranca con la noche en el glaciar: el header va en claro hasta volverse sólido.
+  // Expeditions opens with the night on the glacier: the header stays light until it turns solid.
   const onDark = page === "expeditions" && !solid && !open;
 
   return (

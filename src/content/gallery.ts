@@ -1,36 +1,36 @@
-// Fotos de la sección Trabajos de cada página (compartido entre las galerías, el sitemap y los datos estructurados).
+// Photos for each page's Works section (shared by the galleries, the sitemap and the structured data).
 import type { Page } from "./routes";
 
-// Inicio (negocios): el pueblo y su montaña, lo que también le sirve a un alojamiento.
-// El refugio va primero: es la foto con color y gente; las de blanco y negro la acompañan.
+// Home (businesses): the town and its mountain, which also works for a lodge.
+// The mountain-hut photo goes first: it's the one with color and people; the black-and-white ones accompany it.
 export const CHALTEN = ["refugio-mates-cartas", "torre-bn-nubes", "nevada-refugio-bn"];
-// Expediciones (agencias): lo que vive el grupo en el glaciar.
+// Expeditions (agencies): what the group lives through on the glacier.
 export const GLACIER = ["carpa-glaciar-2", "cruce-cuerda-rio", "esquiadora-valle-laguna", "tormenta-bn-brazos"];
-// Gastronomía (Buenos Aires): la serie que más le habla a restaurantes y cafés.
+// Food (Buenos Aires): the series that speaks most to restaurants and cafés.
 export const FOOD_COLS = [
   ["caraotas-queso-hoja"],
   ["tajadas-queso-hoja", "tequenos-plato"],
   ["arepa-carne", "ensalada-cuencos"],
 ];
-// Vuelta al Huemul (noviembre 2026), el trabajo más reciente. Cada columna mezcla una luz distinta:
-// cielo azul, niebla gris y la luz dorada del lago, para que ninguna columna quede de un solo tono.
+// Huemul Circuit (November 2026), the most recent work. Each column mixes a different light:
+// blue sky, grey fog and the golden light on the lake, so no column ends up in a single tone.
 export const HUEMUL_COLS = [
   ["huemul-fila-glaciar", "huemul-tempanos-contraluz"],
   ["huemul-grietas-niebla", "huemul-caminante-laguna"],
   ["huemul-glaciar-lago", "huemul-tempanos-tarde"],
 ];
-// Salidas grupales en Mendoza. Selección corta: menos fotos, más fuertes.
+// Group trips in Mendoza. Short selection: fewer, stronger photos.
 export const MENDOZA_COLS = [
   ["grupo-cresta-amanecer", "travesia-bn-nieve"],
   ["retrato-bn-cuerda", "luna-cerro-nevado"],
   ["tres-ladera-nevada", "valle-atardecer-rosa"],
 ];
 
-// Cada serie en columnas usa el texto de t.work[id].
+// Each column series uses the copy in t.work[id].
 export type SeriesId = "food" | "huemul" | "mendoza";
 export type Series = { id: SeriesId; anchor: string; cols: string[][] };
 
-// Galería horizontal y series en columnas de cada página (la más reciente primero).
+// Horizontal gallery and column series for each page (most recent first).
 export const GALLERY: Record<Page, { strip: string[]; series: Series[] }> = {
   home: { strip: CHALTEN, series: [{ id: "food", anchor: "gastronomia", cols: FOOD_COLS }] },
   expeditions: {
