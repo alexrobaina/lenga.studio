@@ -1,89 +1,89 @@
-# Lenga Studio — sitio web
+# Lenga Studio — website
 
-Next.js 16 (App Router) exportado como sitio **100 % estático**. Bilingüe: español en `/` e inglés en `/en/`.
+Next.js 16 (App Router) exported as a **100% static** site. Bilingual: Spanish at `/` and English at `/en/`.
 
-Concepto: **"Un día en El Chaltén"**. El scroll recorre un día de montaña en acuarela. Arranca con el amanecer sobre el Fitz Roy y termina con la noche en el glaciar y el refugio al atardecer. Las ilustraciones son SVG con filtros de acuarela. Las fotos son siempre reales y se presentan como tales.
+Concept: **"Un día en El Chaltén"** (A day in El Chaltén). Scrolling walks through a mountain day in watercolor. It starts with dawn over the Fitz Roy and ends with night on the glacier and the mountain hut at sunset. The illustrations are SVGs with watercolor filters. The photos are always real and presented as such.
 
-## Uso
+## Usage
 
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run build        # genera out/ (antes optimiza las fotos)
-npm run illustrations  # vuelve a "hornear" las acuarelas (solo si cambiás src/components/scenes/*; necesita Chrome)
-npx serve out -l 3001   # para ver la versión real (rápida). `npm run dev` es mucho más lento: no sirve para juzgar velocidad
+npm run build        # generates out/ (optimizes the photos first)
+npm run illustrations  # re-"bakes" the watercolors (only if you change src/components/scenes/*; requires Chrome)
+npx serve out -l 3001   # to see the real (fast) version. `npm run dev` is much slower: don't use it to judge speed
 ```
 
-Para publicar, subí la carpeta `out/` a cualquier hosting estático: Netlify, Vercel, Cloudflare Pages o un FTP. No necesita servidor.
+To publish, upload the `out/` folder to any static host: Netlify, Vercel, Cloudflare Pages or an FTP server. No server needed.
 
-**Vercel**: el proyecto es la carpeta `web/` (Root Directory = `web` si el repositorio incluye todo `lenga-studio`). Los originales de `../04-fotos` no se suben: el build usa las fotos ya generadas en `public/img` y `src/content/images.generated.json`, así que esos archivos tienen que estar en el repositorio. Cada vez que cambies fotos, corré `npm run images` en tu máquina y subí los archivos nuevos.
+**Vercel**: the project is the `web/` folder (Root Directory = `web` if the repository includes all of `lenga-studio`). The originals in `../04-fotos` aren't uploaded: the build uses the photos already generated in `public/img` and `src/content/images.generated.json`, so those files have to be in the repository. Whenever you change photos, run `npm run images` on your machine and commit the new files.
 
-## Antes de publicar (pendientes)
+## Before publishing (to do)
 
-Todo está en `src/content/site.ts`:
+Everything is in `src/content/site.ts`:
 
-- **WhatsApp** (`site.people`): Alex `5491138997032` (principal: lo usan el header, los paquetes y el botón flotante) y Agostina `5492615636880`. Contacto y el footer muestran los dos. Se pueden pisar con `NEXT_PUBLIC_WHATSAPP` y `NEXT_PUBLIC_WHATSAPP_AGOSTINA` en `.env.local` o en el hosting. `whatsappDisplay` es cómo se muestra cada número y `face` es el recorte del retrato (centro de la cara en % y zoom) que aparece en el botón de Contacto.
-- **Mail**: `info.lengastudio@gmail.com`. No hay redes sociales en la web hasta que existan.
-- **Dominio**: `lengastudio.com`, conectado el 24/11/2026. Está comprado en Squarespace (DNS: registro A `@` → `216.198.79.1` y CNAME `www` → `8ce32f725e02b703.vercel-dns-017.com`) y está agregado en el proyecto `lenga-studio` de Vercel. `www` redirige con un 308 a `lengastudio.com`. El robots.txt y el sitemap se generan con la dirección del build. Google Search Console: propiedad de dominio `lengastudio.com` en la cuenta de Alex (verificada con un TXT `google-site-verification` en Squarespace: no borrarlo) y sitemap enviado.
-- **Nosotros**: muestra los retratos de `../04-fotos/todas/equipo/alex.jpg` y `agostina.jpg`. Para cambiarlos, reemplazar los archivos y correr `npm run images`. Los roles que aparecen debajo de cada retrato se editan en `dictionaries.ts` → `about.team`.
-- **Gastronomía**: las 5 fotos vienen del proyecto "Food" de Behance (Alex), en `../04-fotos/todas/gastronomia/`. Cuatro son de una sesión para un bar de Buenos Aires (2016) y la ensalada es de 2011. El sitio las publica a 1600 px como máximo.
-- **Permisos**: las fotos con personas necesitan su autorización. La cumbre del CAM quedó afuera hasta tener permiso.
+- **WhatsApp** (`site.people`): Alex `5491138997032` (main number: used by the header, the packages and the floating button) and Agostina `5492615636880`. Contact and the footer show both. They can be overridden with `NEXT_PUBLIC_WHATSAPP` and `NEXT_PUBLIC_WHATSAPP_AGOSTINA` in `.env.local` or on the host. `whatsappDisplay` is how each number is displayed, and `face` is the portrait crop (face center in % and zoom) shown in the Contact button.
+- **Email**: `info.lengastudio@gmail.com`. No social networks on the site until they exist.
+- **Domain**: `lengastudio.com`, connected on 24/11/2026. It's registered at Squarespace (DNS: A record `@` → `216.198.79.1` and CNAME `www` → `8ce32f725e02b703.vercel-dns-017.com`) and added to the `lenga-studio` project on Vercel. `www` redirects with a 308 to `lengastudio.com`. robots.txt and the sitemap are generated with the build's address. Google Search Console: domain property `lengastudio.com` in Alex's account (verified with a `google-site-verification` TXT record at Squarespace: don't delete it) and sitemap submitted.
+- **About ("Nosotros")**: shows the portraits from `../04-fotos/todas/equipo/alex.jpg` and `agostina.jpg`. To change them, replace the files and run `npm run images`. The roles shown under each portrait are edited in `dictionaries.ts` → `about.team`.
+- **Food ("Gastronomía")**: the 5 photos come from Alex's "Food" project on Behance, in `../04-fotos/todas/gastronomia/`. Four are from a shoot for a bar in Buenos Aires (2016) and the salad is from 2011. The site publishes them at 1600 px max.
+- **Permissions**: photos with people need their consent. The CAM summit photo was left out until there is permission.
 
 ## SEO
 
-- **Dirección del sitio**: se resuelve sola en `next.config.ts`. Usa `NEXT_PUBLIC_SITE_URL` si está definida; si no, en Vercel toma el dominio de producción del proyecto. Cuando tengan dominio propio, conectarlo en Vercel (o definir `NEXT_PUBLIC_SITE_URL=https://dominio`) y volver a publicar.
-- **Metadatos** (`src/lib/metadata.ts`): título y descripción por idioma, canonical, hreflang `es` / `en` / `x-default`, Open Graph y X con imagen, permiso para mostrar imágenes grandes en Google.
-- **Datos estructurados** (`src/lib/structuredData.ts`): el estudio como servicio profesional en El Chaltén y Mendoza, con sus paquetes y servicios, el equipo (estudiantes de primer año de la EPGAMT), el sitio, la página y cada foto con autoría (Google Imágenes).
-- **Archivos para buscadores** (se generan en el build): `/sitemap.xml` con las dos versiones y todas las fotos, `/robots.txt`, `/manifest.webmanifest` y `/llms.txt` (resumen para asistentes de IA).
-- **Google Search Console**: verificar el sitio con `NEXT_PUBLIC_GSC_VERIFICATION=<código>` (método "etiqueta HTML") y enviar `/sitemap.xml`.
-- **Caché**: `vercel.json` le da 30 días de caché a `/art` y `/img`. Si se reemplaza una foto con el mismo nombre, puede tardar en verse: mejor usar un nombre nuevo.
-- Los textos que ven los buscadores son los de `dictionaries.ts`: si cambia el título del inicio o la descripción, conviene mantener "El Chaltén" y "fotógrafos / fotografía".
+- **Site address**: resolved automatically in `next.config.ts`. Uses `NEXT_PUBLIC_SITE_URL` if set; otherwise, on Vercel it takes the project's production domain. When there's a custom domain, connect it on Vercel (or set `NEXT_PUBLIC_SITE_URL=https://domain`) and publish again.
+- **Metadata** (`src/lib/metadata.ts`): title and description per language, canonical, hreflang `es` / `en` / `x-default`, Open Graph and X with an image, permission for Google to show large images.
+- **Structured data** (`src/lib/structuredData.ts`): the studio as a professional service in El Chaltén and Mendoza, with its packages and services, the team (first-year students at the EPGAMT), the site, the page and each photo with authorship (Google Images).
+- **Files for search engines** (generated at build time): `/sitemap.xml` with both versions and all the photos, `/robots.txt`, `/manifest.webmanifest` and `/llms.txt` (summary for AI assistants).
+- **Google Search Console**: verify the site with `NEXT_PUBLIC_GSC_VERIFICATION=<code>` (the "HTML tag" method) and submit `/sitemap.xml`.
+- **Cache**: `vercel.json` gives `/art` and `/img` a 30-day cache. If a photo is replaced under the same name, it may take a while to show up: better to use a new name.
+- The copy search engines see is in `dictionaries.ts`: if the home title or description changes, keep "El Chaltén" and "fotógrafos / fotografía".
 
-## Estructura
+## Structure
 
 ```
-src/content/dictionaries.ts   Todos los textos ES / EN
-src/content/site.ts           Contacto y datos del estudio
-src/components/               Una sección por archivo (Hero, Services, Works, Process…)
-src/components/scenes/        Ilustraciones SVG fuente (fitzroy, night, ridge, refugio, blots)
-scripts/render-illustrations  Las renderiza una vez con Chrome → public/art/*.avif|webp (+ recorte para celular)
-src/components/WatercolorDefs Filtros de acuarela compartidos (wc-1…6, wc-soft, wc-fine, wc-round, cloud, torn)
-scripts/optimize-images.mjs   Fotos → AVIF + WebP en 480/800/1200/1600 px + placeholder + og.jpg
+src/content/dictionaries.ts   All ES / EN copy
+src/content/site.ts           Contact and studio details
+src/components/               One section per file (Hero, Services, Works, Process…)
+src/components/scenes/        Source SVG illustrations (fitzroy, night, ridge, refuge, blots)
+scripts/render-illustrations  Renders them once with Chrome → public/art/*.avif|webp (+ mobile crop)
+src/components/WatercolorDefs Shared watercolor filters (wc-1…6, wc-soft, wc-fine, wc-round, cloud, torn)
+scripts/optimize-images.mjs   Photos → AVIF + WebP at 480/800/1200/1600 px + placeholder + og.jpg
 ```
 
-### Agregar o cambiar fotos
+### Adding or changing photos
 
-1. Copiar la foto a `../04-fotos/todas/<serie>/`.
-2. Sumarla a la lista `PHOTOS` de `scripts/optimize-images.mjs` y correr `npm run images`.
-3. Usarla en `src/content/gallery.ts` (`CHALTEN`, `FOOD_COLS` o `MENDOZA_COLS`) y agregar su descripción en `dictionaries.ts` → `photos`, en los dos idiomas.
+1. Copy the photo to `../04-fotos/todas/<series>/`.
+2. Add it to the `PHOTOS` list in `scripts/optimize-images.mjs` and run `npm run images`.
+3. Use it in `src/content/gallery.ts` (`CHALTEN`, `FOOD_COLS` or `MENDOZA_COLS`) and add its description in `dictionaries.ts` → `photos`, in both languages.
 
-## Estructura de las páginas
+## Page structure
 
-Dos páginas para dos públicos, así cada mensaje de venta lleva a la que le habla a quien lo recibe. Las rutas están en `src/content/routes.ts` y las fotos de cada una en `src/content/gallery.ts` (`GALLERY`).
+Two pages for two audiences, so each sales message leads to the page that speaks to whoever receives it. The routes are in `src/content/routes.ts` and each page's photos in `src/content/gallery.ts` (`GALLERY`).
 
-- **Inicio, para negocios** (`/` y `/en/`): paisaje inicial → **paquetes por objetivo** (cada uno abre WhatsApp con el mensaje escrito) → trabajos (El Chaltén: refugio, nevadas y el Torre; gastronomía en Buenos Aires) → franja "tu negocio puede ser el próximo" → cómo trabajamos → franja para agencias y guías que lleva a Expediciones → nosotros → contacto.
-- **Expediciones, para agencias y guías** (`/expediciones/` y `/en/expeditions/`): noche en el glaciar → cómo trabajamos con agencias → galería del glaciar → salidas en Mendoza → nosotros (con la EPGAMT adelante) → contacto con el mensaje de WhatsApp para expediciones.
+- **Home, for businesses** (`/` and `/en/`): opening landscape → **packages by goal** (each one opens WhatsApp with the message written) → work (El Chaltén: mountain hut, snowfalls and the Torre; food in Buenos Aires) → "your business could be next" band → how we work → band for agencies and guides that leads to Expeditions → about → contact.
+- **Expeditions, for agencies and guides** (`/expediciones/` and `/en/expeditions/`): night on the glacier → how we work with agencies → glacier gallery → trips in Mendoza → about (with the EPGAMT up front) → contact with the WhatsApp message for expeditions.
 
-Cada página tiene su título y descripción para Google (`meta` y `expPage.meta` en `dictionaries.ts`), su canonical y su versión en el otro idioma. El botón flotante de WhatsApp aparece desde que termina el paisaje inicial hasta Contacto.
+Each page has its own title and description for Google (`meta` and `expPage.meta` in `dictionaries.ts`), its canonical and its version in the other language. The floating WhatsApp button shows from the end of the opening landscape until Contact.
 
-## Movimiento
+## Motion
 
-- **Sin intro**: el paisaje se arma en un segundo y la página se puede usar desde el principio. El scroll es el nativo del navegador, sin inercia.
-- **Paisaje inicial**: capas de acuarela con parallax de scroll y de mouse, el cielo pasa del amanecer al día, nube en la cumbre y algunas hojas de lenga. Sin personas.
-- **Fotos**: aparecen "sangrando" como acuarela húmeda.
-- **Trabajos**: galería horizontal fija en escritorio, carrusel en celular, visor de fotos con teclado.
-- **Cómo trabajamos**: sendero punteado que se dibuja con el scroll, sobre papel rasgado.
-- **Expediciones**: noche en el glaciar con estrellas, estrella fugaz y carpa encendida; abajo, un borde de bosque de lengas que se funde con la sección siguiente.
-- **Contacto**: refugio de madera pintado en acuarela al pie del Fitz Roy, entre lengas; humo, ventana encendida y nieve.
+- **No intro**: the landscape assembles in a second and the page is usable from the start. Scrolling is the browser's native scroll, without inertia.
+- **Opening landscape**: watercolor layers with scroll and mouse parallax, the sky goes from dawn to day, a cloud on the summit and a few lenga leaves. No people.
+- **Photos**: they appear "bleeding" in like wet watercolor.
+- **Work**: pinned horizontal gallery on desktop, carousel on mobile, photo viewer with keyboard support.
+- **How we work**: a dotted trail that draws itself with the scroll, over torn paper.
+- **Expeditions**: night on the glacier with stars, a shooting star and a lit tent; below, the edge of a lenga forest that blends into the next section.
+- **Contact**: a wooden mountain hut painted in watercolor at the foot of the Fitz Roy, among lengas; smoke, a lit window and snow.
 
-Todo respeta `prefers-reduced-motion`.
+Everything respects `prefers-reduced-motion`.
 
-## Por qué las acuarelas son imágenes
+## Why the watercolors are images
 
-Los filtros de acuarela (turbulencia, desplazamiento y bordes) son muy caros para el navegador. Calculados en vivo, trababan las animaciones. Ahora se calculan una sola vez al hornear y el sitio solo mueve imágenes, siempre a 60 cuadros por segundo. Cada capa tiene un recorte vertical para celular. El hero completo pesa unos 180 KB en computadora y unos 90 KB en celular (AVIF).
+The watercolor filters (turbulence, displacement and edges) are very expensive for the browser. Computed live, they made the animations stutter. Now they are computed only once when baking, and the site only moves images, always at 60 frames per second. Each layer has a vertical crop for mobile. The full hero weighs about 180 KB on desktop and about 90 KB on mobile (AVIF).
 
-## Peso
+## Weight
 
-- Ilustraciones: van en el HTML como SVG (unos 34 KB comprimido).
-- Fotos: carga diferida, en AVIF o WebP según el navegador.
-- JavaScript: unos 250 KB comprimido (React, Next y Motion).
+- Illustrations: inlined in the HTML as SVG (about 34 KB compressed).
+- Photos: lazy-loaded, in AVIF or WebP depending on the browser.
+- JavaScript: about 250 KB compressed (React, Next and Motion).
