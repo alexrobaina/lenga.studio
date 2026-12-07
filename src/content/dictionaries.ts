@@ -99,6 +99,11 @@ const es = {
       line2: "en Buenos Aires",
       text: "Platos para la carta y las redes de un bar: luz cálida, texturas y materiales que cuentan de dónde viene la comida.",
     },
+    huemul: {
+      line1: "Vuelta al Huemul,",
+      line2: "nuestra última salida",
+      text: "La travesía de varios días alrededor del cerro Huemul: el cruce del glaciar en fila, la niebla en el paso y los témpanos del lago Viedma con la última luz.",
+    },
     mendoza: {
       line1: "Salidas fotográficas",
       line2: "en Mendoza",
@@ -116,6 +121,24 @@ const es = {
     prev: "Anterior",
     next: "Siguiente",
     open: "Ver foto",
+  },
+  cases: {
+    line1: "Trabajamos con ellos.",
+    line2: "Marca, fotos y web de punta a punta.",
+    text: "Negocios de montaña que ya salen con su logo, nuestras fotos y un sitio que los trae desde Google.",
+    did: "Lo que hicimos",
+    palette: "Paleta",
+    visit: "Ver el sitio",
+    newTab: "se abre en otra pestaña",
+    desktopAlt: "Página de inicio de {name} en la computadora",
+    mobileAlt: "Página de inicio de {name} en el celular",
+    items: {
+      samay: {
+        meta: "Trekking y entrenamiento de montaña en Mendoza",
+        text: "Empezamos por el nombre: lo buscamos juntos entre doscientas opciones. Después vinieron el logo, las fotos de las salidas y un sitio con la guía de cada cerro, pensado para aparecer cuando alguien busca su primer trekking en Mendoza.",
+        did: ["Nombre y logo", "Manual de marca", "Fotos de las salidas", "Sitio web con la guía de cada cerro", "SEO y perfil de Google"],
+      },
+    },
   },
   process: {
     eyebrow: "Cómo trabajamos",
@@ -235,6 +258,12 @@ const es = {
     "mochila-mirando-valle": "Mirando el valle",
     "panoramica-cordillera": "La cordillera nevada",
     "retrato-bn-buff": "Retrato con buff",
+    "huemul-fila-glaciar": "En fila sobre el glaciar, entre piedras y hielo",
+    "huemul-grietas-niebla": "Grietas del glaciar bajo la niebla",
+    "huemul-caminante-laguna": "Camino al paso, junto a la laguna",
+    "huemul-glaciar-lago": "La lengua del glaciar entra al lago",
+    "huemul-tempanos-contraluz": "Témpanos en la costa del lago Viedma, a contraluz",
+    "huemul-tempanos-tarde": "Témpanos con la última luz",
   } as Record<string, string>,
 };
 
@@ -339,6 +368,11 @@ const en: Dict = {
       line2: "in Buenos Aires",
       text: "Dishes for a bar's menu and social media: warm light, textures and props that tell where the food comes from.",
     },
+    huemul: {
+      line1: "Huemul Circuit,",
+      line2: "our latest trip",
+      text: "The multi-day trek around Cerro Huemul: crossing the glacier in single file, fog on the pass and icebergs on Lago Viedma in the last light.",
+    },
     mendoza: {
       line1: "Photo trips",
       line2: "in Mendoza",
@@ -356,6 +390,24 @@ const en: Dict = {
     prev: "Previous",
     next: "Next",
     open: "View photo",
+  },
+  cases: {
+    line1: "Who we work with.",
+    line2: "Brand, photos and web, end to end.",
+    text: "Mountain businesses that now go out with their own logo, our photos and a website that brings people in from Google.",
+    did: "What we did",
+    palette: "Palette",
+    visit: "Visit the site",
+    newTab: "opens in a new tab",
+    desktopAlt: "{name} home page on a computer",
+    mobileAlt: "{name} home page on a phone",
+    items: {
+      samay: {
+        meta: "Trekking and mountain training in Mendoza",
+        text: "We started with the name, picked together from two hundred options. Then came the logo, the photos from their trips and a website with a guide to every peak, built to show up when someone searches for their first trek in Mendoza.",
+        did: ["Name and logo", "Brand guidelines", "Trip photography", "Website with a guide to every peak", "SEO and Google Business Profile"],
+      },
+    },
   },
   process: {
     eyebrow: "How we work",
@@ -473,6 +525,12 @@ const en: Dict = {
     "mochila-mirando-valle": "Looking over the valley",
     "panoramica-cordillera": "The snowy range",
     "retrato-bn-buff": "Portrait with buff",
+    "huemul-fila-glaciar": "Single file across the glacier, over rock and ice",
+    "huemul-grietas-niebla": "Crevasses under the fog",
+    "huemul-caminante-laguna": "Heading for the pass, along the lake",
+    "huemul-glaciar-lago": "The glacier tongue meets the lake",
+    "huemul-tempanos-contraluz": "Icebergs on the shore of Lago Viedma, against the light",
+    "huemul-tempanos-tarde": "Icebergs in the last light",
   },
 };
 

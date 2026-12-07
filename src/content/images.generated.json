@@ -236,6 +236,66 @@
     ],
     "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgBDsPJ3Qp9HusgADKbEePcfr+4LXLNrIboO1dTqW0fW7Kz4hEMgAodxBhDbxkFfeDeKeBewAA"
   },
+  "huemul-fila-glaciar": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JYwCdAB0/zkmBH3fX8pEQAP6Qg+HcGk7DA6UNr4f+qo5eYJZvvKy317aHin3vnKblE+Mu/dBqObJ/qY166N5AAAA="
+  },
+  "huemul-grietas-niebla": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoYABAAPu1krU2ppaSiMAgBMB2JZQDCgCHXHwXB40YUyAAA/sfBHZR/zeNQ4JNmS+d7kont4b753TtVE9k7qWMlJj/78AAA"
+  },
+  "huemul-caminante-laguna": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYgCdL1yBo5BrvJOL5XSyRXemAAD+jGLyCM1FcEkKsmPMf/d1s982Wrnz422MoLeU0Lr7XFmGhemYdgAAAA=="
+  },
+  "huemul-glaciar-lago": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQC7ACHXIZZT+VdFohAA/uqJgfJ5k4bjeM/QojUWo8kDUQsrKL6GdCwjkd+phBgWlYlo4AA="
+  },
+  "huemul-tempanos-contraluz": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDCgCHcqrt7sZ1V4FrmLAAAzj0j/mRckl0O3DUd1/oYWwy44319hC7EbIHIVFlKfaSgBcawAA=="
+  },
+  "huemul-tempanos-tarde": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAwCdASoYABAAPu1krU2ppaSiMAgBMB2JZQCdACHfsX+s5VfYAP7qfNNW3Il6SGvKZKbv7e6YyMSwD/lJUqqxch276FcYAAA="
+  },
   "caraotas-queso-hoja": {
     "width": 1343,
     "height": 2000,

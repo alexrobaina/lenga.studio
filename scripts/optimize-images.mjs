@@ -37,6 +37,14 @@ const PHOTOS = [
   "mendoza/valle-atardecer-rosa",
   "mendoza/mochila-mirando-valle",
   "mendoza/panoramica-cordillera",
+  // Vuelta al Huemul (noviembre 2026). Llegaron a 1200 px: pedir originales en alta.
+  // Sin publicar: huemul-glaciar-nublado (repite a grietas-niebla) y huemul-retrato-bosque (persona reconocible, falta permiso).
+  "huemul/huemul-fila-glaciar",
+  "huemul/huemul-grietas-niebla",
+  "huemul/huemul-caminante-laguna",
+  "huemul/huemul-glaciar-lago",
+  "huemul/huemul-tempanos-contraluz",
+  "huemul/huemul-tempanos-tarde",
   // Gastronomía: proyecto "Food" de Behance (Alex). Buenos Aires; la mayoría para un bar, 2016.
   "gastronomia/caraotas-queso-hoja",
   "gastronomia/tajadas-queso-hoja",

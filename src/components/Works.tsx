@@ -14,6 +14,7 @@ import { useMedia } from "@/lib/useMedia";
 import Picture, { photoRatio } from "./Picture";
 import { Reveal, Title } from "./Reveal";
 import Bleed from "./Bleed";
+import Cases from "./Cases";
 import { GALLERY, galleryPhotos } from "@/content/gallery";
 import type { Page } from "@/content/routes";
 import { useReduceMotion } from "@/lib/reducedMotion";
@@ -267,8 +268,11 @@ export default function Works({ t, page }: { t: Dict; page: Page }) {
   const home = page === "home";
   return (
     <div id="trabajos" className="works">
-      <Chalten t={t} copy={home ? t.work.chalten : t.expPage.chalten} ids={strip} skipTo={series.id} open={open} />
-      <Series id={series.id} copy={home ? t.work.food : t.work.mendoza} cols={series.cols} t={t} open={open} />
+      <Chalten t={t} copy={home ? t.work.chalten : t.expPage.chalten} ids={strip} skipTo={series[0].anchor} open={open} />
+      {series.map((s) => (
+        <Series key={s.id} id={s.anchor} copy={t.work[s.id]} cols={s.cols} t={t} open={open} />
+      ))}
+      <Cases t={t} />
       {home && <Soon t={t} />}
       <Lightbox t={t} all={all} index={index} setIndex={setIndex} />
     </div>
