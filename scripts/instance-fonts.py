@@ -1,16 +1,16 @@
-"""Fraunces recortada para la web (26/11/2026).
+"""Fraunces trimmed for the web (26/11/2026).
 
-Next descarga Fraunces variable completa: peso 100–900, tamaño óptico 9–144 y SOFT 0–100
-(117 KB la normal y 145 KB la itálica, subset latin). El sitio usa peso 400–600, tamaño óptico
-alrededor de 36–60 y SOFT 50 fijo (la Fraunces "domada" de la marca). Este script fija SOFT en 50
-y limita peso y tamaño óptico: el mismo dibujo en ~50 KB y ~62 KB, que en celular dejan llegar antes
-la ilustración del hero (LCP).
+Next downloads the full variable Fraunces: weight 100–900, optical size 9–144 and SOFT 0–100
+(117 KB regular and 145 KB italic, latin subset). The site uses weight 400–600, optical size
+around 36–60 and a fixed SOFT 50 (the brand's "tamed" Fraunces). This script pins SOFT at 50
+and limits weight and optical size: the same design in ~50 KB and ~62 KB, which on mobile lets
+the hero illustration (LCP) arrive sooner.
 
-Uso (necesita fonttools y brotli: `pip install fonttools brotli`):
+Usage (requires fonttools and brotli: `pip install fonttools brotli`):
   python3 scripts/instance-fonts.py <fraunces-latin.woff2> <fraunces-latin-italic.woff2>
 
-Las fuentes de origen son el subset "latin" de Google Fonts (las que bajaba next/font/google).
-Escribe src/lib/fonts/fraunces-latin.woff2 y src/lib/fonts/fraunces-latin-italic.woff2.
+The source fonts are the "latin" subset from Google Fonts (the ones next/font/google used to download).
+Writes src/lib/fonts/fraunces-latin.woff2 and src/lib/fonts/fraunces-latin-italic.woff2.
 """
 import sys
 from pathlib import Path

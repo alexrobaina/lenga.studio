@@ -1,9 +1,9 @@
-// "Hornea" las ilustraciones SVG de acuarela a imágenes AVIF + WebP con transparencia.
-// Los filtros de acuarela (turbulencia, desplazamiento, bordes) son muy caros para el navegador;
-// renderizados una vez acá, el sitio solo mueve imágenes y las animaciones quedan fluidas.
+// "Bakes" the watercolor SVG illustrations into AVIF + WebP images with transparency.
+// The watercolor filters (turbulence, displacement, edges) are very expensive for the browser;
+// rendered once here, the site only moves images and the animations stay smooth.
 //
-// Uso: npm run illustrations   (necesita Google Chrome instalado)
-// Fuente de verdad: src/components/scenes/*.tsx  ·  Salida: public/art/*  +  src/content/art.generated.json
+// Usage: npm run illustrations   (requires Google Chrome installed)
+// Source of truth: src/components/scenes/*.tsx  ·  Output: public/art/*  +  src/content/art.generated.json
 import fs from "node:fs";
 import path from "node:path";
 import React from "react";
@@ -22,9 +22,9 @@ type Spec = {
   el: React.ReactElement;
   w: number; // viewBox
   h: number;
-  scale: number; // escala de render (calidad)
-  out: number; // ancho final escritorio
-  mobile?: { x: number; w: number; out: number }; // recorte vertical para celular (en unidades del viewBox)
+  scale: number; // render scale (quality)
+  out: number; // final desktop width
+  mobile?: { x: number; w: number; out: number }; // vertical crop for mobile (in viewBox units)
   opaque?: boolean;
 };
 
@@ -57,7 +57,7 @@ const SPECS: Spec[] = [
   ...[0, 1, 2, 3, 4, 5].map((i) => ({ id: `blot-${i}`, el: <Blot i={i} />, w: 140, h: 140, scale: 2, out: 280 })),
 ];
 
-// Mancha de acuarela blanca (se usa como máscara para que las fotos "sangren" al aparecer).
+// White watercolor blot (used as a mask so photos "bleed" in when they appear).
 function BleedBlot() {
   return (
     <svg viewBox="0 0 600 600" aria-hidden="true">
@@ -113,7 +113,7 @@ async function main() {
         .toBuffer();
       const [aM, wM] = await encode(crop, path.join(OUT, `${s.id}-m`), s.mobile.out, s.opaque);
       entry.m = { w: s.mobile.out, h: Math.round((s.mobile.out * s.h) / s.mobile.w) };
-      note += ` · celular ${(aM / 1024).toFixed(0)} KB avif / ${(wM / 1024).toFixed(0)} KB webp`;
+      note += ` · mobile ${(aM / 1024).toFixed(0)} KB avif / ${(wM / 1024).toFixed(0)} KB webp`;
     }
     manifest[s.id] = entry;
     console.log(`✓ ${s.id.padEnd(14)} ${note}`);

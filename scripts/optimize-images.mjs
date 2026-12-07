@@ -1,5 +1,5 @@
-// Genera las fotos del sitio en AVIF + WebP en varios anchos, más un placeholder difuso.
-// Uso: npm run images   (lee de ../04-fotos/todas, escribe en public/img y src/content/images.generated.json)
+// Generates the site's photos in AVIF + WebP at several widths, plus a blurred placeholder.
+// Usage: npm run images   (reads from ../04-fotos/todas, writes to public/img and src/content/images.generated.json)
 import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,11 +8,11 @@ const SRC = path.resolve("../04-fotos/todas");
 const OUT = path.resolve("public/img");
 const JSON_OUT = path.resolve("src/content/images.generated.json");
 const WIDTHS = [480, 800, 1200, 1600];
-// Ancho máximo publicado: originales más grandes (por ejemplo, los bajados de Behance a 2000 px) se achican a esto.
+// Maximum published width: larger originals (for example, the ones downloaded from Behance at 2000 px) are scaled down to this.
 const MAX = 1600;
 
-// Solo fotos con uso aprobado. Retiradas a pedido: pareja-laguna-de-los-tres, retrato-bn-guia.
-// Pendiente de permiso del CAM: cumbre-grupal-cam.
+// Only photos approved for use. Removed on request: pareja-laguna-de-los-tres, retrato-bn-guia.
+// Pending permission from the CAM: cumbre-grupal-cam.
 const PHOTOS = [
   "chalten/atardecer-cordon-torre",
   "chalten/carpa-glaciar-1",
@@ -37,15 +37,15 @@ const PHOTOS = [
   "mendoza/valle-atardecer-rosa",
   "mendoza/mochila-mirando-valle",
   "mendoza/panoramica-cordillera",
-  // Vuelta al Huemul (noviembre 2026). Llegaron a 1200 px: pedir originales en alta.
-  // Sin publicar: huemul-glaciar-nublado (repite a grietas-niebla) y huemul-retrato-bosque (persona reconocible, falta permiso).
+  // Huemul Circuit (November 2026). They arrived at 1200 px: ask for the full-resolution originals.
+  // Unpublished: huemul-glaciar-nublado (repeats grietas-niebla) and huemul-retrato-bosque (recognizable person, permission missing).
   "huemul/huemul-fila-glaciar",
   "huemul/huemul-grietas-niebla",
   "huemul/huemul-caminante-laguna",
   "huemul/huemul-glaciar-lago",
   "huemul/huemul-tempanos-contraluz",
   "huemul/huemul-tempanos-tarde",
-  // Gastronomía: proyecto "Food" de Behance (Alex). Buenos Aires; la mayoría para un bar, 2016.
+  // Food: Alex's "Food" project on Behance. Buenos Aires; mostly for a bar, 2016.
   "gastronomia/caraotas-queso-hoja",
   "gastronomia/tajadas-queso-hoja",
   "gastronomia/tequenos-plato",
@@ -53,16 +53,16 @@ const PHOTOS = [
   "gastronomia/ensalada-cuencos",
 ];
 
-// Retratos del equipo (opcionales): 04-fotos/todas/equipo/alex.jpg y agostina.jpg (también .jpeg, .png, .webp).
-// Si están, "Nosotros" muestra las fotos en lugar de la ilustración.
+// Team portraits (optional): 04-fotos/todas/equipo/alex.jpg and agostina.jpg (also .jpeg, .png, .webp).
+// If present, "Nosotros" (About) shows the photos instead of the illustration.
 const EXTS = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG"];
 const findSource = (p) => EXTS.map((e) => path.join(SRC, `${p}${e}`)).find((f) => fs.existsSync(f));
 for (const who of ["alex", "agostina"]) if (findSource(`equipo/${who}`)) PHOTOS.push(`equipo/${who}`);
 
-// En el hosting (Vercel, etc.) solo se sube la carpeta web/: los originales de ../04-fotos no están.
-// En ese caso se usan las imágenes ya generadas (public/img + images.generated.json) y no se hace nada.
+// On the host (Vercel, etc.) only the web/ folder is uploaded: the originals in ../04-fotos aren't there.
+// In that case the already generated images (public/img + images.generated.json) are used and nothing is done.
 if (!fs.existsSync(SRC)) {
-  console.log(`· No está ${SRC}: se usan las fotos ya generadas en public/img.`);
+  console.log(`· ${SRC} not found: using the photos already generated in public/img.`);
   process.exit(0);
 }
 
@@ -74,21 +74,21 @@ for (const p of PHOTOS) {
   const file = findSource(p);
   const id = path.basename(p);
   if (!file) {
-    // Falta el original: se conserva lo ya generado, si existe.
+    // The original is missing: keep what was already generated, if any.
     if (previous[id]) manifest[id] = previous[id];
-    console.warn(`! Falta el original de ${p}${previous[id] ? " (se conserva la versión generada)" : ""}`);
+    console.warn(`! Missing original for ${p}${previous[id] ? " (keeping the generated version)" : ""}`);
     continue;
   }
   const img = sharp(file).rotate();
   const meta = await img.metadata();
-  // Dimensiones publicadas: como máximo MAX de ancho, manteniendo la proporción.
+  // Published dimensions: at most MAX wide, keeping the aspect ratio.
   const scale = Math.min(1, MAX / meta.width);
   const width = Math.round(meta.width * scale);
   const height = Math.round(meta.height * scale);
   const widths = WIDTHS.filter((w) => w < width).concat(width).filter((v, i, a) => a.indexOf(v) === i);
   for (const w of widths) {
     const base = path.join(OUT, `${id}-${w}`);
-    // Reducción + enfoque leve (recupera nitidez perdida al achicar) y codificación eficiente.
+    // Downscale + light sharpening (recovers sharpness lost when shrinking) and efficient encoding.
     const resized = () => sharp(file).rotate().resize(w).sharpen({ sigma: w < 1000 ? 0.6 : 0.4 });
     if (!fs.existsSync(`${base}.avif`)) await resized().avif({ quality: 50, effort: 8, chromaSubsampling: "4:2:0" }).toFile(`${base}.avif`);
     if (!fs.existsSync(`${base}.webp`)) await resized().webp({ quality: 72, smartSubsample: true, effort: 6 }).toFile(`${base}.webp`);
@@ -106,7 +106,7 @@ for (const p of PHOTOS) {
 fs.mkdirSync(path.dirname(JSON_OUT), { recursive: true });
 fs.writeFileSync(JSON_OUT, JSON.stringify(manifest, null, 2));
 
-// Imagen para compartir en redes (Open Graph), 1200 × 630.
+// Social sharing image (Open Graph), 1200 × 630.
 const ogLogo = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#121a16" stop-opacity="0"/><stop offset="1" stop-color="#121a16" stop-opacity="0.85"/></linearGradient></defs>
   <rect width="1200" height="630" fill="url(#g)"/>
