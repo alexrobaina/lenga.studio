@@ -30,9 +30,10 @@ export default function Home({ lang, page = "home" }: { lang: Lang; page?: Page 
         {home ? (
           <>
             <Opening t={t} />
-            <Works t={t} page={page} />
+            <Works t={t} page={page} part="business" />
             <Services t={t} />
             <Process t={t} />
+            <Works t={t} page={page} part="mountain" />
             <ExpeditionsTeaser t={t} />
             <About t={t} />
             <Contact t={t} message={message} />

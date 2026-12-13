@@ -111,8 +111,15 @@ function Info({ c, t }: { c: Case; t: Dict }) {
   const copy = t.cases.items[c.id];
   return (
     <div className="case-info">
-      <h3 className="case-name">
-        <img src={c.logo} alt={c.name} width={Math.round(34 * c.logoRatio)} height={34} />
+      <h3 className={`case-name ${c.wordmark ? "has-wordmark" : ""}`}>
+        {c.wordmark ? (
+          <>
+            <img src={c.logo} alt="" width={Math.round(34 * c.logoRatio)} height={34} />
+            <span>{c.name}</span>
+          </>
+        ) : (
+          <img src={c.logo} alt={c.name} width={Math.round(34 * c.logoRatio)} height={34} />
+        )}
       </h3>
       <p className="case-meta">
         {copy.meta}, {c.year}

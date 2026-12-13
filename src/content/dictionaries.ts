@@ -25,8 +25,8 @@ const es = {
   },
   hero: {
     line1: "Fotos, web y redes",
-    line2: "para negocios de montaña.",
-    sub: "Somos Alex y Agostina, fotógrafos de montaña. Esta temporada trabajamos en El Chaltén.",
+    line2: "para llenar mesas y camas.",
+    sub: "Somos Alex y Agostina, fotógrafos de montaña. Esta temporada estamos en El Chaltén y pasamos por tu local.",
     primary: "Escribinos por WhatsApp",
     secondary: "Ver trabajos",
     scroll: "Bajá despacio",
@@ -39,7 +39,7 @@ const es = {
     line2: "Del resto nos ocupamos nosotros.",
     forLabel: "Para",
     cta: "Lo quiero",
-    sample: "Ver fotos de platos",
+    samples: { tables: "Ver fotos de platos", web: "Ver sitios que hicimos" } as Record<string, string>,
     note: "Armamos el presupuesto según tu negocio. Escribinos y te respondemos el mismo día.",
     items: [
       {
@@ -60,7 +60,7 @@ const es = {
         key: "web",
         title: "Que te encuentren",
         for: "Cualquier negocio del pueblo",
-        includes: ["Sitio liviano en español e inglés", "Google Maps y reseñas al día", "Botón de WhatsApp y reservas"],
+        includes: ["Sitio liviano en español e inglés", "Google Maps y reseñas al día", "Reservas por la web o por WhatsApp"],
         message: "Hola Lenga Studio, me interesa el paquete «Que te encuentren» (web) para mi negocio.",
       },
       {
@@ -137,7 +137,7 @@ const es = {
   cases: {
     line1: "Trabajamos con ellos.",
     line2: "Marca, fotos y web de punta a punta.",
-    text: "Negocios de montaña que ya salen con su logo, nuestras fotos y un sitio que los trae desde Google.",
+    text: "Un restaurante y una empresa de trekking que hoy venden con nuestras fotos y un sitio hecho a su medida.",
     did: "Lo que hicimos",
     palette: "Paleta",
     visit: "Ver el sitio",
@@ -145,6 +145,11 @@ const es = {
     desktopAlt: "Página de inicio de {name} en la computadora",
     mobileAlt: "Página de inicio de {name} en el celular",
     items: {
+      "el-muro": {
+        meta: "Fonda de montaña en El Chaltén",
+        text: "Una fonda con veinticinco años al pie del sendero. Hicimos las fotos del cordero en la cruz y de los platos, y un sitio en español, inglés y francés con la carta completa, un QR para las mesas y reservas de mesa. El equipo cambia la carta, las fotos y los textos desde su propio panel, sin llamarnos.",
+        did: ["Fotos de platos y del patio", "Sitio en tres idiomas", "Carta con QR para las mesas", "Sistema de reservas", "Panel para el equipo"],
+      },
       samay: {
         meta: "Trekking y entrenamiento de montaña en Mendoza",
         text: "Empezamos por el nombre: lo buscamos juntos entre doscientas opciones. Después vinieron el logo, las fotos de las salidas y un sitio con la guía de cada cerro, pensado para aparecer cuando alguien busca su primer trekking en Mendoza.",
@@ -310,8 +315,8 @@ const en: Dict = {
   },
   hero: {
     line1: "Photos, websites and social media",
-    line2: "for mountain businesses.",
-    sub: "We're Alex and Agostina, mountain photographers. This season we're working in El Chaltén.",
+    line2: "to fill tables and beds.",
+    sub: "We're Alex and Agostina, mountain photographers. This season we're in El Chaltén, and we come to you.",
     primary: "Message us on WhatsApp",
     secondary: "See our work",
     scroll: "Scroll slowly",
@@ -324,7 +329,7 @@ const en: Dict = {
     line2: "We'll take care of the rest.",
     forLabel: "For",
     cta: "I want this",
-    sample: "See food photos",
+    samples: { tables: "See food photos", web: "See sites we built" } as Record<string, string>,
     note: "We quote according to your business. Message us and we'll reply the same day.",
     items: [
       {
@@ -345,7 +350,7 @@ const en: Dict = {
         key: "web",
         title: "Get found",
         for: "Any business in town",
-        includes: ["Light website in Spanish and English", "Google Maps and reviews up to date", "WhatsApp and booking button"],
+        includes: ["Light website in Spanish and English", "Google Maps and reviews up to date", "Bookings on the site or over WhatsApp"],
         message: "Hi Lenga Studio, I'm interested in the “Get found” (website) package for my business.",
       },
       {
@@ -422,7 +427,7 @@ const en: Dict = {
   cases: {
     line1: "Who we work with.",
     line2: "Brand, photos and web, end to end.",
-    text: "Mountain businesses that now go out with their own logo, our photos and a website that brings people in from Google.",
+    text: "A restaurant and a trekking company that now sell with our photos and a website made for them.",
     did: "What we did",
     palette: "Palette",
     visit: "Visit the site",
@@ -430,6 +435,11 @@ const en: Dict = {
     desktopAlt: "{name} home page on a computer",
     mobileAlt: "{name} home page on a phone",
     items: {
+      "el-muro": {
+        meta: "Mountain restaurant in El Chaltén",
+        text: "A restaurant with twenty-five years at the foot of the trail. We shot the lamb on the cross and the dishes, and built a site in Spanish, English and French with the full menu, a QR code for the tables and table bookings. The team updates the menu, photos and copy from their own panel, without calling us.",
+        did: ["Dish and patio photography", "Site in three languages", "Menu with a QR for the tables", "Booking system", "Panel for the team"],
+      },
       samay: {
         meta: "Trekking and mountain training in Mendoza",
         text: "We started with the name, picked together from two hundred options. Then came the logo, the photos from their trips and a website with a guide to every peak, built to show up when someone searches for their first trek in Mendoza.",

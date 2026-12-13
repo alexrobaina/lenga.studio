@@ -14,8 +14,8 @@ const ICONS: Record<string, string[]> = {
   expedition: ["M3 19l6-10 4 6 2-3 6 7z", "M9 9V4l4 1.5L9 7"],
 };
 
-// Packages with a Works series that showcases them: the owner sees photos of their trade before writing.
-const SAMPLES: Record<string, string> = { tables: "#gastronomia" };
+// Packages with proof on the page: the owner sees work from their trade before writing.
+const SAMPLES: Record<string, string> = { tables: "#gastronomia", web: "#clientes" };
 
 // Packages by the owner's goal (not by service): each one opens WhatsApp with the message already written.
 export default function Services({ t }: { t: Dict }) {
@@ -42,7 +42,7 @@ export default function Services({ t }: { t: Dict }) {
                 </a>
                 {SAMPLES[it.key] && (
                   <a className="package-sample" href={SAMPLES[it.key]}>
-                    {p.sample}
+                    {p.samples[it.key]}
                   </a>
                 )}
               </div>

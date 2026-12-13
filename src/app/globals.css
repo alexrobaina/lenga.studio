@@ -2764,6 +2764,17 @@ h3.h2 {
   width: auto;
   height: clamp(26px, 2.6vw, 34px);
 }
+.case-name.has-wordmark {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+.case-name.has-wordmark span {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(28px, 2.8vw, 36px);
+  font-weight: 400;
+  line-height: 1;
+}
 .case-meta {
   color: var(--case-accent);
   margin: 18px 0 0;
@@ -2854,7 +2865,7 @@ h3.h2 {
   position: relative;
 }
 .case-browser {
-  background: #0c1626;
+  background: color-mix(in srgb, var(--case-bg), #000 35%);
   border-radius: 14px;
   overflow: hidden;
   box-shadow:
@@ -2862,7 +2873,7 @@ h3.h2 {
     0 0 0 1px #ffffff14;
 }
 .case-browser-bar {
-  background: #1c2c44;
+  background: color-mix(in srgb, var(--case-bg), #fff 6%);
   align-items: center;
   gap: 14px;
   height: 34px;
@@ -2903,7 +2914,7 @@ h3.h2 {
   will-change: transform;
 }
 .case-phone {
-  background: #0c1626;
+  background: color-mix(in srgb, var(--case-bg), #000 35%);
   border-radius: 30px;
   width: 27%;
   padding: 7px;

@@ -261,21 +261,34 @@ function Lightbox({ t, all, index, setIndex }: { t: Dict; all: string[]; index: 
   );
 }
 
-export default function Works({ t, page }: { t: Dict; page: Page }) {
+// On the home page Works is split in two so the owner sees proof from their trade before the packages:
+// "business" (food chapters, client cases and the closing call) goes right after the hero, and "mountain"
+// (the El Chaltén strip) goes after "Cómo trabajamos", leading into the band for agencies.
+// The expeditions page keeps everything in one block (no `part`).
+export const MOUNTAIN_SKIP_TO = "para-agencias";
+
+export default function Works({ t, page, part }: { t: Dict; page: Page; part?: "business" | "mountain" }) {
   const [index, setIndex] = useState<number | null>(null);
   const { strip, food, series } = GALLERY[page];
-  const all = galleryPhotos(page);
-  const open = (id: string) => setIndex(all.indexOf(id));
   const home = page === "home";
+  const showStrip = part !== "business";
+  const showRest = part !== "mountain";
+  const all = galleryPhotos(page).filter((id) => (strip.includes(id) ? showStrip : showRest));
+  const open = (id: string) => setIndex(all.indexOf(id));
+  const skipTo = part === "mountain" ? MOUNTAIN_SKIP_TO : food ? FOOD_ANCHOR : series[0].anchor;
   return (
-    <div id="trabajos" className="works">
-      <Chalten t={t} copy={home ? t.work.chalten : t.expPage.chalten} ids={strip} skipTo={food ? FOOD_ANCHOR : series[0].anchor} open={open} />
-      {food && <Food t={t} places={food} open={open} />}
-      {series.map((s) => (
-        <Series key={s.id} id={s.anchor} copy={t.work[s.id]} cols={s.cols} t={t} open={open} />
-      ))}
-      <Cases t={t} />
-      {home && <Soon t={t} />}
+    <div id={part === "mountain" ? "montana" : "trabajos"} className="works">
+      {showStrip && <Chalten t={t} copy={home ? t.work.chalten : t.expPage.chalten} ids={strip} skipTo={skipTo} open={open} />}
+      {showRest && (
+        <>
+          {food && <Food t={t} places={food} open={open} />}
+          {series.map((s) => (
+            <Series key={s.id} id={s.anchor} copy={t.work[s.id]} cols={s.cols} t={t} open={open} />
+          ))}
+          <Cases t={t} />
+          {home && <Soon t={t} />}
+        </>
+      )}
       <Lightbox t={t} all={all} index={index} setIndex={setIndex} />
     </div>
   );

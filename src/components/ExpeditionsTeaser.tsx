@@ -6,6 +6,7 @@ import type { Dict } from "@/content/dictionaries";
 import { ROUTES } from "@/content/routes";
 import { RIDGE, RIDGE_MOON, RIDGE_PHOTO } from "@/content/ridge";
 import Picture from "./Picture";
+import { MOUNTAIN_SKIP_TO } from "./Works";
 
 // On the home page, for businesses: a full-bleed photo band that sends agencies and guides to their page.
 // The photo is the sunset over the Torre range; when it enters the viewport the logo line is drawn over the
@@ -16,7 +17,7 @@ export default function ExpeditionsTeaser({ t }: { t: Dict }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -25% 0px" });
   return (
-    <section ref={ref} className={`xt ${inView ? "is-in" : ""}`} aria-labelledby="xt-title">
+    <section ref={ref} id={MOUNTAIN_SKIP_TO} className={`xt ${inView ? "is-in" : ""}`} aria-labelledby="xt-title">
       {/* Torn-paper edges, as in "Cómo trabajamos": the photo enters and leaves the cream paper. */}
       <svg className="paper-edge paper-edge--top" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
         <path filter="url(#torn)" d="M0 0 H1440 V14 L1330 24 L1210 12 L1090 26 L960 14 L840 28 L720 16 L600 27 L470 13 L350 25 L230 15 L110 26 L0 16 Z" fill="var(--cream)" />
