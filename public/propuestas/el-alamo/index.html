@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El Álamo · Propuesta de rediseño</title>
+<meta name="description" content="Propuesta de rediseño del sitio de El Álamo (El Chaltén y Comandante Luis Piedra Buena), preparada por Lenga Studio.">
+<link rel="icon" href="/propuestas/el-alamo/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  /* Tokens */
+  :root {
+    --frost: #EEEFEB;      /* page ground */
+    --lake: #DCE7EB;       /* El Chaltén chapter ground (pale of the blue house) */
+    --ink: #1B1E1A;        /* text, the poplar silhouette of the logo */
+    --stone: #5E625B;      /* secondary text */
+    --rule: #C9CCC4;       /* dividers on frost */
+    --rule-lake: #B8C8CE;  /* dividers on lake */
+    --gate: #9B301C;       /* action + consult plane, the logo red */
+    --gate-dark: #7E2614;
+    --paper: #FFFFFF;
+
+    --f: "Archivo", system-ui, sans-serif;
+    --wide: 125;
+    --semi: 112;
+
+    --s-body: 1.0625rem;   /* 17px */
+    --s-lead: 1.375rem;    /* 22px */
+    --s-h3: 1.75rem;       /* 28px */
+    --s-h2: clamp(3.25rem, 9vw, 8.5rem);
+    --s-h1: clamp(4rem, 12vw, 10.5rem);
+
+    --gutter: clamp(16px, 4vw, 56px);
+    --max: 1320px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--frost); color: var(--ink);
+    font-family: var(--f); font-size: var(--s-body); line-height: 1.55;
+    font-variation-settings: "wdth" 100;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gate); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .wide { font-variation-settings: "wdth" var(--wide); }
+  .semi { font-variation-settings: "wdth" var(--semi); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Pitch notice */
+  .notice {
+    background: var(--ink); color: #D9DBD4; font-size: .8125rem; text-align: center;
+    padding: 8px var(--gutter); line-height: 1.4;
+  }
+
+  /* Header */
+  .bar {
+    position: sticky; z-index: 10; top: 0; background: rgba(238,239,235,.94);
+    backdrop-filter: blur(10px); transition: box-shadow .3s;
+  }
+  .bar.is-solid { box-shadow: 0 1px 0 var(--rule); }
+  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+  .brand img { width: 42px; height: 42px; }
+  .brand span { font-weight: 700; font-size: 1.125rem; letter-spacing: -.01em; font-variation-settings: "wdth" 118; }
+  .bar nav { display: flex; gap: 26px; }
+  .bar nav a { text-decoration: none; font-weight: 500; font-size: .9688rem; }
+  .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 22px; border: 0; border-radius: 3px;
+    background: var(--gate); color: #fff; font: 600 1rem/1 var(--f);
+    font-variation-settings: "wdth" 108; text-decoration: none; cursor: pointer;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--gate-dark); }
+  .btn--light { background: #fff; color: var(--gate); }
+  .btn--light:hover { background: #F4E5E1; }
+  .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--gate); }
+  .link:hover { color: var(--gate); }
+
+  /* Hero */
+  .hero__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); gap: 20px clamp(32px, 5vw, 72px); align-items: end; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(24px, 3vw, 40px); }
+  .hero h1 {
+    margin: 0 0 -.06em; white-space: nowrap; font-size: var(--s-h1); line-height: .86; font-weight: 640; letter-spacing: -.035em;
+    font-variation-settings: "wdth" var(--wide);
+  }
+  .hero__sub { margin: 0 0 .5em; max-width: 30ch; font-size: var(--s-lead); line-height: 1.35; font-weight: 500; justify-self: end; }
+  .hero__img { position: relative; height: clamp(440px, 72vh, 780px); overflow: hidden; }
+  .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; animation: settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1); } }
+  .hero__go { position: absolute; left: 0; right: 0; bottom: clamp(16px, 3vw, 36px); }
+  .hero__go .wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px;
+    background: rgba(255,255,255,.92); color: var(--ink); text-decoration: none; border-radius: 3px;
+    font-weight: 600; font-variation-settings: "wdth" 108;
+  }
+  .chip small { font-weight: 400; color: var(--stone); font-size: .875rem; }
+  .chip:hover { background: #fff; }
+
+  /* Intro + two places */
+  .places { padding: clamp(72px, 10vw, 140px) 0 clamp(72px, 9vw, 120px); }
+  .places__lead {
+    margin: 0 0 clamp(40px, 6vw, 72px); max-width: 24ch;
+    font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.12; font-weight: 500; letter-spacing: -.02em;
+    font-variation-settings: "wdth" var(--semi);
+  }
+  .places__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+  .place { text-decoration: none; display: block; }
+  .place__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--rule); }
+  .place__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .place:hover .place__img img { transform: scale(1.03); }
+  .place h3 { margin: 18px 0 4px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
+  .place p { margin: 0 0 14px; color: var(--stone); }
+
+  /* Chapters */
+  .chapter { padding: clamp(72px, 10vw, 140px) 0; }
+  .chapter--lake { background: var(--lake); }
+  .chapter__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 56px; margin-bottom: clamp(40px, 6vw, 72px); }
+  .chapter__head h2 { grid-column: 1 / -1; }
+  .chapter__intro { grid-column: 2; }
+  .chapter h2 {
+    margin: 0; font-size: var(--s-h2); line-height: .88; font-weight: 640; letter-spacing: -.035em;
+    font-variation-settings: "wdth" var(--wide);
+  }
+  .chapter__intro p { margin: 0 0 16px; font-size: 1.1875rem; line-height: 1.5; max-width: 46ch; }
+  .addr { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+  .addr li { display: flex; gap: 8px; align-items: center; }
+  .addr svg { flex: none; color: var(--gate); }
+
+  /* Photo mosaic */
+  .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+  .mosaic figure { margin: 0; position: relative; overflow: hidden; background: var(--rule-lake); }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; }
+  .mosaic figcaption {
+    position: absolute; left: 0; bottom: 0; padding: 6px 10px; margin: 10px;
+    background: rgba(27,30,26,.78); color: #fff; font-size: .8125rem; line-height: 1.3; border-radius: 2px;
+  }
+  .m-a { grid-column: span 8; grid-row: span 2; aspect-ratio: 4 / 3; }
+  .m-b, .m-c { grid-column: span 4; }
+  .m-d, .m-e { grid-column: span 6; aspect-ratio: 16 / 9; }
+
+  /* Stay blocks */
+  .stay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); padding-top: clamp(48px, 6vw, 80px); margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--rule-lake); }
+  .stay h3 { margin: 0 0 12px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
+  .stay__text > p { margin: 0 0 28px; max-width: 46ch; font-size: 1.1875rem; }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  .lists h4 { margin: 0 0 10px; font-size: .9375rem; font-weight: 700; font-variation-settings: "wdth" 108; }
+  .lists ul { margin: 0; padding: 0; list-style: none; }
+  .lists li { padding: 7px 0; border-top: 1px solid var(--rule-lake); font-size: .9688rem; line-height: 1.4; }
+  .lists li em { font-style: normal; color: var(--stone); }
+  .stay__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+  .stay__photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--rule-lake); }
+  .stay__photos .big { grid-column: span 2; aspect-ratio: 3 / 2; }
+
+  /* Before arriving */
+  .rules { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--rule-lake); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 5vw, 80px); }
+  .rules h3 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
+  .rules dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; }
+  .rules dt, .rules dd { margin: 0; padding: 14px 0; border-top: 1px solid var(--rule-lake); }
+  .rules dt { font-weight: 700; padding-right: 32px; font-variation-settings: "wdth" 108; }
+  .rules dd { color: var(--ink); }
+  .rules dd span { color: var(--stone); }
+
+  /* Piedra Buena */
+  .pb-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
+  .pb-intro figure { margin: 0; }
+  .pb-intro figcaption { margin-top: 8px; font-size: .8125rem; color: var(--stone); }
+  .pb-intro img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .house { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(28px, 4vw, 64px); padding: clamp(32px, 4vw, 48px) 0; border-top: 1px solid var(--rule); }
+  .house:last-child { border-bottom: 1px solid var(--rule); }
+  .house img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--rule); }
+  .house h3 { margin: 0 0 6px; font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
+  .house__size { margin: 0 0 16px; font-size: 1.1875rem; font-weight: 500; }
+  .house p { margin: 0 0 14px; max-width: 52ch; }
+  .house .addr { margin: 18px 0 22px; }
+
+  /* Consult */
+  .consult { background: var(--gate); color: #fff; padding: clamp(72px, 10vw, 140px) 0; }
+  .consult .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px clamp(32px, 6vw, 96px); }
+  .consult h2 { margin: 0 0 20px; font-size: clamp(2.75rem, 6.4vw, 5.75rem); line-height: .92; font-weight: 640; letter-spacing: -.035em; font-variation-settings: "wdth" var(--wide); }
+  .consult p { margin: 0 0 14px; max-width: 38ch; font-size: 1.1875rem; }
+  .consult .call { margin-top: 28px; font-size: 1.0625rem; }
+  .consult .call a { font-weight: 700; font-size: 1.5rem; display: inline-block; margin-top: 4px; text-underline-offset: 6px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; align-content: start; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field--full { grid-column: span 2; }
+  label { font-size: .9375rem; font-weight: 600; }
+  input, select {
+    width: 100%; min-height: 52px; padding: 0 14px; border-radius: 3px;
+    border: 1.5px solid rgba(255,255,255,.55); background: rgba(0,0,0,.12); color: #fff;
+    font: 500 1rem var(--f); color-scheme: dark;
+  }
+  select option { color: var(--ink); background: #fff; }
+  input::placeholder { color: rgba(255,255,255,.65); }
+  input:focus-visible, select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-color: #fff; }
+  form .btn { grid-column: span 2; min-height: 56px; font-size: 1.0625rem; margin-top: 6px; }
+  .form-note { grid-column: span 2; margin: 0; font-size: .875rem; color: rgba(255,255,255,.82); }
+
+  /* Footer */
+  footer { background: var(--ink); color: #D9DBD4; padding: 64px 0 40px; font-size: .9688rem; }
+  footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 32px; }
+  footer h4 { margin: 0 0 10px; color: #fff; font-size: 1rem; font-variation-settings: "wdth" 112; }
+  footer p { margin: 0 0 6px; }
+  footer a { color: #fff; }
+  .foot-brand { display: flex; gap: 12px; align-items: center; color: #fff; font-weight: 700; font-size: 1.125rem; font-variation-settings: "wdth" 118; }
+  .foot-brand img { width: 44px; height: 44px; }
+  .credit { grid-column: 1 / -1; margin-top: 32px; padding-top: 20px; border-top: 1px solid #3A3E38; font-size: .8125rem; color: #A3A79E; }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .bar nav { display: none; }
+    .chapter__intro { grid-column: 1 / -1; }
+    .chapter__head, .stay, .rules, .pb-intro, .consult .wrap { grid-template-columns: 1fr; }
+    .stay__photos { order: -1; }
+    footer .wrap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .bar .wrap { height: 64px; gap: 12px; }
+    .brand img { width: 36px; height: 36px; }
+    .bar .btn { min-height: 44px; padding: 0 14px; font-size: .9375rem; }
+    .hero__top { grid-template-columns: 1fr; }
+    .hero__sub { justify-self: start; font-size: 1.1875rem; }
+    .hero__img { height: 62svh; min-height: 420px; }
+    .hero__img img { object-position: 40% 70%; }
+    .hero__go .wrap { flex-direction: column; }
+    .chip { justify-content: space-between; }
+    .places__grid { grid-template-columns: 1fr; }
+    .mosaic { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m-a { grid-column: span 2; grid-row: auto; }
+    .m-b, .m-c, .m-d, .m-e { grid-column: span 1; aspect-ratio: 1 / 1; }
+    .lists { grid-template-columns: 1fr; }
+    .rules dl { grid-template-columns: 1fr; }
+    .rules dt { padding-bottom: 2px; }
+    .rules dd { border-top: 0; padding-top: 0; }
+    .house { grid-template-columns: 1fr; }
+    form { grid-template-columns: 1fr; }
+    .field--full, form .btn, .form-note { grid-column: auto; }
+    footer .wrap { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="notice">Propuesta de rediseño preparada por Lenga Studio. No es el sitio oficial de El Álamo.</div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="El Álamo, inicio">
+      <img src="/propuestas/el-alamo/img/logo.jpg" alt="" width="42" height="42">
+      <span>El Álamo</span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#el-chalten">El Chaltén</a>
+      <a href="#piedra-buena">Piedra Buena</a>
+    </nav>
+    <a class="btn" href="#consultar">Consultar fechas</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__top">
+      <h1>El Álamo</h1>
+      <p class="hero__sub">Hostería y departamentos en El Chaltén. Hotel, hostería y departamentos en Comandante Luis Piedra Buena.</p>
+    </div>
+    <div class="hero__img">
+      <img src="/propuestas/el-alamo/img/ch-casa.jpg" alt="La hostería El Álamo en El Chaltén: una casa de madera azul con ventanales, cerca de madera y el cerro detrás." width="1800" height="1350" fetchpriority="high">
+      <div class="hero__go"><div class="wrap">
+        <a class="chip" href="#el-chalten">El Chaltén <small>al pie de la cordillera</small></a>
+        <a class="chip" href="#piedra-buena">Piedra Buena <small>sobre la Ruta 3</small></a>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="places" aria-label="Dónde estamos">
+    <div class="wrap">
+      <p class="places__lead">Cinco casas en dos pueblos de Santa Cruz: una para el que viene a caminar la montaña y otras para el que viene por la ruta.</p>
+      <div class="places__grid">
+        <a class="place" href="#el-chalten">
+          <div class="place__img"><img src="/propuestas/el-alamo/img/hero.jpg" alt="El desayunador de la hostería en El Chaltén: techo de madera, mesas y dos ventanales que miran al cerro." loading="lazy" width="2000" height="1500"></div>
+          <h3>El Chaltén</h3>
+          <p>Hostería y departamentos, abiertos en temporada.</p>
+          <span class="link">Ver El Chaltén</span>
+        </a>
+        <a class="place" href="#piedra-buena">
+          <div class="place__img"><img src="/propuestas/el-alamo/img/pb-puente.jpg" alt="El puente rojo sobre el río Santa Cruz, en Comandante Luis Piedra Buena." loading="lazy" width="600" height="403"></div>
+          <h3>Piedra Buena</h3>
+          <p>Hotel, hostería y departamentos, todo el año.</p>
+          <span class="link">Ver Piedra Buena</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- El Chaltén -->
+  <section class="chapter chapter--lake" id="el-chalten">
+    <div class="wrap">
+      <div class="chapter__head">
+        <h2>El&nbsp;Chaltén</h2>
+        <div class="chapter__intro">
+          <p>Una casa de madera azul sobre la avenida San Martín, con un desayunador de ventanales que miran al cerro. Para volver del sendero, darse una ducha caliente y planear el día siguiente con un mapa sobre la mesa.</p>
+          <ul class="addr">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. San Martín 198</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mosaic">
+        <figure class="m-a"><img src="/propuestas/el-alamo/img/hero.jpg" alt="Desayunador con techo de vigas de madera y ventanales al cerro." loading="lazy" width="2000" height="1500"><figcaption>El desayunador</figcaption></figure>
+        <figure class="m-b"><img src="/propuestas/el-alamo/img/ch-recepcion.jpg" alt="Recepción con mostrador de madera y el comedor detrás." loading="lazy" width="1400" height="1050"></figure>
+        <figure class="m-c"><img src="/propuestas/el-alamo/img/ch-estar.jpg" alt="Estar con sillones y ventanas apaisadas hacia la montaña." loading="lazy" width="1400" height="1050"><figcaption>El estar de la planta alta</figcaption></figure>
+        <figure class="m-d"><img src="/propuestas/el-alamo/img/ch-habitacion.jpg" alt="Habitación doble con luz cálida, mesas de luz y escritorio." loading="lazy" width="1400" height="1050"></figure>
+        <figure class="m-e"><img src="/propuestas/el-alamo/img/ch-desayuno.jpg" alt="Dos huéspedes desayunan frente al ventanal." loading="lazy" width="1400" height="1050"></figure>
+      </div>
+
+      <div class="stay">
+        <div class="stay__text">
+          <h3>La hostería</h3>
+          <p>Habitaciones con baño privado, calefacción central y limpieza todos los días. Te ayudamos a reservar transfers y excursiones, y te guardamos el equipaje si salís a acampar.</p>
+          <div class="lists">
+            <div>
+              <h4>En la habitación</h4>
+              <ul>
+                <li>Baño privado con bañera, ducha y bidé</li>
+                <li>Toallas y artículos de aseo</li>
+                <li>Colchón de resortes y sommier</li>
+                <li>Ropa de cama y almohadas extra</li>
+                <li>Escritorio y mesas de luz con lámpara</li>
+                <li>Placard, perchas y caja de seguridad</li>
+                <li>Calefacción por radiadores y agua caliente las 24 horas</li>
+              </ul>
+            </div>
+            <div>
+              <h4>En la casa</h4>
+              <ul>
+                <li>Desayuno en el desayunador</li>
+                <li>Wifi sin cargo</li>
+                <li>Estar con juegos de mesa y libros</li>
+                <li>Guarda equipaje</li>
+                <li>Información, transfers y excursiones</li>
+                <li>Sala de masajes <em>(con cargo)</em></li>
+                <li>El Álamo Taxi <em>(con cargo)</em></li>
+                <li>Hablamos español e inglés</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="stay__photos">
+          <img src="/propuestas/el-alamo/img/ch-cartel.jpg" alt="Frente de la hostería con el cartel de madera de El Álamo." loading="lazy" class="big" width="1400" height="1050">
+        </div>
+      </div>
+
+      <div class="stay">
+        <div class="stay__photos">
+          <img src="/propuestas/el-alamo/img/dp-cabana.jpg" alt="Departamento de madera verde entre álamos, con cerca de troncos." loading="lazy" class="big" width="1400" height="933">
+          <img src="/propuestas/el-alamo/img/dp-cocina.jpg" alt="Cocina del departamento con anafe, pava, cafetera y utensilios." loading="lazy" width="1200" height="800">
+          <img src="/propuestas/el-alamo/img/dp-dormitorio.jpg" alt="Dormitorio con cama doble y acolchado azul." loading="lazy" width="1200" height="800">
+        </div>
+        <div class="stay__text">
+          <h3>Los departamentos</h3>
+          <p>Para quien prefiere cocinar a su hora y tener su propia puerta. Dormitorio separado del living, cocina equipada y baño con ducha.</p>
+          <div class="lists">
+            <div>
+              <h4>Cocina</h4>
+              <ul>
+                <li>Anafe eléctrico <em>(sin horno)</em></li>
+                <li>Microondas y heladera</li>
+                <li>Pava eléctrica y cafetera</li>
+                <li>Vajilla y utensilios</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Dormitorio y baño</h4>
+              <ul>
+                <li>Cama doble</li>
+                <li>Placard con estantes y ventana</li>
+                <li>Baño privado con ducha</li>
+                <li>Secador de pelo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules">
+        <h3>Antes de llegar</h3>
+        <dl class="num">
+          <dt>Ingreso</dt><dd>De 15 a 23 h. <span>Avisanos a qué hora llegás.</span></dd>
+          <dt>Salida</dt><dd>Hasta las 10:30 h.</dd>
+          <dt>Temporada</dt><dd>Abrimos solo en los meses de temporada.</dd>
+          <dt>Chicos</dt><dd>De todas las edades. <span>Desde los 6 años pagan como adultos. No hay cunas ni camas adicionales.</span></dd>
+          <dt>Mascotas</dt><dd>No se admiten.</dd>
+          <dt>Humo</dt><dd>Todos los ambientes son libres de humo.</dd>
+          <dt>Auto</dt><dd>No tenemos estacionamiento propio.</dd>
+          <dt>Pago</dt><dd>Efectivo, tarjeta de crédito y débito.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Piedra Buena -->
+  <section class="chapter" id="piedra-buena">
+    <div class="wrap">
+      <div class="chapter__head">
+        <h2>Piedra Buena</h2>
+        <div class="chapter__intro">
+          <p>Comandante Luis Piedra Buena, sobre la Ruta 3 y el río Santa Cruz. Tres casas para cortar el viaje o quedarse unos días: hotel y hostería con desayuno y estacionamiento, y departamentos con cocina para familias y grupos.</p>
+        </div>
+      </div>
+
+      <div class="houses">
+        <article class="house">
+          <img src="/propuestas/el-alamo/img/pb-hotel.jpg" alt="Fachada del Hotel El Álamo, edificio de dos plantas con techo de chapa." loading="lazy" width="600" height="399">
+          <div>
+            <h3>Hotel El Álamo</h3>
+            <p class="house__size">18 habitaciones, en el acceso a la ciudad</p>
+            <p>Habitaciones amplias y luminosas, todas con baño privado, televisión, aire acondicionado, calefacción y vista a la ciudad. Desayuno buffet, wifi y estacionamiento sin cargo.</p>
+            <ul class="addr"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Belgrano 677</li></ul>
+            <a class="link" href="#consultar" data-place="Hotel El Álamo (Piedra Buena)">Consultar en el hotel</a>
+          </div>
+        </article>
+        <article class="house">
+          <img src="/propuestas/el-alamo/img/pb-hosteria.jpg" alt="Hostería El Álamo en Piedra Buena, con cartel de madera en la esquina." loading="lazy" width="1024" height="768">
+          <div>
+            <h3>Hostería El Álamo</h3>
+            <p class="house__size">23 habitaciones, en una zona tranquila y céntrica</p>
+            <p>A pocos minutos de todo. Todas las habitaciones con baño privado, televisión, aire acondicionado, calefacción y vista a la ciudad. Desayuno buffet, wifi y estacionamiento sin cargo.</p>
+            <ul class="addr"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Lavalle 8, esquina España</li></ul>
+            <a class="link" href="#consultar" data-place="Hostería El Álamo (Piedra Buena)">Consultar en la hostería</a>
+          </div>
+        </article>
+        <article class="house">
+          <img src="/propuestas/el-alamo/img/pb-complejo.jpg" alt="Complejo de departamentos de una planta, con puertas blancas en fila y un farol." loading="lazy" width="800" height="420">
+          <div>
+            <h3>Complejo El Álamo</h3>
+            <p class="house__size">6 departamentos para 3 a 5 personas</p>
+            <p>Camas matrimoniales e individuales, ropa de cama y armarios. Cocina a gas con horno, heladera, microondas, cafetera, tostadora, pava eléctrica y vajilla. Los artículos de limpieza no tienen costo adicional.</p>
+            <ul class="addr"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>25 de Mayo 579</li></ul>
+            <a class="link" href="#consultar" data-place="Departamentos El Álamo (Piedra Buena)">Consultar por un departamento</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consult -->
+  <section class="consult" id="consultar">
+    <div class="wrap">
+      <div>
+        <h2>Consultá tus fechas</h2>
+        <p>Elegí dónde y cuándo. Se abre WhatsApp con la consulta escrita y te respondemos con disponibilidad y precio.</p>
+        <p class="call">¿Preferís llamar?<br><a href="tel:+542966722521" class="num">2966 72-2521</a></p>
+      </div>
+      <form id="consult-form" novalidate>
+        <div class="field field--full">
+          <label for="f-place">Dónde</label>
+          <select id="f-place" name="place">
+            <option>Hostería El Álamo (El Chaltén)</option>
+            <option>Departamentos El Álamo (El Chaltén)</option>
+            <option>Hotel El Álamo (Piedra Buena)</option>
+            <option>Hostería El Álamo (Piedra Buena)</option>
+            <option>Departamentos El Álamo (Piedra Buena)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-in">Llegada</label>
+          <input id="f-in" name="in" type="date">
+        </div>
+        <div class="field">
+          <label for="f-out">Salida</label>
+          <input id="f-out" name="out" type="date">
+        </div>
+        <div class="field">
+          <label for="f-people">Personas</label>
+          <input id="f-people" name="people" type="number" min="1" max="12" value="2" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="f-name">Tu nombre</label>
+          <input id="f-name" name="guest" type="text" autocomplete="given-name" placeholder="Opcional">
+        </div>
+        <button class="btn btn--light" type="submit">Enviar consulta por WhatsApp</button>
+        <p class="form-note">No se cobra nada al consultar.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="foot-brand"><img src="/propuestas/el-alamo/img/logo.jpg" alt="" width="44" height="44">El Álamo</div>
+      <p style="margin-top:14px">Reservas: <a href="tel:+542966722521" class="num">2966 72-2521</a></p>
+    </div>
+    <div>
+      <h4>El Chaltén</h4>
+      <p>Hostería y departamentos</p>
+      <p>Av. San Martín 198</p>
+    </div>
+    <div>
+      <h4>Piedra Buena</h4>
+      <p>Hotel: Av. Belgrano 677</p>
+      <p>Hostería: Lavalle 8, esq. España</p>
+      <p>Departamentos: 25 de Mayo 579</p>
+    </div>
+    <div>
+      <h4>Santa Cruz</h4>
+      <p>Patagonia argentina</p>
+    </div>
+    <p class="credit">Propuesta de rediseño de Lenga Studio con fotos y textos del sitio actual de El Álamo.</p>
+  </div>
+</footer>
+
+<script>
+  // Solid header after the hero
+  const bar = document.getElementById('bar');
+  const onScroll = () => bar.classList.toggle('is-solid', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // "Consultar en..." links preselect the place
+  const placeSelect = document.getElementById('f-place');
+  document.querySelectorAll('[data-place]').forEach(a => a.addEventListener('click', () => {
+    placeSelect.value = a.dataset.place;
+  }));
+
+  // Departure can't be before arrival
+  const fin = document.getElementById('f-in'), fout = document.getElementById('f-out');
+  const today = new Date().toISOString().slice(0, 10);
+  fin.min = today; fout.min = today;
+  fin.addEventListener('change', () => { fout.min = fin.value || today; if (fout.value && fout.value <= fin.value) fout.value = ''; });
+
+  // Build the WhatsApp message
+  const fmt = v => v ? v.split('-').reverse().join('/') : 'a definir';
+  document.getElementById('consult-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const name = f.guest.value.trim();
+    const msg = [
+      `Hola${name ? ', soy ' + name : ''}. Quiero consultar disponibilidad en ${f.place.value}.`,
+      `Llegada: ${fmt(f.in.value)}`,
+      `Salida: ${fmt(f.out.value)}`,
+      `Personas: ${f.people.value || 'a definir'}`
+    ].join('\n');
+    window.open('https://wa.me/5492966722521?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
