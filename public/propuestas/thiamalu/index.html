@@ -1,409 +1,359 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Thiamalu · Propuesta de rediseño</title>
 <meta name="description" content="Propuesta de rediseño del sitio de la Hostería Thiamalu, El Chaltén, preparada por Lenga Studio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thiamalu · Propuesta de rediseño">
+<meta property="og:description" content="Propuesta de rediseño del sitio de la Hostería Thiamalu, El Chaltén, preparada por Lenga Studio.">
+<meta property="og:url" content="https://lengastudio.com/propuestas/thiamalu/">
+<meta property="og:image" content="https://lengastudio.com/propuestas/thiamalu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B1A33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..600&family=Rokkitt:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Rakkas&display=swap" rel="stylesheet">
 <style>
-  /* Tokens */
   :root {
-    --paper: #F7F5FA;     /* page ground, lilac-tinted white */
-    --lilac: #B9ADDF;     /* the house facade: big planes */
-    --lilac-soft: #E4DEF3;/* lilac tint for rules on paper */
-    --slate: #24213A;     /* text */
-    --mute: #5A5670;      /* secondary text */
-    --runner: #1D4A3C;    /* action: the breakfast table runner */
-    --runner-dark: #143A2F;
-    --wood: #C8964D;      /* the carved sign, tiny details only */
-
-    --serif: "Rokkitt", Georgia, serif;
-    --sans: "Figtree", system-ui, sans-serif;
-
-    --gutter: clamp(16px, 4vw, 56px);
-    --max: 1240px;
+    --night: #1B1A33;   /* ink and night background */
+    --lilac: #B7A3E6;   /* the painted walls */
+    --mist: #EFEAFB;    /* light text on dark, light background */
+    --cloth: #123D36;   /* breakfast tablecloth */
+    --sun: #FFC44D;     /* action only */
+    --dusk: #F08A4B;    /* evening sky */
+    --pad: clamp(20px, 5vw, 76px);
+    --display: "Rakkas", Georgia, serif;
+    --out: cubic-bezier(.22, 1, .36, 1);
   }
-
-  *, *::before, *::after { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--paper); color: var(--slate); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  img { display: block; max-width: 100%; height: auto; }
+  body { font: 400 1.0625rem/1.6 Figtree, sans-serif; color: var(--mist); background: var(--night); overflow-x: clip; }
+  img { display: block; max-width: 100%; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--runner); outline-offset: 3px; border-radius: 2px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.005em; margin: 0; }
-  h2 { font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: .95; }
-  h3 { font-size: 1.75rem; line-height: 1.05; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: .92; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { font-size: clamp(3.4rem, 1.4rem + 8.6vw, 9.5rem); }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 4px; }
+  .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--sun); color: var(--night); font: 700 1.0625rem Figtree, sans-serif; text-decoration: none; cursor: pointer; transition: transform .25s var(--out), background .2s; }
+  .btn:hover { background: #FFD67F; transform: translateY(-2px); }
+  .btn:active { transform: none; }
 
-  .notice { background: var(--slate); color: #D6D3E4; font-size: .8125rem; text-align: center; padding: 8px var(--gutter); line-height: 1.4; }
+  .notice { position: relative; z-index: 3; background: #100F22; color: #C9C1E4; font-size: .8125rem; line-height: 1.4; text-align: center; padding: 7px 16px; }
 
-  /* Header */
-  .bar { position: sticky; top: 0; z-index: 10; background: rgba(247,245,250,.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--lilac-soft); }
-  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 72px; }
-  .mark { margin-right: auto; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.75rem; letter-spacing: .08em; line-height: 1; }
-  .bar nav { display: flex; gap: 24px; }
-  .bar nav a { text-decoration: none; font-weight: 500; font-size: .9688rem; }
-  .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--wood); }
+  /* Header: the sun crosses the arc as the day goes by */
+  .bar { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 0 16px max(16px, env(safe-area-inset-bottom)); pointer-events: none; }
+  .bar__in { pointer-events: auto; display: flex; align-items: center; gap: 22px; padding: 7px 7px 7px 24px; border-radius: 99px; background: rgb(27 26 51 / .94); box-shadow: 0 10px 40px rgb(10 8 30 / .4); }
+  .bar a:not(.btn) { text-decoration: none; font-weight: 600; font-size: .9688rem; padding: 10px 0; }
+  .bar a:not(.btn):hover { color: var(--sun); }
+  .bar .btn { min-height: 46px; padding: 0 22px; font-size: 1rem; }
+  .bar svg { width: 76px; height: 40px; overflow: visible; }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px;
-    background: var(--runner); color: #fff; font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer;
-    transition: background .2s;
-  }
-  .btn:hover { background: var(--runner-dark); }
-  .btn svg { flex: none; }
-  .btn--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.8); }
-  .btn--ghost:hover { background: rgba(255,255,255,.12); }
+  /* Dawn */
+  .dawn { position: relative; z-index: 1; height: 300svh; margin-top: -1px; opacity: calc(1 - (var(--p, 0) - .7) * 4); }
+  .dawn .pin { background: linear-gradient(180deg, #2D67A8 0%, rgb(60 118 180) 26%, #3A78B4 100%); }
+  .scene { position: absolute; bottom: 0; left: 50%; width: max(100vw, 162svh); aspect-ratio: 1600 / 786; translate: -50% 0; transform-origin: 52% 60%; transform: scale(calc(1 + var(--p, 0) * .28)); }
+  .scene img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .scene .sky { -webkit-mask: linear-gradient(transparent, #000 26%); mask: linear-gradient(transparent, #000 26%); }
+  .word { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font-size: 25.6vw; line-height: .8; white-space: nowrap; color: var(--mist); }
+  .word span { display: inline-block; animation: rise 1.5s .15s var(--out) both; }
+  .dawn .word { top: calc(100svh - max(100vw, 162svh) * .491 - 3.4vw); transform: translateY(calc(var(--p, 0) * 24svh)); }
+  @keyframes rise { from { transform: translateY(70%); } }
+  .glow { position: absolute; left: 57.5%; top: 47%; width: 60%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #FFF6DD 0 7%, rgb(255 222 170 / .75) 16%, rgb(255 176 140 / .3) 38%, transparent 68%); mix-blend-mode: screen; transform: scale(calc(.55 + var(--p, 0) * 3.4)); opacity: calc(.6 + var(--p, 0)); }
+  .dawn .dark { position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(16 15 38 / .86) 88%); }
+  .dawn .flood { position: absolute; inset: 0; background: #FFF1D2; opacity: calc((var(--p, 0) - .42) * 4.6); }
+  .dawn__txt { position: absolute; left: var(--pad); right: var(--pad); bottom: 116px; display: flex; justify-content: space-between; align-items: end; gap: 32px; opacity: calc(1 - var(--p, 0) * 3.2); }
+  .dawn__txt p { max-width: 31ch; font-size: clamp(1.1875rem, 1rem + .7vw, 1.625rem); line-height: 1.35; font-weight: 500; text-wrap: pretty; }
 
-  /* Hero */
-  .hero { position: relative; height: min(88svh, 900px); min-height: 560px; overflow: hidden; color: #fff; }
-  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,34,.55) 0%, rgba(20,18,34,.12) 45%, rgba(20,18,34,0) 60%); }
-  .hero .wrap { position: relative; z-index: 1; padding-top: clamp(48px, 8vh, 96px); }
-  .hero h1 { font-size: clamp(3.25rem, 8vw, 7.25rem); line-height: .92; font-weight: 600; }
-  .hero p { margin: 14px 0 24px; max-width: 46ch; font-size: 1.25rem; line-height: 1.45; font-weight: 500; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
-  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  /* Breakfast: the camera travels over the table */
+  .table { position: relative; margin-top: -200svh; height: 640svh; background: var(--cloth); }
+  .table .pin { background: #1A130E; }
+  .table__photo { position: absolute; left: 0; top: 0; width: max(100vw, 203.5svh); height: max(100svh, 49.17vw); max-width: none; transform-origin: 0 0; will-change: transform; }
+  .table .pin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgb(18 12 8 / .84)); }
+  .step { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: 112px; opacity: 0; transform: translateY(26px); transition: opacity .45s, transform .7s var(--out); }
+  .step.on { opacity: 1; transform: none; }
+  .step h2, .step h3 { font-size: clamp(4rem, 1rem + 13vw, 13.5rem); line-height: .82; }
+  .step p { margin-top: 18px; font-size: clamp(1.125rem, 1rem + .5vw, 1.4375rem); line-height: 1.4; max-width: 34ch; }
 
-  /* Intro on lilac */
-  .intro { background: var(--lilac); padding: clamp(64px, 9vw, 120px) 0 0; }
-  .intro__text { font-family: var(--serif); font-size: clamp(1.875rem, 4vw, 3.25rem); line-height: 1.08; font-weight: 500; max-width: 22ch; margin: 0 0 clamp(40px, 6vw, 72px); }
-  .intro__photo { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-  .intro__photo img { width: 100%; aspect-ratio: 1920 / 944; object-fit: cover; margin-bottom: calc(-1 * clamp(48px, 7vw, 96px)); position: relative; }
+  .anchor { position: absolute; top: 105svh; }
 
-  /* Rooms */
-  .rooms { padding: calc(clamp(48px, 7vw, 96px) + clamp(64px, 9vw, 120px)) 0 clamp(64px, 9vw, 120px); }
-  .rooms__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
-  .rooms__head p { margin: 0; font-size: 1.1875rem; max-width: 44ch; }
-  .rooms__photos { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
-  .rooms__photos img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--lilac-soft); }
-  .facts { margin: clamp(32px, 5vw, 56px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .facts div { border-top: 2px solid var(--slate); padding-top: 12px; }
-  .facts dt { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
-  .facts dd { margin: 4px 0 0; color: var(--mute); }
+  /* Walks */
+  .walk { background: var(--mist); color: var(--night); padding: clamp(90px, 13vw, 190px) 0 0; }
+  .walk h2 { padding: 0 var(--pad); max-width: 13ch; }
+  .trails { list-style: none; padding: 0; margin: clamp(48px, 7vw, 100px) 0 0; }
+  .trails li { position: relative; padding: 26px var(--pad) 30px; }
+  .trails .t { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font: 400 clamp(1.75rem, 1rem + 2.9vw, 3.9rem)/1 var(--display); }
+  .trails .t span { white-space: nowrap; }
+  /* Path length is proportional to walking time (1 h = full width) */
+  .trails svg { display: block; width: calc(var(--len) * 1%); height: 30px; margin-top: 14px; overflow: visible; }
+  .trails path { fill: none; stroke: #6B4FC0; stroke-width: 4; stroke-linecap: round; stroke-dasharray: .1 12; vector-effect: non-scaling-stroke; }
+  .trails svg { clip-path: inset(-10px 100% -10px 0); transition: clip-path 1.6s var(--out); }
+  .trails li.in svg { clip-path: inset(-10px -10px -10px 0); }
+  .walk__note { padding: 34px var(--pad) 0; max-width: 62ch; }
+  .lake { position: relative; margin-top: clamp(60px, 8vw, 120px); height: 86svh; overflow: hidden; color: #fff; }
+  .lake img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; transform: translateY(calc((var(--v, .5) - .5) * 18%)); }
+  .lake::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgb(12 24 40 / .8)); }
+  .lake div { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: 110px; display: flex; flex-wrap: wrap; gap: 20px 70px; align-items: end; justify-content: space-between; }
+  .lake h3 { font-size: clamp(3rem, 1.4rem + 6vw, 7rem); }
+  .lake p { max-width: 38ch; }
 
-  /* Breakfast */
-  .breakfast { background: var(--lilac); padding: clamp(64px, 9vw, 120px) 0; }
-  .breakfast__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
-  .breakfast__grid > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .breakfast p { margin: 16px 0 28px; font-size: 1.1875rem; max-width: 36ch; }
-  .menu { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--slate); }
-  .menu li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(36,33,58,.28); font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; }
-  .menu li span { font-family: var(--sans); font-size: .9375rem; color: var(--mute); align-self: center; text-align: right; }
-  .breakfast__strip { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .breakfast__strip img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  /* Back home: the lilac house against the evening sky */
+  .home { height: 200svh;
+    --w: max(100vw, 118svh);
+    /* Roof apex: never above 47% of the screen, so the title always fits over it */
+    --apex: max(calc(104svh - var(--w) * .367), 47svh); }
+  .home .pin { background: linear-gradient(#5E3B8C 0%, #C4587A 38%, var(--dusk) 66%, #FFC879 92%); }
+  .home .house { position: absolute; top: calc(var(--apex) - var(--w) * .125); left: 50%; width: var(--w); max-width: none; translate: -50% 0; transform-origin: 50% 100%; transform: scale(calc(1.16 - var(--p, 0) * .16)); filter: saturate(1.12); }
+  .home h2 { position: absolute; left: 0; right: 0; top: calc(var(--apex) - 14.2vw); text-align: center; font-size: 19.4vw; line-height: .8; white-space: nowrap; color: #FFF1D2; transform: translateY(calc((1 - var(--p, 0)) * 22svh + var(--end, 0svh))); }
+  .home p { position: absolute; top: max(5svh, 34px); left: var(--pad); max-width: 30ch; font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); line-height: 1.4; font-weight: 500; color: #fff; }
 
-  /* Services */
-  .services { padding: clamp(64px, 9vw, 120px) 0; }
-  .services__grid { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
-  .service { border-top: 1px solid var(--lilac); padding-top: 20px; }
-  .service svg { color: var(--runner); margin-bottom: 14px; }
-  .service h3 { margin-bottom: 8px; }
-  .service p { margin: 0; color: var(--mute); }
-  .service--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px clamp(24px, 4vw, 56px); background: var(--lilac-soft); border: 0; padding: 28px clamp(20px, 3vw, 36px); }
-  .service--wide p { color: var(--slate); }
+  /* Rooms: windows with the shape of the house */
+  .rooms { background: var(--lilac); color: var(--night); padding: clamp(90px, 12vw, 180px) var(--pad) clamp(100px, 13vw, 200px); }
+  .rooms__top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+  .rooms__top p { font-size: clamp(1.125rem, 1rem + .5vw, 1.4375rem); line-height: 1.45; max-width: 36ch; }
+  .gables { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: clamp(14px, 2.4vw, 40px); align-items: end; margin-top: clamp(46px, 6vw, 90px); }
+  .gables img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; clip-path: polygon(0 19%, 50% 0, 100% 19%, 100% 100%, 0 100%); }
+  .gables figcaption { margin-top: 16px; font: 400 clamp(1.375rem, 1rem + 1.2vw, 2.25rem)/1.05 var(--display); }
+  .gables figcaption small { display: block; margin-top: 6px; font: 400 1rem/1.5 Figtree, sans-serif; }
 
-  /* Where */
-  .where { padding: 0 0 clamp(64px, 9vw, 120px); }
-  .where__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px clamp(32px, 5vw, 80px); align-items: start; padding-top: clamp(48px, 6vw, 80px); border-top: 0; background: linear-gradient(var(--lilac), var(--lilac)) no-repeat center top / calc(100% - 2 * var(--gutter)) 1px; }
-  .where p { margin: 16px 0; font-size: 1.1875rem; max-width: 42ch; }
-  .where address { font-style: normal; font-weight: 600; font-size: 1.25rem; margin: 22px 0 6px; }
-  .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--wood); }
-  .link:hover { color: var(--runner); }
-  .where figure { margin: 0; background: #fff; padding: 12px; border: 1px solid var(--lilac-soft); }
-  .where figcaption { font-size: .8125rem; color: var(--mute); margin-top: 8px; }
+  /* Useful things, on the tablecloth */
+  .useful { background: var(--cloth); padding: clamp(90px, 11vw, 170px) var(--pad); display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(40px, 7vw, 130px); }
+  .useful h2 { font-size: clamp(3.2rem, 1.4rem + 6vw, 7rem); position: sticky; top: 12vh; align-self: start; }
+  .useful dl > div { padding: 30px 0; border-top: 2px solid rgb(239 234 251 / .22); }
+  .useful dl > div:first-child { border: 0; padding-top: 0; }
+  .useful dt { font: 400 clamp(1.75rem, 1.2rem + 1.8vw, 3rem)/1 var(--display); color: #CDBDF4; }
+  .useful dd { margin: 12px 0 0; max-width: 54ch; }
 
-  /* El Chaltén */
-  .town { background: var(--slate); color: #EDEAF6; padding: clamp(64px, 9vw, 120px) 0; }
-  .town__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
-  .town__head p { margin: 0; font-size: 1.1875rem; max-width: 44ch; color: #CFCBE0; }
-  .town__photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 12px; }
-  .town__photos img { width: 100%; height: 100%; object-fit: cover; }
-  .town__photos .tall { grid-row: span 2; aspect-ratio: 16 / 10; }
-  .walks { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); }
-  .walks h3 { color: #fff; margin-bottom: 14px; }
-  .walks ul { list-style: none; margin: 0; padding: 0; }
-  .walks li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #45405F; }
-  .walks li span { color: #ADA8C4; text-align: right; font-variant-numeric: tabular-nums; }
+  /* The sign */
+  .sign { position: relative; min-height: 112svh; overflow: hidden; display: flex; align-items: flex-start; }
+  .sign > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .sign::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(27 26 51 / .8), transparent 52%); }
+  .sign__txt { position: relative; z-index: 2; width: 100%; padding: clamp(70px, 8vw, 120px) var(--pad); display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px 60px; }
+  .sign__txt h2 { font-size: clamp(3.4rem, 1.4rem + 7.4vw, 8.4rem); }
+  .sign__txt a { font-weight: 700; text-underline-offset: 5px; display: inline-block; padding: 8px 0; }
 
-  /* Contact */
-  .contact { padding: clamp(64px, 9vw, 120px) 0; }
-  .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(32px, 6vw, 96px); }
-  .contact p { margin: 16px 0 28px; font-size: 1.1875rem; max-width: 38ch; }
-  .channels { list-style: none; margin: 0; padding: 0; }
-  .channels li { padding: 16px 0; border-top: 1px solid var(--lilac); display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; }
-  .channels li:last-child { border-bottom: 1px solid var(--lilac); }
-  .channels small { font-size: .875rem; color: var(--mute); font-weight: 600; }
-  .channels a { font-weight: 600; font-size: 1.125rem; text-decoration: none; overflow-wrap: anywhere; }
-  .channels a:hover { text-decoration: underline; text-underline-offset: 5px; }
-  form { background: var(--lilac); padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
-  form h3 { grid-column: span 2; }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field--full { grid-column: span 2; }
-  label { font-size: .9375rem; font-weight: 600; }
-  input { width: 100%; min-height: 50px; padding: 0 14px; border-radius: 4px; border: 1.5px solid rgba(36,33,58,.45); background: rgba(255,255,255,.7); color: var(--slate); font: 500 1rem var(--sans); }
-  input:focus-visible { outline: 3px solid var(--runner); outline-offset: 1px; border-color: var(--runner); }
-  form .btn { grid-column: span 2; min-height: 54px; margin-top: 4px; }
+  /* Night */
+  .night { position: relative; background: #0E1016; padding-bottom: 120px; }
+  .night__photo { position: relative; height: 92svh; overflow: hidden; }
+  .night__photo img { position: absolute; bottom: 0; left: 50%; width: max(122vw, 187svh); max-width: none; translate: -58% 0; filter: brightness(1.25) saturate(1.15); -webkit-mask: linear-gradient(transparent, #000 22%, #000 72%, transparent 98%); mask: linear-gradient(transparent, #000 22%, #000 72%, transparent 98%); }
+  .night__photo { background: linear-gradient(#17222F, #2B3743 34%, #0E1016 80%); }
+  .night__photo h2 { position: absolute; left: var(--pad); right: var(--pad); top: clamp(60px, 9vw, 120px); }
+  .book { position: relative; margin: -14svh var(--pad) 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(36px, 6vw, 110px); }
+  .book > div p { font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); line-height: 1.45; max-width: 32ch; }
+  .book ul { list-style: none; padding: 0; margin-top: 28px; }
+  .book li a { display: inline-block; padding: 8px 0; font-weight: 600; text-underline-offset: 5px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: var(--lilac); color: var(--night); padding: clamp(24px, 3.4vw, 48px); padding-top: clamp(90px, 9vw, 130px); clip-path: polygon(0 64px, 50% 0, 100% 64px, 100% 100%, 0 100%); }
+  label { display: grid; gap: 7px; font-weight: 600; min-width: 0; }
+  input { width: 100%; min-width: 0; min-height: 54px; padding: 0 16px; font: 500 1.0625rem Figtree, sans-serif; color: var(--night); background: #fff; border: 2px solid transparent; border-radius: 10px; -webkit-appearance: none; appearance: none; }
+  input:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; }
+  form .btn { grid-column: 1 / -1; background: var(--night); color: #fff; margin-top: 6px; }
+  form .btn:hover { background: #322F5C; }
+  footer { margin: 90px var(--pad) 0; font-size: .9375rem; color: #B9B4CF; display: flex; flex-wrap: wrap; gap: 10px 48px; }
 
-  footer { background: var(--slate); color: #CFCBE0; padding: 48px 0 36px; font-size: .9375rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline; }
-  footer .mark { color: #fff; font-size: 1.5rem; margin-right: 0; }
-  footer p { margin: 0; }
-  footer .credit { flex-basis: 100%; margin-top: 20px; padding-top: 18px; border-top: 1px solid #45405F; font-size: .8125rem; color: #9993B3; }
-
-  @media (max-width: 960px) {
-    .bar nav { display: none; }
-    .rooms__head, .breakfast__grid, .where__grid, .town__head, .walks, .contact__grid { grid-template-columns: 1fr; }
-    .facts { grid-template-columns: 1fr 1fr; }
-    .services__grid { grid-template-columns: 1fr 1fr; }
-    .service--wide { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .bar .wrap { height: 64px; gap: 12px; }
-    .mark { font-size: 1.5rem; }
-    .bar .btn { min-height: 44px; padding: 0 16px; font-size: .9375rem; }
-    .hero { height: auto; min-height: 88svh; }
-    .hero > img { object-position: 42% 50%; }
-    .hero::after { background: linear-gradient(180deg, rgba(20,18,34,.62) 0%, rgba(20,18,34,.2) 55%, rgba(20,18,34,0) 70%); }
-    .hero__ctas .btn { flex: 1 1 100%; }
-    .hero__ctas .btn--ghost { display: none; }
-    .hero p { font-size: 1.125rem; }
-    .intro__photo img { aspect-ratio: 4 / 3; }
-    .rooms__photos { grid-template-columns: 1fr 1fr; }
-    .rooms__photos img:first-child { grid-column: span 2; aspect-ratio: 4 / 5; }
-    .facts { grid-template-columns: 1fr; }
-    .menu li { font-size: 1.3125rem; }
-    .breakfast__strip { grid-template-columns: 1fr 1fr; }
-    .breakfast__strip img:last-child { display: none; }
-    .services__grid { grid-template-columns: 1fr; }
-    .town__photos { grid-template-columns: 1fr; }
-    .town__photos .tall { grid-row: auto; }
-    .channels li { grid-template-columns: 1fr; gap: 2px; }
-    form { grid-template-columns: 1fr; }
-    form h3, .field--full, form .btn { grid-column: auto; }
+  @media (max-width: 760px) {
+    .bar__in { width: 100%; justify-content: space-between; padding-left: 20px; }
+    .bar a:not(.btn) { display: none; }
+    .dawn .word { top: 25.5svh; font-size: 25.6vw; }
+    .dawn__txt { flex-direction: column; align-items: start; bottom: 156px; gap: 20px; }
+    .step { bottom: 104px; }
+    .step h2, .step h3 { font-size: 19.5vw; }
+    .trails .t { flex-direction: column; gap: 8px; }
+    .trails .t span { font: 600 1.0625rem Figtree, sans-serif; }
+    .home h2 { --end: 3svh; top: 27svh; line-height: .78; font-size: 32vw; white-space: normal; }
+    .home .house { top: auto; width: 132svh; translate: -47% 0; bottom: -2svh; }
+    .rooms__top, .useful, .sign__txt, .book { grid-template-columns: 1fr; }
+    .useful h2 { position: static; }
+    .gables { grid-template-columns: 1fr 1fr; }
+    .gables figure:first-child { grid-column: 1 / -1; }
+    .sign > img { object-position: 46% 100%; }
+    .night__photo { height: 74svh; }
+    .night__photo img { translate: -66% 0; width: 150svh; }
+    .book { margin-top: -6svh; }
+    form { grid-template-columns: 1fr 1fr; gap: 16px; }
+    form .wide { grid-column: 1 / -1; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .dawn, .home { height: 100svh; }
+    .table { margin-top: 0; }
+    .trails svg { clip-path: none; }
   }
 </style>
 </head>
 <body>
-
 <div class="notice">Propuesta de rediseño preparada por Lenga Studio. No es el sitio oficial de la Hostería Thiamalu.</div>
 
 <header class="bar">
-  <div class="wrap">
-    <a class="mark" href="#top">THIAMALU</a>
-    <nav aria-label="Secciones">
-      <a href="#habitaciones">Habitaciones</a>
-      <a href="#desayuno">Desayuno</a>
-      <a href="#ubicacion">Cómo llegar</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn" href="https://wa.me/5492962493136" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .2 1.5.1.6-.1 1.4-.6 1.6-1.2.2-.4.2-.9.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
-      WhatsApp
-    </a>
-  </div>
+  <nav class="bar__in" aria-label="Secciones">
+    <svg viewBox="0 0 76 40" aria-hidden="true"><path d="M4 36A34 32 0 0 1 72 36" fill="none" stroke="#6F64A6" stroke-width="2.5" stroke-linecap="round"/><circle id="orb" cx="4" cy="36" r="7.5" fill="#FFC44D"/></svg>
+    <a href="#desayuno">Desayuno</a>
+    <a href="#caminatas">Caminatas</a>
+    <a href="#habitaciones">Habitaciones</a>
+    <a href="#llegar">Cómo llegar</a>
+    <a class="btn" href="#reservas">Consultar fechas</a>
+  </nav>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <img src="/propuestas/thiamalu/img/cartel.jpg" alt="Cartel de madera tallada de la Hostería Thiamalu bajo un arcoíris, con el cerro detrás." width="1800" height="1200" fetchpriority="high">
-    <div class="wrap">
-      <h1>Hostería Thiamalu</h1>
-      <p>Habitaciones con baño privado, desayuno casero y wifi por Starlink en El Chaltén, a tres cuadras de la terminal.</p>
-      <div class="hero__ctas">
-        <a class="btn" href="#contacto">Consultar fechas</a>
-        <a class="btn btn--ghost" href="#habitaciones">Ver habitaciones</a>
+<main>
+  <section class="dawn" data-pin>
+    <div class="pin">
+      <div class="scene"><img class="sky" src="/propuestas/thiamalu/img/fitz-roy.jpg" alt="" fetchpriority="high"><div class="glow"></div></div>
+      <h1 class="word" aria-label="Hostería Thiamalu"><span aria-hidden="true">Thiamalu</span></h1>
+      <div class="scene"><img src="/propuestas/thiamalu/img/fitz-roy-cut.webp" alt="El cerro Fitz Roy al amanecer, con el sol asomando detrás." fetchpriority="high"></div>
+      <div class="dark"></div>
+      <div class="dawn__txt">
+        <p>Hostería en El Chaltén, a tres cuadras de la terminal. El día arranca con el cerro y un desayuno casero.</p>
       </div>
+      <div class="flood"></div>
     </div>
   </section>
 
-  <section class="intro" aria-label="La hostería">
-    <div class="wrap">
-      <p class="intro__text">Una casa lila con zócalo de piedra sobre la avenida Lago del Desierto. Atención sencilla y personalizada, para que llegar del sendero sea llegar a casa.</p>
+  <section class="table" data-pin data-lead="90" aria-label="El desayuno">
+    <span id="desayuno" class="anchor"></span>
+    <div class="pin">
+      <img class="table__photo" src="/propuestas/thiamalu/img/desayuno-mesa.jpg" alt="La mesa del desayuno vista desde arriba: panera con medialunas, café, jugo, frutas y cereales.">
+      <div class="step"><h2>El desayuno</h2><p>Continental y casero, servido en la mesa antes de salir a caminar.</p></div>
+      <div class="step"><h3>Medialunas</h3><p>Y tostadas de pan casero, con manteca, mermeladas y dulce de leche.</p></div>
+      <div class="step"><h3>Café</h3><p>O té, o chocolate.</p></div>
+      <div class="step"><h3>Fruta</h3><p>Con cereales y jugo, para el sendero.</p></div>
     </div>
-    <div class="intro__photo">
-      <img src="/propuestas/thiamalu/img/casa.jpg" alt="Frente de la hostería: casa lila de una planta con zócalo de piedra, puerta de madera y techo de chapa." loading="lazy" width="1920" height="944">
+  </section>
+
+  <section class="walk" id="caminatas">
+    <h2>Salís caminando desde la puerta</h2>
+    <ul class="trails">
+      <li style="--len:50"><div class="t">Mirador de los Cóndores <span>30 min</span></div><svg viewBox="0 0 500 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 24C60 24 80 6 140 12S230 28 300 16S420 2 498 6"/></svg></li>
+      <li style="--len:75"><div class="t">Cañadón del río de las Vueltas <span>45 min</span></div><svg viewBox="0 0 750 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20C80 4 150 28 240 20S400 4 500 14S660 26 748 8"/></svg></li>
+      <li style="--len:100"><div class="t">Chorrillo del Salto <span>1 h</span></div><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14C100 28 170 2 290 12S480 28 600 18S820 2 998 14"/></svg></li>
+      <li style="--len:100"><div class="t">Mirador del Cerro Torre <span>1 h</span></div><svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 26C120 22 180 14 300 18S520 6 640 12S880 6 998 2"/></svg></li>
+    </ul>
+    <p class="walk__note">Cuatro caminatas fáciles para el día que llegás. Los senderos largos quedan para los días siguientes.</p>
+    <div class="lake" data-view>
+      <img src="/propuestas/thiamalu/img/lago.jpg" alt="Lago de agua turquesa con montañas nevadas." loading="lazy">
+      <div><h3>Un día de lago</h3><p>En la recepción reservás las excursiones: Lago del Desierto, a 37 km, navegación y caminata en el glaciar Viedma, y Bahía Túnel.</p></div>
+    </div>
+  </section>
+
+  <section class="home" data-pin>
+    <div class="pin">
+      <h2>La casa lila</h2>
+      <img class="house" src="/propuestas/thiamalu/img/casa-cut.webp" alt="Frente de la Hostería Thiamalu: casa lila de una planta con zócalo de piedra y techo de chapa.">
+      <p>Atención sencilla y personalizada, para que volver del sendero sea llegar a casa.</p>
     </div>
   </section>
 
   <section class="rooms" id="habitaciones">
-    <div class="wrap">
-      <div class="rooms__head">
-        <h2>Habitaciones</h2>
-        <p>Dobles, triples y cuádruples, con camas queen y king. Todas tienen baño privado y calefacción individual.</p>
-      </div>
-      <div class="rooms__photos">
-        <img src="/propuestas/thiamalu/img/hab-azul.jpg" alt="Habitación con cama king de acolchado azul, almohadones de colores y toallas sobre la cama." loading="lazy" width="1200" height="1600">
-        <img src="/propuestas/thiamalu/img/hab-madera.jpg" alt="Habitación con techo de madera, cama con acolchado a rayas y escritorio." loading="lazy" width="1200" height="1600">
-        <img src="/propuestas/thiamalu/img/bano.jpg" alt="Baño privado con toallero calefaccionado, bacha de vidrio y bidé." loading="lazy" width="1200" height="1600">
-      </div>
-      <dl class="facts">
-        <div><dt>Doble, triple o cuádruple</dt><dd>Para viajar en pareja, con amigos o en familia.</dd></div>
-        <div><dt>Queen y king</dt><dd>Camas grandes para descansar después de caminar.</dd></div>
-        <div><dt>Baño privado</dt><dd>En cada habitación, con agua caliente central.</dd></div>
-        <div><dt>Calefacción individual</dt><dd>Cada huésped regula la temperatura de su cuarto.</dd></div>
-      </dl>
+    <div class="rooms__top"><h2>A dormir</h2><p>Habitaciones dobles, triples y cuádruples. Todas con baño privado y calefacción que regulás vos.</p></div>
+    <div class="gables">
+      <figure><img src="/propuestas/thiamalu/img/hab-azul.jpg" alt="Habitación con cama king de acolchado azul y toallas sobre la cama." loading="lazy"><figcaption>Camas queen y king<small>Para viajar en pareja, con amigos o en familia.</small></figcaption></figure>
+      <figure><img src="/propuestas/thiamalu/img/hab-madera.jpg" alt="Habitación con techo de madera y cama con acolchado a rayas." loading="lazy"><figcaption>Techos de madera<small>Calefacción individual en cada cuarto.</small></figcaption></figure>
+      <figure><img src="/propuestas/thiamalu/img/bano.jpg" alt="Baño privado con toallero calefaccionado y bacha de vidrio." loading="lazy"><figcaption>Baño propio<small>Con agua caliente central.</small></figcaption></figure>
     </div>
   </section>
 
-  <section class="breakfast" id="desayuno">
-    <div class="wrap">
-      <div class="breakfast__grid">
-        <img src="/propuestas/thiamalu/img/desayuno-mesa.jpg" alt="Mesa del desayuno vista desde arriba: medialunas, tostadas, frutas, cereales, café y jugo." loading="lazy" width="1920" height="944">
-        <div>
-          <h2>El desayuno</h2>
-          <p>Continental y casero, servido en la mesa antes de salir a caminar.</p>
-          <ul class="menu">
-            <li>Medialunas</li>
-            <li>Tostadas <span>de pan casero</span></li>
-            <li>Mermeladas y dulce de leche</li>
-            <li>Manteca</li>
-            <li>Café, té o chocolate</li>
-          </ul>
-        </div>
-      </div>
-      <div class="breakfast__strip">
-        <img src="/propuestas/thiamalu/img/desayuno-1.jpg" alt="Taza de café, jugo de naranja y tostada de pan casero." loading="lazy" width="1000" height="667">
-        <img src="/propuestas/thiamalu/img/desayuno-2.jpg" alt="Medialuna, café y fruta cortada." loading="lazy" width="1000" height="667">
-        <img src="/propuestas/thiamalu/img/desayuno-3.jpg" alt="Panera con medialunas y pan casero." loading="lazy" width="1000" height="667">
-      </div>
+  <section class="useful">
+    <h2>Lo que suma en el viaje</h2>
+    <dl>
+      <div><dt>Wifi por Starlink</dt><dd>Más de 300&nbsp;Mbps de bajada en la última medición. Alcanza para videollamadas, subir fotos y trabajar a distancia.</dd></div>
+      <div><dt>Guarda equipaje</dt><dd>Si salís varios días a acampar, la valija se queda con nosotros.</dd></div>
+      <div><dt>Sala de estar</dt><dd>Para leer, armar la mochila o charlar el recorrido del día siguiente.</dd></div>
+      <div><dt>Excursiones y traslados</dt><dd>Se contratan en la recepción.</dd></div>
+      <div><dt>Tarjeta, PayPal, billeteras y Pix</dt><dd>En El Chaltén hay un solo cajero automático y ningún banco: conviene llegar con algo de efectivo.</dd></div>
+    </dl>
+  </section>
+
+  <section class="sign" id="llegar">
+    <img src="/propuestas/thiamalu/img/cartel.jpg" alt="Cartel de madera tallada de la Hostería Thiamalu bajo un arcoíris." loading="lazy">
+    <div class="sign__txt">
+      <h2>Buscá el cartel</h2>
+      <div><p>Desde la terminal son dos cuadras por la costanera y una a la derecha. En auto, por la avenida Güemes hasta Lago del Desierto y dos cuadras a la izquierda.</p>
+      <a href="https://maps.google.com/maps?q=av.+lago+del+desierto+99,+el+chalt%C3%A9n,+santa+cruz,+argentina" target="_blank" rel="noopener">Av. Lago del Desierto 99, abrir en Google Maps</a></div>
     </div>
   </section>
 
-  <section class="services" id="servicios">
-    <div class="wrap">
-      <h2>En la hostería</h2>
-      <div class="services__grid">
-        <div class="service service--wide">
-          <h3>Wifi por Starlink</h3>
-          <p>Internet satelital de alta velocidad: más de 300&nbsp;Mbps de bajada en la última medición. Alcanza para videollamadas, para subir fotos y para trabajar a distancia, algo poco común en El Chaltén.</p>
-        </div>
-        <div class="service">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"/><path d="M2 18h20M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
-          <h3>Sala de estar</h3>
-          <p>Para leer, armar la mochila o charlar el recorrido del día siguiente.</p>
-        </div>
-        <div class="service">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3M9 11v5M15 11v5"/></svg>
-          <h3>Guarda equipaje</h3>
-          <p>Si salís varios días a acampar, la valija se queda con nosotros.</p>
-        </div>
-        <div class="service">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg>
-          <h3>Excursiones y traslados</h3>
-          <p>Se contratan en la recepción: navegaciones, glaciar Viedma, Lago del Desierto.</p>
-        </div>
-        <div class="service service--wide">
-          <h3>Formas de pago</h3>
-          <p>Tarjetas de crédito, PayPal, billeteras virtuales y Pix. En El Chaltén hay un solo cajero automático y ningún banco: conviene llegar con algo de efectivo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="where" id="ubicacion">
-    <div class="wrap where__grid">
+  <section class="night" id="reservas">
+    <div class="night__photo"><img src="/propuestas/thiamalu/img/chalten-noche.jpg" alt="El Chaltén de noche, con las luces del pueblo y el Fitz Roy al fondo." loading="lazy"><h2>Guardanos una noche</h2></div>
+    <div class="book">
       <div>
-        <h2>Cómo llegar</h2>
-        <p>Desde la terminal, en la entrada del pueblo, son dos cuadras por la costanera y una a la derecha. En auto, por la avenida Güemes hasta Lago del Desierto y dos cuadras a la izquierda.</p>
-        <address>Av. Lago del Desierto 99<br>El Chaltén, Santa Cruz</address>
-        <a class="link" href="https://maps.google.com/maps?q=av.+lago+del+desierto+99,+el+chalt%C3%A9n,+santa+cruz,+argentina" target="_blank" rel="noopener">Abrir en Google Maps</a>
-      </div>
-      <figure>
-        <img src="/propuestas/thiamalu/img/mapa.jpg" alt="Mapa ilustrado de El Chaltén con la ubicación de la hostería marcada." loading="lazy" width="1149" height="766">
-        <figcaption>Mapa del pueblo con la hostería marcada.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="town" id="el-chalten">
-    <div class="wrap">
-      <div class="town__head">
-        <h2>El Chaltén</h2>
-        <p>La capital nacional del trekking, al norte del Parque Nacional Los Glaciares. Desde la puerta salen caminatas cortas para el día de llegada y senderos largos para los días siguientes.</p>
-      </div>
-      <div class="town__photos">
-        <img class="tall" src="/propuestas/thiamalu/img/fitz-roy.jpg" alt="El cerro Fitz Roy al amanecer, con nieve y el sol detrás." loading="lazy" width="1600" height="787">
-        <img src="/propuestas/thiamalu/img/chalten-noche.jpg" alt="El Chaltén de noche, con las luces del pueblo y las montañas al fondo." loading="lazy" width="1600" height="787">
-        <img src="/propuestas/thiamalu/img/lago.jpg" alt="Lago de agua turquesa con montañas nevadas." loading="lazy" width="1600" height="787">
-      </div>
-      <div class="walks">
-        <div>
-          <h3>Caminatas para el día de llegada</h3>
-          <ul>
-            <li>Mirador de los Cóndores y las Águilas <span>30 min, fácil</span></li>
-            <li>Cañadón del río de las Vueltas <span>45 min, fácil</span></li>
-            <li>Chorrillo del Salto <span>1 h, fácil</span></li>
-            <li>Mirador del Cerro Torre <span>1 h, fácil</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Excursiones que se reservan acá</h3>
-          <ul>
-            <li>Glaciar Viedma <span>navegación y caminata</span></li>
-            <li>Lago del Desierto <span>a 37 km</span></li>
-            <li>Bahía Túnel <span>lago Viedma</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contacto">
-    <div class="wrap contact__grid">
-      <div>
-        <h2>Reservas</h2>
-        <p>Escribinos con tus fechas y cuántos son. Respondemos por WhatsApp o por correo.</p>
-        <ul class="channels">
-          <li><small>WhatsApp</small><a href="https://wa.me/5492962493136" target="_blank" rel="noopener">+54 9 2962 49-3136</a></li>
-          <li><small>Correo</small><a href="mailto:info@thiamalu.com.ar">info@thiamalu.com.ar</a></li>
-          <li><small>Facebook</small><a href="https://www.facebook.com/thiamaluhosteria/" target="_blank" rel="noopener">thiamaluhosteria</a></li>
+        <p>Decinos tus fechas y cuántos son. Se abre WhatsApp con la consulta ya escrita.</p>
+        <ul>
+          <li><a href="https://wa.me/5492962493136" target="_blank" rel="noopener">WhatsApp +54 9 2962 49-3136</a></li>
+          <li><a href="mailto:info@thiamalu.com.ar">info@thiamalu.com.ar</a></li>
+          <li><a href="https://www.facebook.com/thiamaluhosteria/" target="_blank" rel="noopener">Facebook</a></li>
         </ul>
       </div>
       <form id="consult-form">
-        <h3>Consultar fechas</h3>
-        <div class="field"><label for="f-in">Llegada</label><input id="f-in" name="arrive" type="date"></div>
-        <div class="field"><label for="f-out">Salida</label><input id="f-out" name="leave" type="date"></div>
-        <div class="field"><label for="f-people">Personas</label><input id="f-people" name="people" type="number" min="1" max="4" value="2" inputmode="numeric"></div>
-        <div class="field"><label for="f-name">Tu nombre</label><input id="f-name" name="guest" type="text" autocomplete="given-name" placeholder="Opcional"></div>
-        <button class="btn" type="submit">Enviar por WhatsApp</button>
+        <label>Llegada<input type="date" name="arrive" id="f-in"></label>
+        <label>Salida<input type="date" name="leave" id="f-out"></label>
+        <label>Personas<input type="number" name="people" min="1" max="20" value="2" inputmode="numeric"></label>
+        <label>Tu nombre<input type="text" name="guest" autocomplete="name"></label>
+        <button class="btn" type="submit">Consultar por WhatsApp</button>
       </form>
     </div>
+    <footer><span>Hostería Thiamalu, El Chaltén, Santa Cruz</span><span>Propuesta de Lenga Studio con fotos y textos del sitio actual de Thiamalu.</span></footer>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span class="mark">THIAMALU</span>
-    <p>Av. Lago del Desierto 99, El Chaltén, Santa Cruz</p>
-    <p><a href="https://wa.me/5492962493136">WhatsApp</a> &nbsp; <a href="mailto:info@thiamalu.com.ar">info@thiamalu.com.ar</a></p>
-    <p class="credit">Propuesta de rediseño de Lenga Studio con fotos y textos del sitio actual de Thiamalu.</p>
-  </div>
-</footer>
-
 <script>
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pins = [...document.querySelectorAll('[data-pin]')];
+  const views = [...document.querySelectorAll('[data-view]')];
+  const orb = document.getElementById('orb');
+
+  // Camera stops over the breakfast table: focus point (0-1 of the photo) and zoom
+  const photo = document.querySelector('.table__photo');
+  const steps = [...document.querySelectorAll('.step')];
+  const stops = [[.45, .5, 1], [.145, .4, 1.75], [.43, .36, 1.85], [.6, .5, 1.7]];
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function camera(p) {
+    const s = clamp(p * 4 - .15, 0, 3), i = Math.min(2, Math.floor(s)), t = ease(clamp((s - i - .45) / .55));
+    const [x, y, z] = stops[i].map((v, k) => v + (stops[i + 1][k] - v) * t);
+    const W = photo.offsetWidth, H = photo.offsetHeight, vw = innerWidth, vh = photo.parentElement.offsetHeight;
+    const tx = clamp(vw * .5 - x * W * z, vw - W * z, 0), ty = clamp(vh * .4 - y * H * z, vh - H * z, 0);
+    photo.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${z})`;
+    const on = i + (t > .5 ? 1 : 0);
+    steps.forEach((el, k) => el.classList.toggle('on', k === on));
+  }
+
+  function frame() {
+    ticking = false;
+    const vh = innerHeight;
+    for (const el of pins) {
+      const r = el.getBoundingClientRect(), lead = (el.dataset.lead || 0) * vh / 100, span = r.height - vh - lead;
+      const p = span > 1 ? clamp((-r.top - lead) / span) : 0;
+      if (!still || el.classList.contains('table')) el.style.setProperty('--p', p.toFixed(4));
+      if (el.classList.contains('table')) camera(p);
+      if (el.classList.contains('dawn')) el.style.visibility = p > .95 ? 'hidden' : '';
+    }
+    if (still) document.querySelector('.home').style.setProperty('--p', 1);
+    else for (const el of views) { const r = el.getBoundingClientRect(); el.style.setProperty('--v', clamp((vh - r.top) / (vh + r.height)).toFixed(4)); }
+    const day = clamp(scrollY / (document.documentElement.scrollHeight - vh)), a = Math.PI * (1 - day);
+    orb.setAttribute('cx', 38 + 34 * Math.cos(a)); orb.setAttribute('cy', 36 - 32 * Math.sin(a));
+    orb.setAttribute('fill', day > .86 ? '#EFEAFB' : '#FFC44D');
+  }
+  let ticking = false;
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); frame();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+  document.querySelectorAll('.trails li').forEach(el => io.observe(el));
+
+  // Dates and the WhatsApp message
   const fin = document.getElementById('f-in'), fout = document.getElementById('f-out');
   const today = new Date().toISOString().slice(0, 10);
-  fin.min = today; fout.min = today;
+  fin.min = fout.min = today;
   fin.addEventListener('change', () => { fout.min = fin.value || today; if (fout.value && fout.value <= fin.value) fout.value = ''; });
   const fmt = v => v ? v.split('-').reverse().join('/') : 'a definir';
   document.getElementById('consult-form').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target, name = f.guest.value.trim();
-    const msg = [
-      `Hola${name ? ', soy ' + name : ''}. Quiero consultar disponibilidad en Thiamalu.`,
-      `Llegada: ${fmt(f.arrive.value)}`,
-      `Salida: ${fmt(f.leave.value)}`,
-      `Personas: ${f.people.value || 'a definir'}`
-    ].join('\n');
+    const msg = [`Hola${name ? ', soy ' + name : ''}. Quiero consultar disponibilidad en Thiamalu.`, `Llegada: ${fmt(f.arrive.value)}`, `Salida: ${fmt(f.leave.value)}`, `Personas: ${f.people.value || 'a definir'}`].join('\n');
     window.open('https://wa.me/5492962493136?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 </script>

@@ -1,559 +1,533 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>El Álamo · Propuesta de rediseño</title>
 <meta name="description" content="Propuesta de rediseño del sitio de El Álamo (El Chaltén y Comandante Luis Piedra Buena), preparada por Lenga Studio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Álamo · Propuesta de rediseño">
+<meta property="og:description" content="Propuesta de rediseño del sitio de El Álamo (El Chaltén y Comandante Luis Piedra Buena), preparada por Lenga Studio.">
+<meta property="og:url" content="https://lengastudio.com/propuestas/el-alamo/">
+<meta property="og:image" content="https://lengastudio.com/propuestas/el-alamo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9B301C">
 <link rel="icon" href="/propuestas/el-alamo/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
-  /* Tokens */
   :root {
-    --frost: #EEEFEB;      /* page ground */
-    --lake: #DCE7EB;       /* El Chaltén chapter ground (pale of the blue house) */
-    --ink: #1B1E1A;        /* text, the poplar silhouette of the logo */
-    --stone: #5E625B;      /* secondary text */
-    --rule: #C9CCC4;       /* dividers on frost */
-    --rule-lake: #B8C8CE;  /* dividers on lake */
-    --gate: #9B301C;       /* action + consult plane, the logo red */
-    --gate-dark: #7E2614;
-    --paper: #FFFFFF;
-
-    --f: "Archivo", system-ui, sans-serif;
-    --wide: 125;
-    --semi: 112;
-
-    --s-body: 1.0625rem;   /* 17px */
-    --s-lead: 1.375rem;    /* 22px */
-    --s-h3: 1.75rem;       /* 28px */
-    --s-h2: clamp(3.25rem, 9vw, 8.5rem);
-    --s-h1: clamp(4rem, 12vw, 10.5rem);
-
-    --gutter: clamp(16px, 4vw, 56px);
-    --max: 1320px;
+    --oxide: #9B301C;   /* logo red: gate, booking, action */
+    --ink: #1C120E;     /* gate black and text */
+    --paper: #FBE9C6;   /* poster paper: type on colour */
+    --house: #2C8298;   /* the blue house */
+    --straw: #F2B544;   /* steppe */
+    --pad: clamp(20px, 5vw, 76px);
+    --display: "Dela Gothic One", Impact, sans-serif;
+    --out: cubic-bezier(.22, 1, .36, 1);
   }
-
-  *, *::before, *::after { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--frost); color: var(--ink);
-    font-family: var(--f); font-size: var(--s-body); line-height: 1.55;
-    font-variation-settings: "wdth" 100;
-    -webkit-font-smoothing: antialiased;
-  }
-  img { display: block; max-width: 100%; height: auto; }
+  body { font: 400 1.0625rem/1.6 Archivo, sans-serif; color: var(--ink); background: var(--ink); overflow-x: clip; }
+  img, svg { display: block; }
+  img { max-width: 100%; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--gate); outline-offset: 3px; border-radius: 2px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-  .wide { font-variation-settings: "wdth" var(--wide); }
-  .semi { font-variation-settings: "wdth" var(--semi); }
-  .num { font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: clamp(2.7rem, 1rem + 7vw, 7.6rem); }
+  :focus-visible { outline: 3px solid var(--straw); outline-offset: 4px; }
+  .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; background: var(--straw); color: var(--ink); font: 800 1.0625rem Archivo, sans-serif; text-decoration: none; cursor: pointer; transition: background .2s, transform .25s var(--out); }
+  .btn:hover { background: #FFD07A; transform: translateY(-2px); }
+  .btn:active { transform: none; }
+  .notice { background: var(--ink); color: #DCC9A8; font-size: .8125rem; line-height: 1.4; text-align: center; padding: 7px 16px; }
 
-  /* Pitch notice */
-  .notice {
-    background: var(--ink); color: #D9DBD4; font-size: .8125rem; text-align: center;
-    padding: 8px var(--gutter); line-height: 1.4;
-  }
+  .bar { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 28px; padding: 10px var(--pad); background: var(--ink); color: var(--paper); transform: translateY(-101%); transition: transform .5s var(--out); }
+  .bar.show { transform: none; }
+  .bar b { font: 400 1.25rem var(--display); margin-right: auto; }
+  .bar a:not(.btn) { text-decoration: none; font-weight: 600; padding: 10px 0; }
+  .bar a:not(.btn):hover { color: var(--straw); }
+  .bar .btn { min-height: 46px; padding: 0 20px; font-size: 1rem; }
 
-  /* Header */
-  .bar {
-    position: sticky; z-index: 10; top: 0; background: rgba(238,239,235,.94);
-    backdrop-filter: blur(10px); transition: box-shadow .3s;
-  }
-  .bar.is-solid { box-shadow: 0 1px 0 var(--rule); }
-  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 76px; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
-  .brand img { width: 42px; height: 42px; }
-  .brand span { font-weight: 700; font-size: 1.125rem; letter-spacing: -.01em; font-variation-settings: "wdth" 118; }
-  .bar nav { display: flex; gap: 26px; }
-  .bar nav a { text-decoration: none; font-weight: 500; font-size: .9688rem; }
-  .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  /* Opening: an illustrated valley in planes; the camera goes through the gate and reaches the house */
+  .gate { height: 330svh; margin-bottom: -1px; }
+  .gate .pin { background: #1F4F6B; }
+  .plane { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50.6% 74%; transform: scale(calc(1 + var(--p, 0) * var(--z, 0))); }
+  .p-sky { --z: .08; } .p-far { --z: .3; } .p-hill { --z: 1.5; } .p-trees { --z: 2.6; } .p-grass { --z: 3.4; }
+  .name { --z: .12; bottom: auto; top: 6.4svh; height: auto; text-align: center; color: #FFF3D8; font: 400 17.4vw/.95 var(--display); letter-spacing: -.045em; white-space: nowrap; text-shadow: 0 .02em .12em rgb(60 30 30 / .28); }
+  .name br { display: none; }
+  .gate__wood { position: absolute; left: 0; right: 0; bottom: -2svh; height: 37svh; perspective: 1400px; perspective-origin: 50% 20%; transform-origin: 50.6% 0%; transform: scale(calc(1 + var(--p, 0) * var(--p, 0) * 9)); opacity: calc(1 - (var(--p, 0) - .42) * 8); --o: clamp(0, var(--p, 0) * 3.1, 1); }
+  .gate__wood > div { position: absolute; bottom: 0; }
+  .gl { filter: drop-shadow(0 10px 10px rgb(10 5 2 / .35)); }
+  .gl--l { transform-origin: 0 50%; transform: rotateY(calc(var(--o) * -104deg)); }
+  .gl--r { transform-origin: 100% 50%; transform: rotateY(calc(var(--o) * 104deg)); }
+  .gate__real { position: absolute; inset: 0; opacity: calc((var(--p, 0) - .5) * 7); }
+  .gate__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(calc(1.45 - var(--p, 0) * .45)); }
+  .gate__shade { position: absolute; inset: 0; background: linear-gradient(transparent 52%, rgb(28 18 14 / .82)); }
+  .grainy::after, #scene::after { content: ""; position: absolute; inset: 0; background: url("/propuestas/el-alamo/img/grain.png") 0 0 / 180px; pointer-events: none; opacity: .38; }
+  .grainy::after { z-index: 1; }
+  .road { z-index: 2; }
+  .gate__cta { position: absolute; z-index: 3; left: 0; right: 0; bottom: 5.4svh; text-align: center; opacity: calc(1 - var(--p, 0) * 12); }
+  .gate__in { position: absolute; left: var(--pad); right: var(--pad); bottom: 7svh; color: #fff; opacity: calc((var(--p, 0) - .66) * 6); transform: translateY(calc((1 - clamp(0, (var(--p, 0) - .62) * 3.4, 1)) * 60px)); display: flex; justify-content: space-between; align-items: end; gap: 24px 60px; flex-wrap: wrap; }
+  .gate__in h2 { font-size: clamp(3.2rem, 1rem + 9.4vw, 10rem); }
+  .gate__in p { max-width: 34ch; font-size: clamp(1.125rem, 1rem + .5vw, 1.4375rem); line-height: 1.4; }
+  .tree { transform-box: fill-box; transform-origin: 50% 100%; }
+  /* Wind only on large screens and outside the trip: repainting every tree is too heavy for phones */
+  @media (min-width: 761px) { #scene .tree, #grove .tree { animation: wind 5s ease-in-out infinite alternate; } }
+  #scene .tree:nth-child(2n), #grove .tree:nth-child(2n) { animation-duration: 6.4s; animation-delay: -2s; }
+  #scene .tree:nth-child(3n), #grove .tree:nth-child(3n) { animation-duration: 5.7s; animation-delay: -3.6s; }
+  @keyframes wind { from { transform: skewX(-.6deg); } to { transform: skewX(2deg); } }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 48px; padding: 0 22px; border: 0; border-radius: 3px;
-    background: var(--gate); color: #fff; font: 600 1rem/1 var(--f);
-    font-variation-settings: "wdth" 108; text-decoration: none; cursor: pointer;
-    transition: background .2s;
-  }
-  .btn:hover { background: var(--gate-dark); }
-  .btn--light { background: #fff; color: var(--gate); }
-  .btn--light:hover { background: #F4E5E1; }
-  .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--gate); }
-  .link:hover { color: var(--gate); }
+  /* The trip: one long illustrated poster from the mountains to Route 3 */
+  .trip .pin { background: #8CCBD0; }
+  .sky, .layer, .road { position: absolute; top: 0; height: 100%; will-change: transform; }
+  .sky { left: 0; width: 100%; }
+  .sky--a { background: linear-gradient(#3E9DB2, #A9DAD3 48%, #FBE9C6 76%); }
+  .sky--b { background: linear-gradient(#E9793A, #F6B355 46%, #FCE0A0 76%); opacity: var(--p, 0); }
+  .layer svg, .road svg { position: absolute; left: 0; top: 0; height: 100%; }
+  .road { left: 0; }
+  .stop { position: absolute; }
+  .town { top: 13svh; color: var(--ink); width: 74svh; }
+  .town h2 { font-size: 12.8svh; line-height: .92; }
+  .town p { margin-top: 2.4svh; font-size: max(1.0625rem, 2.3svh); line-height: 1.4; font-weight: 600; max-width: 32ch; }
+  .board { bottom: 25.5svh; width: 60svh; }
+  .board::before, .board::after { content: ""; position: absolute; z-index: -1; top: 20%; bottom: -5.6svh; width: 2.4svh; background: linear-gradient(90deg, #B8703F, #7A3E20 45%, #3A1A0D); }
+  .board::before { left: 9%; } .board::after { right: 9%; }
+  .board__in { background: var(--ink); color: var(--paper); padding: 1.1svh; border: 1.1svh solid; border-color: #B06A3A #6E3519 #4A2110 #8F4F29; box-shadow: 0 2.4svh 3.4svh -1svh rgb(28 14 6 / .55), inset 0 .5svh 1.4svh rgb(0 0 0 / .7); }
+  .board img { width: 100%; height: 30svh; object-fit: cover; }
+  .board__txt { padding: 1.9svh 1.3svh .9svh; }
+  .board h3 { font-size: max(1.375rem, 3.3svh); }
+  .board p { font-size: max(1rem, 1.85svh); line-height: 1.42; margin-top: 1svh; }
+  .board a { display: inline-block; margin-top: .6svh; padding: .8svh 0; font-weight: 700; font-size: max(1rem, 1.85svh); color: var(--straw); text-underline-offset: 5px; }
+  .taxi { position: absolute; z-index: 4; bottom: 11.4svh; left: calc(8vw + var(--p, 0) * 52vw); width: 31svh; }
+  .taxi { overflow: visible; }
+  .beam { opacity: calc((var(--p, 0) - .45) * 1.6); }
+  .layer.fore { z-index: 4; top: auto; bottom: 0; height: 15svh; pointer-events: none; }
+  .taxi .body { animation: bump .5s ease-in-out infinite alternate; }
+  @keyframes bump { to { transform: translateY(-1.6px); } }
+  .wheel { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--turn, 0) * 1deg)); }
 
-  /* Hero */
-  .hero__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); gap: 20px clamp(32px, 5vw, 72px); align-items: end; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(24px, 3vw, 40px); }
-  .hero h1 {
-    margin: 0 0 -.06em; white-space: nowrap; font-size: var(--s-h1); line-height: .86; font-weight: 640; letter-spacing: -.035em;
-    font-variation-settings: "wdth" var(--wide);
-  }
-  .hero__sub { margin: 0 0 .5em; max-width: 30ch; font-size: var(--s-lead); line-height: 1.35; font-weight: 500; justify-self: end; }
-  .hero__img { position: relative; height: clamp(440px, 72vh, 780px); overflow: hidden; }
-  .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; animation: settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes settle { from { transform: scale(1.07); } to { transform: scale(1); } }
-  .hero__go { position: absolute; left: 0; right: 0; bottom: clamp(16px, 3vw, 36px); }
-  .hero__go .wrap { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px;
-    background: rgba(255,255,255,.92); color: var(--ink); text-decoration: none; border-radius: 3px;
-    font-weight: 600; font-variation-settings: "wdth" 108;
-  }
-  .chip small { font-weight: 400; color: var(--stone); font-size: .875rem; }
-  .chip:hover { background: #fff; }
+  /* Inside the blue house */
+  .inside { background: var(--house); color: #fff; padding-top: clamp(80px, 11vw, 170px); }
+  .inside > h2 { padding: 0 var(--pad); max-width: 12ch; color: var(--paper); }
+  .wide { position: relative; height: 104svh; margin-top: clamp(44px, 6vw, 90px); overflow: hidden; }
+  .wide img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; object-fit: cover; transform: translateY(calc((var(--v, .5) - .5) * 15%)); }
+  .wide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgb(28 18 14 / .76)); }
+  .wide p { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(30px, 5vw, 70px); font: 400 clamp(1.75rem, 1rem + 3vw, 4rem)/1.08 var(--display); letter-spacing: -.02em; max-width: 20ch; text-wrap: balance; }
+  .pair { display: grid; grid-template-columns: 1.5fr 1fr 1fr; }
+  .pair img { width: 100%; height: clamp(300px, 46vw, 720px); object-fit: cover; }
+  .facts { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 44px clamp(30px, 5vw, 90px); padding: clamp(70px, 9vw, 140px) var(--pad); }
+  .facts h3 { font-size: clamp(1.75rem, 1rem + 2.2vw, 3.2rem); }
+  .facts p { margin-top: 18px; max-width: 38ch; }
+  .facts h4 { font: 800 1.1875rem Archivo, sans-serif; margin-bottom: 12px; }
+  .facts ul { list-style: none; padding: 0; }
+  .facts li { padding: 9px 0; border-bottom: 1px solid rgb(255 255 255 / .28); }
 
-  /* Intro + two places */
-  .places { padding: clamp(72px, 10vw, 140px) 0 clamp(72px, 9vw, 120px); }
-  .places__lead {
-    margin: 0 0 clamp(40px, 6vw, 72px); max-width: 24ch;
-    font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.12; font-weight: 500; letter-spacing: -.02em;
-    font-variation-settings: "wdth" var(--semi);
-  }
-  .places__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
-  .place { text-decoration: none; display: block; }
-  .place__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--rule); }
-  .place__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-  .place:hover .place__img img { transform: scale(1.03); }
-  .place h3 { margin: 18px 0 4px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
-  .place p { margin: 0 0 14px; color: var(--stone); }
+  .cabins { background: #A9C08C; }
+  .cabins__pic { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; height: clamp(420px, 62vw, 940px); }
+  .cabins__pic img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+  .cabins__pic img:first-child { grid-row: 1 / -1; }
+  .cabins .facts li { border-color: rgb(28 18 14 / .28); }
 
-  /* Chapters */
-  .chapter { padding: clamp(72px, 10vw, 140px) 0; }
-  .chapter--lake { background: var(--lake); }
-  .chapter__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 56px; margin-bottom: clamp(40px, 6vw, 72px); }
-  .chapter__head h2 { grid-column: 1 / -1; }
-  .chapter__intro { grid-column: 2; }
-  .chapter h2 {
-    margin: 0; font-size: var(--s-h2); line-height: .88; font-weight: 640; letter-spacing: -.035em;
-    font-variation-settings: "wdth" var(--wide);
-  }
-  .chapter__intro p { margin: 0 0 16px; font-size: 1.1875rem; line-height: 1.5; max-width: 46ch; }
-  .addr { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-weight: 600; }
-  .addr li { display: flex; gap: 8px; align-items: center; }
-  .addr svg { flex: none; color: var(--gate); }
+  .before { background: var(--straw); padding: clamp(80px, 10vw, 160px) var(--pad); }
+  .before dl { margin-top: clamp(36px, 5vw, 70px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 38px clamp(24px, 3vw, 50px); }
+  .before dt { font: 400 1.5rem/1.1 var(--display); letter-spacing: -.01em; }
+  .before dd { margin: 10px 0 0; }
 
-  /* Photo mosaic */
-  .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
-  .mosaic figure { margin: 0; position: relative; overflow: hidden; background: var(--rule-lake); }
-  .mosaic img { width: 100%; height: 100%; object-fit: cover; }
-  .mosaic figcaption {
-    position: absolute; left: 0; bottom: 0; padding: 6px 10px; margin: 10px;
-    background: rgba(27,30,26,.78); color: #fff; font-size: .8125rem; line-height: 1.3; border-radius: 2px;
-  }
-  .m-a { grid-column: span 8; grid-row: span 2; aspect-ratio: 4 / 3; }
-  .m-b, .m-c { grid-column: span 4; }
-  .m-d, .m-e { grid-column: span 6; aspect-ratio: 16 / 9; }
+  .book { position: relative; background: var(--oxide); color: var(--paper); padding: clamp(80px, 10vw, 160px) var(--pad) 40svh; overflow: hidden; }
+  .book__in { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 110px); }
+  .book p { margin-top: 22px; font-size: 1.1875rem; max-width: 34ch; }
+  .book .tel { font: 400 clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem) var(--display); display: inline-block; white-space: nowrap; margin-top: 6px; padding: 6px 0; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; }
+  label { display: grid; gap: 7px; font-weight: 700; min-width: 0; }
+  .full { grid-column: 1 / -1; }
+  input, select { width: 100%; min-width: 0; min-height: 56px; padding: 0 16px; font: 500 1.0625rem Archivo, sans-serif; color: var(--ink); background: #FFF8E9; border: 0; border-radius: 0; }
+  input { -webkit-appearance: none; appearance: none; }
+  .book svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 34svh; }
+  footer { background: var(--ink); color: #DCC9A8; padding: 34px var(--pad) 44px; font-size: .9375rem; display: flex; flex-wrap: wrap; gap: 8px 48px; }
 
-  /* Stay blocks */
-  .stay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); padding-top: clamp(48px, 6vw, 80px); margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--rule-lake); }
-  .stay h3 { margin: 0 0 12px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
-  .stay__text > p { margin: 0 0 28px; max-width: 46ch; font-size: 1.1875rem; }
-  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
-  .lists h4 { margin: 0 0 10px; font-size: .9375rem; font-weight: 700; font-variation-settings: "wdth" 108; }
-  .lists ul { margin: 0; padding: 0; list-style: none; }
-  .lists li { padding: 7px 0; border-top: 1px solid var(--rule-lake); font-size: .9688rem; line-height: 1.4; }
-  .lists li em { font-style: normal; color: var(--stone); }
-  .stay__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
-  .stay__photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--rule-lake); }
-  .stay__photos .big { grid-column: span 2; aspect-ratio: 3 / 2; }
-
-  /* Before arriving */
-  .rules { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--rule-lake); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 5vw, 80px); }
-  .rules h3 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
-  .rules dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; }
-  .rules dt, .rules dd { margin: 0; padding: 14px 0; border-top: 1px solid var(--rule-lake); }
-  .rules dt { font-weight: 700; padding-right: 32px; font-variation-settings: "wdth" 108; }
-  .rules dd { color: var(--ink); }
-  .rules dd span { color: var(--stone); }
-
-  /* Piedra Buena */
-  .pb-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
-  .pb-intro figure { margin: 0; }
-  .pb-intro figcaption { margin-top: 8px; font-size: .8125rem; color: var(--stone); }
-  .pb-intro img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  .house { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(28px, 4vw, 64px); padding: clamp(32px, 4vw, 48px) 0; border-top: 1px solid var(--rule); }
-  .house:last-child { border-bottom: 1px solid var(--rule); }
-  .house img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--rule); }
-  .house h3 { margin: 0 0 6px; font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; font-variation-settings: "wdth" var(--wide); }
-  .house__size { margin: 0 0 16px; font-size: 1.1875rem; font-weight: 500; }
-  .house p { margin: 0 0 14px; max-width: 52ch; }
-  .house .addr { margin: 18px 0 22px; }
-
-  /* Consult */
-  .consult { background: var(--gate); color: #fff; padding: clamp(72px, 10vw, 140px) 0; }
-  .consult .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px clamp(32px, 6vw, 96px); }
-  .consult h2 { margin: 0 0 20px; font-size: clamp(2.75rem, 6.4vw, 5.75rem); line-height: .92; font-weight: 640; letter-spacing: -.035em; font-variation-settings: "wdth" var(--wide); }
-  .consult p { margin: 0 0 14px; max-width: 38ch; font-size: 1.1875rem; }
-  .consult .call { margin-top: 28px; font-size: 1.0625rem; }
-  .consult .call a { font-weight: 700; font-size: 1.5rem; display: inline-block; margin-top: 4px; text-underline-offset: 6px; }
-  form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; align-content: start; }
-  .field { display: flex; flex-direction: column; gap: 7px; }
-  .field--full { grid-column: span 2; }
-  label { font-size: .9375rem; font-weight: 600; }
-  input, select {
-    width: 100%; min-height: 52px; padding: 0 14px; border-radius: 3px;
-    border: 1.5px solid rgba(255,255,255,.55); background: rgba(0,0,0,.12); color: #fff;
-    font: 500 1rem var(--f); color-scheme: dark;
-  }
-  select option { color: var(--ink); background: #fff; }
-  input::placeholder { color: rgba(255,255,255,.65); }
-  input:focus-visible, select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-color: #fff; }
-  form .btn { grid-column: span 2; min-height: 56px; font-size: 1.0625rem; margin-top: 6px; }
-  .form-note { grid-column: span 2; margin: 0; font-size: .875rem; color: rgba(255,255,255,.82); }
-
-  /* Footer */
-  footer { background: var(--ink); color: #D9DBD4; padding: 64px 0 40px; font-size: .9688rem; }
-  footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 32px; }
-  footer h4 { margin: 0 0 10px; color: #fff; font-size: 1rem; font-variation-settings: "wdth" 112; }
-  footer p { margin: 0 0 6px; }
-  footer a { color: #fff; }
-  .foot-brand { display: flex; gap: 12px; align-items: center; color: #fff; font-weight: 700; font-size: 1.125rem; font-variation-settings: "wdth" 118; }
-  .foot-brand img { width: 44px; height: 44px; }
-  .credit { grid-column: 1 / -1; margin-top: 32px; padding-top: 20px; border-top: 1px solid #3A3E38; font-size: .8125rem; color: #A3A79E; }
-
-  /* Responsive */
-  @media (max-width: 980px) {
-    .bar nav { display: none; }
-    .chapter__intro { grid-column: 1 / -1; }
-    .chapter__head, .stay, .rules, .pb-intro, .consult .wrap { grid-template-columns: 1fr; }
-    .stay__photos { order: -1; }
-    footer .wrap { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 680px) {
-    .bar .wrap { height: 64px; gap: 12px; }
-    .brand img { width: 36px; height: 36px; }
-    .bar .btn { min-height: 44px; padding: 0 14px; font-size: .9375rem; }
-    .hero__top { grid-template-columns: 1fr; }
-    .hero__sub { justify-self: start; font-size: 1.1875rem; }
-    .hero__img { height: 62svh; min-height: 420px; }
-    .hero__img img { object-position: 40% 70%; }
-    .hero__go .wrap { flex-direction: column; }
-    .chip { justify-content: space-between; }
-    .places__grid { grid-template-columns: 1fr; }
-    .mosaic { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .m-a { grid-column: span 2; grid-row: auto; }
-    .m-b, .m-c, .m-d, .m-e { grid-column: span 1; aspect-ratio: 1 / 1; }
-    .lists { grid-template-columns: 1fr; }
-    .rules dl { grid-template-columns: 1fr; }
-    .rules dt { padding-bottom: 2px; }
-    .rules dd { border-top: 0; padding-top: 0; }
-    .house { grid-template-columns: 1fr; }
-    form { grid-template-columns: 1fr; }
-    .field--full, form .btn, .form-note { grid-column: auto; }
-    footer .wrap { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    .bar a:not(.btn) { display: none; }
+    .name { font-size: 26vw; line-height: .9; top: 7svh; }
+    .name br { display: inline; }
+    .gate__wood { height: 27svh; bottom: 5svh; }
+    .gate__cta { bottom: 11svh; }
+    .gate__photo { object-position: 58% 50%; }
+    .town { width: 86vw; }
+    .town h2 { font-size: min(20vw, 13svh); }
+    .board { width: 84vw; }
+    .board img { height: 25svh; }
+    .taxi { width: 25svh; bottom: 11.8svh; left: calc(4vw + var(--p, 0) * 34vw); }
+    .wide { height: 78svh; }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .pair img:first-child { grid-column: 1 / -1; }
+    .pair img { height: 62vw; }
+    .facts, .book__in { grid-template-columns: 1fr; }
+    .cabins__pic { grid-template-columns: 1fr 1fr; grid-template-rows: 1.5fr 1fr; height: 118vw; }
+    .cabins__pic img:first-child { grid-row: auto; grid-column: 1 / -1; }
+    .before dl { grid-template-columns: 1fr 1fr; }
+    form { gap: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .gate { height: 200svh; }
+    .plane, .gate__wood { transform: none; }
+    .trip { height: auto !important; }
+    .trip .pin { position: relative; overflow-x: auto; }
+    .layer, .taxi { display: none; }
   }
 </style>
 </head>
 <body>
-
 <div class="notice">Propuesta de rediseño preparada por Lenga Studio. No es el sitio oficial de El Álamo.</div>
 
 <header class="bar" id="bar">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="El Álamo, inicio">
-      <img src="/propuestas/el-alamo/img/logo.jpg" alt="" width="42" height="42">
-      <span>El Álamo</span>
-    </a>
-    <nav aria-label="Secciones">
-      <a href="#el-chalten">El Chaltén</a>
-      <a href="#piedra-buena">Piedra Buena</a>
-    </nav>
-    <a class="btn" href="#consultar">Consultar fechas</a>
-  </div>
+  <b>El Álamo</b>
+  <a href="#el-chalten">El Chaltén</a>
+  <a href="#piedra-buena">Piedra Buena</a>
+  <a class="btn" href="#consultar">Consultar fechas</a>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero__top">
-      <h1>El Álamo</h1>
-      <p class="hero__sub">Hostería y departamentos en El Chaltén. Hotel, hostería y departamentos en Comandante Luis Piedra Buena.</p>
-    </div>
-    <div class="hero__img">
-      <img src="/propuestas/el-alamo/img/ch-casa.jpg" alt="La hostería El Álamo en El Chaltén: una casa de madera azul con ventanales, cerca de madera y el cerro detrás." width="1800" height="1350" fetchpriority="high">
-      <div class="hero__go"><div class="wrap">
-        <a class="chip" href="#el-chalten">El Chaltén <small>al pie de la cordillera</small></a>
-        <a class="chip" href="#piedra-buena">Piedra Buena <small>sobre la Ruta 3</small></a>
-      </div></div>
+<main>
+  <section class="gate" data-pin>
+    <div class="pin">
+      <h1 class="sr">El Álamo</h1>
+      <div id="scene" aria-hidden="true"></div>
+      <div class="gate__wood" aria-hidden="true"></div>
+      <div class="gate__real"><img class="gate__photo" src="/propuestas/el-alamo/img/ch-casa.jpg" alt="La hostería El Álamo en El Chaltén: una casa de madera azul con ventanales y el cerro detrás." fetchpriority="high"><div class="gate__shade"></div></div>
+      <div class="gate__in"><h2>Pasá, llegaste</h2><p>Hostería y departamentos en El Chaltén. Hotel, hostería y departamentos en Comandante Luis Piedra Buena.</p></div>
+      <div class="gate__cta"><a class="btn" href="#abierta">Abrir la tranquera</a></div>
     </div>
   </section>
 
-  <section class="places" aria-label="Dónde estamos">
-    <div class="wrap">
-      <p class="places__lead">Cinco casas en dos pueblos de Santa Cruz: una para el que viene a caminar la montaña y otras para el que viene por la ruta.</p>
-      <div class="places__grid">
-        <a class="place" href="#el-chalten">
-          <div class="place__img"><img src="/propuestas/el-alamo/img/hero.jpg" alt="El desayunador de la hostería en El Chaltén: techo de madera, mesas y dos ventanales que miran al cerro." loading="lazy" width="2000" height="1500"></div>
-          <h3>El Chaltén</h3>
-          <p>Hostería y departamentos, abiertos en temporada.</p>
-          <span class="link">Ver El Chaltén</span>
-        </a>
-        <a class="place" href="#piedra-buena">
-          <div class="place__img"><img src="/propuestas/el-alamo/img/pb-puente.jpg" alt="El puente rojo sobre el río Santa Cruz, en Comandante Luis Piedra Buena." loading="lazy" width="600" height="403"></div>
-          <h3>Piedra Buena</h3>
-          <p>Hotel, hostería y departamentos, todo el año.</p>
-          <span class="link">Ver Piedra Buena</span>
-        </a>
+  <section class="trip" id="trip" data-pin aria-label="Las cinco casas, de El Chaltén a Piedra Buena">
+    <div class="pin grainy">
+      <div class="sky sky--a"></div><div class="sky sky--b"></div>
+      <div class="layer" data-f=".12" id="clouds"></div>
+      <div class="layer" data-f=".28" id="back"></div>
+      <div class="layer" data-f=".5" id="far"></div>
+      <div class="layer" data-f=".72" id="mid"></div>
+      <div class="road" id="road">
+        <div class="stop town" style="left: 12svh"><h2>El Chaltén</h2><p>Al pie de la cordillera, para el que viene a caminar. Abierto en temporada.</p></div>
+        <div class="stop board" style="left: 122svh"><div class="board__in"><img src="/propuestas/el-alamo/img/ch-cartel.jpg" alt="Frente de la hostería azul con su cartel de madera."><div class="board__txt"><h3>La hostería</h3><p>Desayunador con ventanales al cerro. Av. San Martín 198.</p><a href="#hosteria">Conocer la hostería</a></div></div></div>
+        <div class="stop board" style="left: 200svh"><div class="board__in"><img src="/propuestas/el-alamo/img/dp-cabana.jpg" alt="Departamento de madera verde entre álamos."><div class="board__txt"><h3>Los departamentos</h3><p>Cocina equipada y tu propia puerta, entre los álamos.</p><a href="#departamentos">Conocer los departamentos</a></div></div></div>
+        <div class="stop town" style="left: 296svh"><h2>Y a la ruta</h2><p>De la montaña a la Ruta 3 hay estepa, cielo y guanacos.</p></div>
+        <div class="stop town" style="left: 432svh"><h2>Piedra Buena</h2><p>Sobre la Ruta 3 y el río Santa Cruz, para cortar el viaje o quedarse unos días.</p></div>
+        <div class="stop board" style="left: 528svh"><div class="board__in"><img src="/propuestas/el-alamo/img/pb-hotel.jpg" alt="Fachada del Hotel El Álamo."><div class="board__txt"><h3>El hotel</h3><p>18 habitaciones en el acceso a la ciudad, con desayuno buffet. Av. Belgrano 677.</p><a href="#consultar" data-place="Hotel El Álamo (Piedra Buena)">Consultar en el hotel</a></div></div></div>
+        <div class="stop board" style="left: 606svh"><div class="board__in"><img src="/propuestas/el-alamo/img/pb-hosteria.jpg" alt="Hostería El Álamo en Piedra Buena, con su cartel en la esquina."><div class="board__txt"><h3>La hostería</h3><p>23 habitaciones, tranquila y céntrica, con desayuno buffet. Lavalle 8, esquina España.</p><a href="#consultar" data-place="Hostería El Álamo (Piedra Buena)">Consultar en la hostería</a></div></div></div>
+        <div class="stop board" style="left: 684svh"><div class="board__in"><img src="/propuestas/el-alamo/img/pb-complejo.jpg" alt="Complejo de departamentos de una planta con un farol."><div class="board__txt"><h3>El complejo</h3><p>6 departamentos con cocina, para 3 a 5 personas. 25 de Mayo 579.</p><a href="#consultar" data-place="Departamentos El Álamo (Piedra Buena)">Consultar en el complejo</a></div></div></div>
       </div>
+      <svg class="taxi" viewBox="0 0 310 122" aria-hidden="true">
+        <defs>
+          <linearGradient id="tb" x2="0" y2="1"><stop stop-color="#FFFDF4"/><stop offset=".55" stop-color="#F6E3BE"/><stop offset="1" stop-color="#C9A67A"/></linearGradient>
+          <linearGradient id="tr" x2="0" y2="1"><stop stop-color="#C5432A"/><stop offset="1" stop-color="#6E1D10"/></linearGradient>
+          <linearGradient id="tg" x2=".6" y2="1"><stop stop-color="#BFE3E2"/><stop offset=".5" stop-color="#3F7C8C"/><stop offset="1" stop-color="#16323D"/></linearGradient>
+          <linearGradient id="tl"><stop stop-color="#FFE9A8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path class="beam" fill="url(#tl)" d="M294 62L560 40V126L294 74Z"/>
+        <ellipse cx="156" cy="116" rx="150" ry="7" fill="#0E0705" opacity=".5"/>
+        <g class="body">
+          <path d="M122 13h40l-4 -12h-32z" fill="#F2B544"/><path d="M126 1h32l1 3h-34z" fill="#FFE3A0"/>
+          <path d="M14 88C8 70 12 56 30 52L74 46C92 24 108 14 132 13H176C204 14 222 28 238 46L280 54C298 58 304 72 300 88Z" fill="url(#tb)"/>
+          <path d="M12 73H303V91H12Z" fill="url(#tr)"/><path d="M12 73H303" stroke="#F2B544" stroke-width="2.5"/>
+          <path d="M88 47C102 30 114 23 134 22V47ZM144 22H174C194 23 206 32 219 47H144Z" fill="url(#tg)"/>
+          <path d="M168 47c0 -7 3 -9 5 -10a7.5 7.5 0 1 1 9 0c4 1 8 4 9 10z" fill="#1C120E"/><path d="M168 31q9 -9 19 -1l5 1v3h-24z" fill="#9B301C"/>
+          <path d="M100 45L118 24h7L108 45ZM150 45L160 23h5L156 45Z" fill="#fff" opacity=".45"/>
+          <path d="M139 24V90M84 50V90M222 50C226 62 226 76 222 90" stroke="#8A6A48" stroke-width="1.6" fill="none"/><path d="M146 56h13M92 56h13" stroke="#6E5338" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M30 52L74 46C92 24 108 14 132 13H176C204 14 222 28 238 46" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <path d="M288 57c9 2 13 8 13 15h-9c-5 0 -7 -10 -4 -15z" fill="#FFE9A8"/><path d="M12 60h9v11h-10z" fill="#E0332A"/><path d="M4 84h26v7H6zM282 84h26l-2 7h-24z" fill="#D8D0C0"/>
+          <path d="M44 92a30 30 0 0 1 60 0zM206 92a30 30 0 0 1 60 0z" fill="#1A0D09"/>
+        </g>
+        <g class="wheel"><circle cx="74" cy="92" r="25" fill="#17100D"/><circle cx="74" cy="92" r="21" fill="none" stroke="#3B2E29" stroke-width="2"/><circle cx="74" cy="92" r="12" fill="#E9DDC4"/><path d="M74 81V103M63 92H85M66 84L82 100M82 84L66 100" stroke="#7D6B58" stroke-width="2.4"/><circle cx="74" cy="92" r="4" fill="#9B301C"/></g>
+        <g class="wheel"><circle cx="236" cy="92" r="25" fill="#17100D"/><circle cx="236" cy="92" r="21" fill="none" stroke="#3B2E29" stroke-width="2"/><circle cx="236" cy="92" r="12" fill="#E9DDC4"/><path d="M236 81V103M225 92H247M228 84L244 100M244 84L228 100" stroke="#7D6B58" stroke-width="2.4"/><circle cx="236" cy="92" r="4" fill="#9B301C"/></g>
+      </svg>
+      <div class="layer fore" data-f="1.4" id="fore"></div>
     </div>
   </section>
 
-  <!-- El Chaltén -->
-  <section class="chapter chapter--lake" id="el-chalten">
-    <div class="wrap">
-      <div class="chapter__head">
-        <h2>El&nbsp;Chaltén</h2>
-        <div class="chapter__intro">
-          <p>Una casa de madera azul sobre la avenida San Martín, con un desayunador de ventanales que miran al cerro. Para volver del sendero, darse una ducha caliente y planear el día siguiente con un mapa sobre la mesa.</p>
-          <ul class="addr">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. San Martín 198</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mosaic">
-        <figure class="m-a"><img src="/propuestas/el-alamo/img/hero.jpg" alt="Desayunador con techo de vigas de madera y ventanales al cerro." loading="lazy" width="2000" height="1500"><figcaption>El desayunador</figcaption></figure>
-        <figure class="m-b"><img src="/propuestas/el-alamo/img/ch-recepcion.jpg" alt="Recepción con mostrador de madera y el comedor detrás." loading="lazy" width="1400" height="1050"></figure>
-        <figure class="m-c"><img src="/propuestas/el-alamo/img/ch-estar.jpg" alt="Estar con sillones y ventanas apaisadas hacia la montaña." loading="lazy" width="1400" height="1050"><figcaption>El estar de la planta alta</figcaption></figure>
-        <figure class="m-d"><img src="/propuestas/el-alamo/img/ch-habitacion.jpg" alt="Habitación doble con luz cálida, mesas de luz y escritorio." loading="lazy" width="1400" height="1050"></figure>
-        <figure class="m-e"><img src="/propuestas/el-alamo/img/ch-desayuno.jpg" alt="Dos huéspedes desayunan frente al ventanal." loading="lazy" width="1400" height="1050"></figure>
-      </div>
-
-      <div class="stay">
-        <div class="stay__text">
-          <h3>La hostería</h3>
-          <p>Habitaciones con baño privado, calefacción central y limpieza todos los días. Te ayudamos a reservar transfers y excursiones, y te guardamos el equipaje si salís a acampar.</p>
-          <div class="lists">
-            <div>
-              <h4>En la habitación</h4>
-              <ul>
-                <li>Baño privado con bañera, ducha y bidé</li>
-                <li>Toallas y artículos de aseo</li>
-                <li>Colchón de resortes y sommier</li>
-                <li>Ropa de cama y almohadas extra</li>
-                <li>Escritorio y mesas de luz con lámpara</li>
-                <li>Placard, perchas y caja de seguridad</li>
-                <li>Calefacción por radiadores y agua caliente las 24 horas</li>
-              </ul>
-            </div>
-            <div>
-              <h4>En la casa</h4>
-              <ul>
-                <li>Desayuno en el desayunador</li>
-                <li>Wifi sin cargo</li>
-                <li>Estar con juegos de mesa y libros</li>
-                <li>Guarda equipaje</li>
-                <li>Información, transfers y excursiones</li>
-                <li>Sala de masajes <em>(con cargo)</em></li>
-                <li>El Álamo Taxi <em>(con cargo)</em></li>
-                <li>Hablamos español e inglés</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="stay__photos">
-          <img src="/propuestas/el-alamo/img/ch-cartel.jpg" alt="Frente de la hostería con el cartel de madera de El Álamo." loading="lazy" class="big" width="1400" height="1050">
-        </div>
-      </div>
-
-      <div class="stay">
-        <div class="stay__photos">
-          <img src="/propuestas/el-alamo/img/dp-cabana.jpg" alt="Departamento de madera verde entre álamos, con cerca de troncos." loading="lazy" class="big" width="1400" height="933">
-          <img src="/propuestas/el-alamo/img/dp-cocina.jpg" alt="Cocina del departamento con anafe, pava, cafetera y utensilios." loading="lazy" width="1200" height="800">
-          <img src="/propuestas/el-alamo/img/dp-dormitorio.jpg" alt="Dormitorio con cama doble y acolchado azul." loading="lazy" width="1200" height="800">
-        </div>
-        <div class="stay__text">
-          <h3>Los departamentos</h3>
-          <p>Para quien prefiere cocinar a su hora y tener su propia puerta. Dormitorio separado del living, cocina equipada y baño con ducha.</p>
-          <div class="lists">
-            <div>
-              <h4>Cocina</h4>
-              <ul>
-                <li>Anafe eléctrico <em>(sin horno)</em></li>
-                <li>Microondas y heladera</li>
-                <li>Pava eléctrica y cafetera</li>
-                <li>Vajilla y utensilios</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Dormitorio y baño</h4>
-              <ul>
-                <li>Cama doble</li>
-                <li>Placard con estantes y ventana</li>
-                <li>Baño privado con ducha</li>
-                <li>Secador de pelo</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="rules">
-        <h3>Antes de llegar</h3>
-        <dl class="num">
-          <dt>Ingreso</dt><dd>De 15 a 23 h. <span>Avisanos a qué hora llegás.</span></dd>
-          <dt>Salida</dt><dd>Hasta las 10:30 h.</dd>
-          <dt>Temporada</dt><dd>Abrimos solo en los meses de temporada.</dd>
-          <dt>Chicos</dt><dd>De todas las edades. <span>Desde los 6 años pagan como adultos. No hay cunas ni camas adicionales.</span></dd>
-          <dt>Mascotas</dt><dd>No se admiten.</dd>
-          <dt>Humo</dt><dd>Todos los ambientes son libres de humo.</dd>
-          <dt>Auto</dt><dd>No tenemos estacionamiento propio.</dd>
-          <dt>Pago</dt><dd>Efectivo, tarjeta de crédito y débito.</dd>
-        </dl>
-      </div>
+  <section class="inside" id="hosteria">
+    <h2>Adentro de la casa azul</h2>
+    <div class="wide" data-view><img src="/propuestas/el-alamo/img/hero.jpg" alt="Desayunador con techo de vigas de madera y ventanales al cerro." loading="lazy"><p>Desayunás mirando el cerro que vas a caminar</p></div>
+    <div class="pair">
+      <img src="/propuestas/el-alamo/img/ch-estar.jpg" alt="Estar con sillones y ventanas apaisadas hacia la montaña." loading="lazy">
+      <img src="/propuestas/el-alamo/img/ch-desayuno.jpg" alt="Dos huéspedes desayunan frente al ventanal." loading="lazy">
+      <img src="/propuestas/el-alamo/img/ch-habitacion.jpg" alt="Habitación doble con luz cálida y escritorio." loading="lazy">
+    </div>
+    <div class="facts">
+      <div><h3>Volvés, ducha caliente y a planear mañana</h3><p>Te ayudamos a reservar transfers y excursiones, y te guardamos el equipaje si salís a acampar. Hablamos español e inglés.</p></div>
+      <div><h4>En la habitación</h4><ul><li>Baño privado con bañera y ducha</li><li>Agua caliente las 24 horas</li><li>Calefacción por radiadores</li><li>Escritorio y caja de seguridad</li><li>Limpieza todos los días</li></ul></div>
+      <div><h4>En la casa</h4><ul><li>Desayuno</li><li>Wifi sin cargo</li><li>Estar con juegos de mesa y libros</li><li>Sala de masajes (con cargo)</li><li>El Álamo Taxi (con cargo)</li></ul></div>
     </div>
   </section>
 
-  <!-- Piedra Buena -->
-  <section class="chapter" id="piedra-buena">
-    <div class="wrap">
-      <div class="chapter__head">
-        <h2>Piedra Buena</h2>
-        <div class="chapter__intro">
-          <p>Comandante Luis Piedra Buena, sobre la Ruta 3 y el río Santa Cruz. Tres casas para cortar el viaje o quedarse unos días: hotel y hostería con desayuno y estacionamiento, y departamentos con cocina para familias y grupos.</p>
-        </div>
-      </div>
-
-      <div class="houses">
-        <article class="house">
-          <img src="/propuestas/el-alamo/img/pb-hotel.jpg" alt="Fachada del Hotel El Álamo, edificio de dos plantas con techo de chapa." loading="lazy" width="600" height="399">
-          <div>
-            <h3>Hotel El Álamo</h3>
-            <p class="house__size">18 habitaciones, en el acceso a la ciudad</p>
-            <p>Habitaciones amplias y luminosas, todas con baño privado, televisión, aire acondicionado, calefacción y vista a la ciudad. Desayuno buffet, wifi y estacionamiento sin cargo.</p>
-            <ul class="addr"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Belgrano 677</li></ul>
-            <a class="link" href="#consultar" data-place="Hotel El Álamo (Piedra Buena)">Consultar en el hotel</a>
-          </div>
-        </article>
-        <article class="house">
-          <img src="/propuestas/el-alamo/img/pb-hosteria.jpg" alt="Hostería El Álamo en Piedra Buena, con cartel de madera en la esquina." loading="lazy" width="1024" height="768">
-          <div>
-            <h3>Hostería El Álamo</h3>
-            <p class="house__size">23 habitaciones, en una zona tranquila y céntrica</p>
-            <p>A pocos minutos de todo. Todas las habitaciones con baño privado, televisión, aire acondicionado, calefacción y vista a la ciudad. Desayuno buffet, wifi y estacionamiento sin cargo.</p>
-            <ul class="addr"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Lavalle 8, esquina España</li></ul>
-            <a class="link" href="#consultar" data-place="Hostería El Álamo (Piedra Buena)">Consultar en la hostería</a>
-          </div>
-        </article>
-        <article class="house">
-          <img src="/propuestas/el-alamo/img/pb-complejo.jpg" alt="Complejo de departamentos de una planta, con puertas blancas en fila y un farol." loading="lazy" width="800" height="420">
-          <div>
-            <h3>Complejo El Álamo</h3>
-            <p class="house__size">6 departamentos para 3 a 5 personas</p>
-            <p>Camas matrimoniales e individuales, ropa de cama y armarios. Cocina a gas con horno, heladera, microondas, cafetera, tostadora, pava eléctrica y vajilla. Los artículos de limpieza no tienen costo adicional.</p>
-            <ul class="addr"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>25 de Mayo 579</li></ul>
-            <a class="link" href="#consultar" data-place="Departamentos El Álamo (Piedra Buena)">Consultar por un departamento</a>
-          </div>
-        </article>
-      </div>
+  <section class="cabins" id="departamentos">
+    <div class="cabins__pic">
+      <img src="/propuestas/el-alamo/img/dp-cabana.jpg" alt="Departamento de madera verde entre álamos, con cerca de troncos." loading="lazy">
+      <img src="/propuestas/el-alamo/img/dp-cocina.jpg" alt="Cocina del departamento con anafe, pava y utensilios." loading="lazy">
+      <img src="/propuestas/el-alamo/img/dp-dormitorio.jpg" alt="Dormitorio con cama doble y acolchado azul." loading="lazy">
+    </div>
+    <div class="facts">
+      <div><h3>Tu puerta, tu cocina, tu hora</h3><p>Departamentos en El Chaltén con dormitorio separado del living, para cocinar cuando quieras.</p></div>
+      <div><h4>Cocina</h4><ul><li>Anafe eléctrico (sin horno)</li><li>Microondas y heladera</li><li>Pava eléctrica y cafetera</li><li>Vajilla y utensilios</li></ul></div>
+      <div><h4>Dormitorio y baño</h4><ul><li>Cama doble</li><li>Placard con estantes</li><li>Baño privado con ducha</li><li>Secador de pelo</li></ul></div>
     </div>
   </section>
 
-  <!-- Consult -->
-  <section class="consult" id="consultar">
-    <div class="wrap">
-      <div>
-        <h2>Consultá tus fechas</h2>
-        <p>Elegí dónde y cuándo. Se abre WhatsApp con la consulta escrita y te respondemos con disponibilidad y precio.</p>
-        <p class="call">¿Preferís llamar?<br><a href="tel:+542966722521" class="num">2966 72-2521</a></p>
-      </div>
-      <form id="consult-form" novalidate>
-        <div class="field field--full">
-          <label for="f-place">Dónde</label>
-          <select id="f-place" name="place">
-            <option>Hostería El Álamo (El Chaltén)</option>
-            <option>Departamentos El Álamo (El Chaltén)</option>
-            <option>Hotel El Álamo (Piedra Buena)</option>
-            <option>Hostería El Álamo (Piedra Buena)</option>
-            <option>Departamentos El Álamo (Piedra Buena)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-in">Llegada</label>
-          <input id="f-in" name="in" type="date">
-        </div>
-        <div class="field">
-          <label for="f-out">Salida</label>
-          <input id="f-out" name="out" type="date">
-        </div>
-        <div class="field">
-          <label for="f-people">Personas</label>
-          <input id="f-people" name="people" type="number" min="1" max="12" value="2" inputmode="numeric">
-        </div>
-        <div class="field">
-          <label for="f-name">Tu nombre</label>
-          <input id="f-name" name="guest" type="text" autocomplete="given-name" placeholder="Opcional">
-        </div>
-        <button class="btn btn--light" type="submit">Enviar consulta por WhatsApp</button>
-        <p class="form-note">No se cobra nada al consultar.</p>
+  <section class="before">
+    <h2>Antes de venir a El&nbsp;Chaltén</h2>
+    <dl>
+      <div><dt>Ingreso</dt><dd>De 15 a 23 h. Avisanos a qué hora llegás.</dd></div>
+      <div><dt>Salida</dt><dd>Hasta las 10:30 h.</dd></div>
+      <div><dt>Chicos</dt><dd>De todas las edades. Desde los 6 años pagan como adultos. No hay cunas ni camas adicionales.</dd></div>
+      <div><dt>Pago</dt><dd>Efectivo, tarjeta de crédito y débito.</dd></div>
+      <div><dt>Mascotas</dt><dd>No se admiten.</dd></div>
+      <div><dt>Humo</dt><dd>Todos los ambientes son libres de humo.</dd></div>
+      <div><dt>Auto</dt><dd>No tenemos estacionamiento propio.</dd></div>
+      <div><dt>Temporada</dt><dd>Abrimos solo en los meses de temporada.</dd></div>
+    </dl>
+  </section>
+
+  <section class="book" id="consultar">
+    <div class="book__in">
+      <div><h2>¿Cuándo venís?</h2><p>Elegí dónde y cuándo. Se abre WhatsApp con la consulta escrita.</p><p>¿Preferís llamar?<br><a class="tel" href="tel:+542966722521">2966 72-2521</a></p></div>
+      <form id="consult-form">
+        <label class="full">Dónde<select name="place" id="f-place">
+          <option>Hostería El Álamo (El Chaltén)</option><option>Departamentos El Álamo (El Chaltén)</option><option>Hotel El Álamo (Piedra Buena)</option><option>Hostería El Álamo (Piedra Buena)</option><option>Departamentos El Álamo (Piedra Buena)</option>
+        </select></label>
+        <label>Llegada<input type="date" name="arrive" id="f-in"></label>
+        <label>Salida<input type="date" name="leave" id="f-out"></label>
+        <label>Personas<input type="number" name="people" min="1" max="40" value="2" inputmode="numeric"></label>
+        <label>Tu nombre<input type="text" name="guest" autocomplete="name"></label>
+        <button class="btn full" type="submit">Consultar por WhatsApp</button>
       </form>
     </div>
+    <svg id="grove" viewBox="0 0 1600 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   </section>
+  <footer><span>El Álamo, Santa Cruz, Patagonia argentina</span><span>Propuesta de Lenga Studio con fotos y textos del sitio actual de El Álamo.</span></footer>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>
-      <div class="foot-brand"><img src="/propuestas/el-alamo/img/logo.jpg" alt="" width="44" height="44">El Álamo</div>
-      <p style="margin-top:14px">Reservas: <a href="tel:+542966722521" class="num">2966 72-2521</a></p>
-    </div>
-    <div>
-      <h4>El Chaltén</h4>
-      <p>Hostería y departamentos</p>
-      <p>Av. San Martín 198</p>
-    </div>
-    <div>
-      <h4>Piedra Buena</h4>
-      <p>Hotel: Av. Belgrano 677</p>
-      <p>Hostería: Lavalle 8, esq. España</p>
-      <p>Departamentos: 25 de Mayo 579</p>
-    </div>
-    <div>
-      <h4>Santa Cruz</h4>
-      <p>Patagonia argentina</p>
-    </div>
-    <p class="credit">Propuesta de rediseño de Lenga Studio con fotos y textos del sitio actual de El Álamo.</p>
-  </div>
-</footer>
-
 <script>
-  // Solid header after the hero
-  const bar = document.getElementById('bar');
-  const onScroll = () => bar.classList.toggle('is-solid', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const $ = s => document.querySelector(s);
+  // Seeded random: the drawing is identical on every visit
+  let seed = 7;
+  const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+  const pts = a => a.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L');
 
-  // "Consultar en..." links preselect the place
-  const placeSelect = document.getElementById('f-place');
-  document.querySelectorAll('[data-place]').forEach(a => a.addEventListener('click', () => {
-    placeSelect.value = a.dataset.place;
-  }));
+  // ---------- Illustration kit ----------
+  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const grad = (id, stops, v = true) => `<linearGradient id="${id}" ${v ? 'x1="0" y1="0" x2="0" y2="1"' : ''}>${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
 
-  // Departure can't be before arrival
-  const fin = document.getElementById('f-in'), fout = document.getElementById('f-out');
+  // Lombardy poplar, like the one in the logo: dark body, foliage in tufts, light on the sun side
+  function poplar(x, base, h, w, [dark, mid, light], sun = 1) {
+    const half = t => w / 2 * Math.pow(Math.sin(Math.PI * Math.min(1, .16 + t * .84)), .62) * (1 - t * .35);
+    const L = [], R = [], n = 24;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, y = base - h * .1 - h * .9 * t;
+      L.push([x - half(t) * rnd(.76, 1.12), y + (i % 2) * h * .012]); R.unshift([x + half(t) * rnd(.76, 1.12), y + ((i + 1) % 2) * h * .012]);
+    }
+    let tufts = '';
+    const m = Math.round(16 + h / 24);
+    for (let i = 0; i < m; i++) {
+      const t = .04 + .86 * (i / m), s = rnd(-1, 1), cx = x + s * half(t) * .72, y = base - h * .1 - h * .9 * t, a = h * rnd(.07, .13), b = w * rnd(.09, .16);
+      const lit = s * sun > .15;
+      tufts += `<path fill="${lit ? light : mid}" opacity="${lit ? .95 : .8}" d="M${cx} ${y - a}Q${cx + b} ${y - a * .3} ${cx} ${y}Q${cx - b} ${y - a * .3} ${cx} ${y - a}Z"/>`;
+    }
+    return `<g class="tree"><path fill="#2A1A14" d="M${x - w * .07} ${base - h * .16}h${w * .14}L${x + w * .13} ${base + 4}H${x - w * .13}Z"/><path fill="${dark}" d="M${pts([...L, [x, base - h * 1.02], ...R])}Z"/>${tufts}</g>`;
+  }
+  const GREEN = ['#17342C', '#2B5A41', '#8FA653'], DUSK = ['#10201F', '#234036', '#C98A3E'], EMBER = ['#1C120E', '#3A1E14', '#8C3A1D'];
+
+  // The real Fitz Roy skyline, traced from a photo (photo pixels mapped to scene units)
+  const SKYLINE = '-110,565 -70,530 -40,535 0,490 30,485 60,515 100,505 118,480 135,455 150,445 162,458 175,480 188,525 200,560 218,550 235,545 247,490 255,440 260,408 265,380 280,350 300,330 306,292 315,262 328,250 340,238 350,244 358,255 364,300 370,350 382,330 395,315 408,328 420,350 430,335 442,348 452,342 470,355 480,380 492,352 500,335 510,350 520,375 532,372 545,385 558,362 570,330 582,300 590,270 600,240 610,215 628,204 650,190 672,172 690,150 705,140 722,148 740,160 750,178 760,200 772,226 780,245 790,236 800,232 812,240 826,285 840,330 855,364 870,400 886,432 900,465 922,440 945,410 960,436 980,430 1000,434 1020,415 1034,404 1050,380 1075,378 1100,365 1112,366 1125,380 1134,408 1145,430 1170,465 1180,432 1190,412 1208,420 1230,420 1248,412 1270,405 1290,412 1310,430 1345,456 1390,480 1400,515 1430,538 1460,565';
+  const SHADE = ['705,140 722,148 740,160 750,178 760,200 772,226 780,245 790,236 800,232 812,240 826,285 840,330 855,364 870,400 886,432 900,465 905,565 700,565 726,500 745,440 712,390 690,345 712,300 728,258 704,226 688,200 700,168', '340,238 350,244 358,255 364,300 370,350 380,395 385,440 400,565 318,565 336,500 348,450 330,395 322,350 340,318 348,290 334,262', '500,335 510,350 520,375 532,372 545,385 560,440 520,470 505,440 512,410 498,380', '430,335 442,348 452,342 470,355 480,380 484,420 452,410 440,378', '1100,365 1112,366 1125,380 1134,408 1145,430 1170,465 1180,565 1080,565 1098,520 1110,480 1090,452 1082,425 1096,396', '1270,405 1290,412 1310,430 1345,456 1390,480 1400,515 1430,538 1460,565 1262,565 1284,528 1292,490 1272,452', '150,445 162,458 175,480 188,525 200,560 205,565 145,565 160,535 165,505 150,474', '610,215 618,258 632,300 612,342 600,380 614,430 622,470 604,520 590,565 560,565 580,500 588,450 576,414 572,380 590,340 600,300 594,262'];
+  const DEEP = ['760,200 772,226 780,245 790,236 800,232 812,240 826,285 840,330 855,364 870,400 886,432 900,465 905,565 830,565 838,470 806,400 814,330 784,290', '358,255 364,300 370,350 380,395 385,440 400,565 366,565 372,470 356,400 362,330', '1125,380 1134,408 1145,430 1170,465 1180,565 1140,565 1146,500 1126,440', '1310,430 1345,456 1390,480 1400,515 1430,538 1460,565 1350,565 1362,510 1326,470'];
+  const SNOW = ['395,440 430,446 470,468 530,480 590,500 640,512 604,528 560,545 510,530 470,528 440,540 410,525', '600,366 628,370 662,384 700,408 732,436 704,430 676,418 648,408 622,388', '628,430 660,440 690,462 664,458 640,446', '560,470 590,462 612,478 584,486', '690,512 740,522 800,520 850,508 895,503 880,526 850,545 800,540 740,548', '985,555 1020,534 1060,520 1105,528 1150,548 1130,565 985,565', '1330,512 1380,526 1440,552 1450,565 1290,565', '405,360 440,372 465,392 430,390', '250,520 300,500 330,530 290,545', '632,250 646,228 654,238 640,282 634,300', '676,196 690,180 692,206 680,226', '322,330 334,318 338,350 328,380', '780,470 800,462 826,476 804,486', '1180,470 1206,460 1214,490 1196,508', '1040,420 1068,412 1064,440 1044,446'];
+  function massif(id, dx, base, k, c) {
+    const at = q => q.split(' ').map(o => { const [x, y] = o.split(',').map(Number); return [x * k * 1.06 + dx, base - (565 - y) * k * 1.36]; });
+    const shape = (f, q, e = '') => `<path fill="${f}" ${e} d="M${pts(at(q))}Z"/>`;
+    // Broken edges for rock and snow, so the planes don't read as cut paper
+    const jag = (q, amp) => { const p = at(q), out = []; p.forEach(([x, y], i) => { const [u, v] = p[(i + 1) % p.length], len = Math.hypot(u - x, v - y), m = Math.max(1, Math.round(len / (17 * k))); for (let j = 0; j < m; j++) { const e = j ? amp * k : 0; out.push([x + (u - x) * j / m + rnd(-e, e), y + (v - y) * j / m + rnd(-e, e) * .8]); } }); return out; };
+    const rough = (f, q, amp, e = '') => `<path fill="${f}" ${e} d="M${pts(jag(q, amp))}Z"/>`;
+    // Cracks and ledges follow the vertical grain of the granite
+    let cracks = '';
+    for (let i = 0; i < 230; i++) {
+      const x = rnd(-60, 1420) * k * 1.06 + dx, y = base - rnd(20, 560) * k, l = rnd(16, 74) * k, s = rnd(-.22, .22), lit = i % 3 === 0;
+      cracks += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(l * s).toFixed(1)} ${(l * .5).toFixed(1)}l${(-l * s * .7).toFixed(1)} ${(l * .5).toFixed(1)}" stroke="${lit ? c.rim : c.crack}" opacity="${lit ? .5 : .32}" stroke-width="${(rnd(1.4, 4.2) * k).toFixed(1)}"/>`;
+    }
+    return `<defs>${grad(id + 'a', c.lit)}${grad(id + 'b', c.shade)}${grad(id + 's', [[0, '#FFFBEF'], [1, c.snow]])}${grad(id + 'm', [[0, c.haze, 0], [1, c.haze, .95]])}<clipPath id="${id}c"><path d="M${pts(at(SKYLINE))}Z"/></clipPath></defs>
+      ${shape(`url(#${id}a)`, SKYLINE)}<g clip-path="url(#${id}c)">${SHADE.map(q => rough(`url(#${id}b)`, q, 5)).join('')}${DEEP.map(q => rough(c.deep, q, 6, 'opacity=".45"')).join('')}<g fill="none" stroke-linecap="round">${cracks}</g>
+      ${SNOW.map(q => rough(`url(#${id}s)`, q, 9)).join('')}<path fill="none" stroke="${c.rim}" stroke-width="${7 * k}" opacity=".75" d="M${pts(at(SKYLINE))}"/>
+      <rect x="${dx - 200 * k}" y="${base - 210 * k}" width="${1800 * k}" height="${215 * k}" fill="url(#${id}m)"/></g>`;
+  }
+  // Second range, pale with distance: needles behind the main wall
+  const needles = (dx, base, k, f) => `<path fill="${f}" d="M${pts([[0, 0], [60, -90], [96, -70], [130, -210], [150, -330], [166, -340], [182, -220], [214, -150], [240, -240], [256, -250], [280, -130], [340, -90], [380, -170], [400, -160], [450, -60], [560, -110], [610, -70], [700, 0]].map(([x, y]) => [dx + x * k, base + y * k]))}Z"/>`;
+  // Fair-weather cloud: puffs on a flat base, shaded below and lit on top, with torn wisps
+  function cloud(x, y, w, a, b) {
+    const n = 7, puffs = Array.from({ length: n }, (_, i) => { const t = (i + .5) / n; return [x + w * (.08 + t * .84), w * (.05 + .1 * Math.sin(Math.PI * t)) * rnd(.8, 1.3)]; });
+    const blob = (k, dy) => `M${x} ${y}` + puffs.map(([cx, q]) => `M${cx - q * 1.5 * k} ${y + dy}A${q * 1.5 * k} ${q * 1.35 * k} 0 0 1 ${cx + q * 1.5 * k} ${y + dy}Z`).join('');
+    const wisp = (dx, dy, l, h) => `<path fill="${b}" opacity=".7" d="M${x + dx * w} ${y + dy * w}q${l * w * .5} ${-h * w} ${l * w} 0q${-l * w * .5} ${h * w * .7} ${-l * w} 0z"/>`;
+    return `<g><path fill="${b}" d="${blob(1, 0)}"/><path fill="${a}" d="${blob(.8, -w * .022)}"/><path fill="${b}" d="M${x - w * .06} ${y}Q${x + w * .5} ${y - w * .035} ${x + w * 1.08} ${y}Q${x + w * .5} ${y + w * .03} ${x - w * .06} ${y}Z"/>${wisp(-.3, .05, .7, .02)}${wisp(.5, .075, .8, .018)}</g>`;
+  }
+  const tuft = (x, y, s, c) => `<path fill="none" stroke="${c}" stroke-width="${(s * .12).toFixed(1)}" stroke-linecap="round" d="M${x.toFixed(1)} ${y.toFixed(1)}q${-s * .3} ${-s * .5} ${-s * .66} ${-s * .66}m${s * .66} ${s * .66}q${-s * .12} ${-s * .6} ${-s * .24} ${-s}m${s * .24} ${s}q${s * .04} ${-s * .6} ${s * .2} ${-s * 1.02}m${-s * .2} ${s * 1.02}q${s * .26} ${-s * .46} ${s * .6} ${-s * .74}"/>`;
+
+  // ---------- Opening scene (1600 x 900, cropped to the centre on phones) ----------
+  const stage = (cls, body) => `<svg class="plane ${cls}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${body}</svg>`;
+  function house(x, y, k) {
+    const win = (a, b, w, h) => `<rect x="${a - 4}" y="${b - 4}" width="${w + 8}" height="${h + 8}" fill="#FFF6E2"/><rect x="${a}" y="${b}" width="${w}" height="${h}" fill="url(#hw)"/><path d="M${a + w / 2} ${b}v${h}" stroke="#FFF6E2" stroke-width="3"/>`;
+    const boards = (a, b, w, h) => range(Math.floor(h / 9), i => `<path d="M${a} ${b + 9 + i * 9}h${w}" stroke="#14495A" stroke-width="1.6" opacity=".55"/>`);
+    return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="4" rx="330" ry="20" fill="#0B1716" opacity=".3"/>
+      <rect x="-150" y="-196" width="300" height="84" fill="url(#hb)"/>${boards(-150, -196, 300, 84)}${win(-126, -178, 58, 46)}${win(-30, -178, 62, 46)}${win(70, -178, 58, 46)}
+      <path fill="#2A2F3B" d="M-172 -192L-110 -238H110L172 -192Z"/><path fill="#4A5162" d="M-172 -192L-110 -238H0V-192Z"/>
+      <rect x="-250" y="-100" width="500" height="104" fill="url(#hb)"/>${boards(-250, -100, 500, 104)}<path fill="#0E3442" opacity=".35" d="M120 -100H250V4H120Z"/>
+      ${win(-226, -78, 62, 58)}${win(20, -78, 74, 58)}${win(116, -78, 54, 58)}${win(188, -78, 40, 58)}
+      <path fill="#2A2F3B" d="M-280 -96L-180 -136H190L280 -96Z"/><path fill="#4A5162" d="M-280 -96L-180 -136H-20L-40 -96Z"/>
+      <rect x="-128" y="-96" width="104" height="100" fill="#338DA3"/>${boards(-128, -96, 104, 100)}<path fill="#5A3A28" d="M-150 -92L-76 -146L-2 -92L-10 -84L-76 -132L-142 -84Z"/><rect x="-98" y="-66" width="44" height="70" fill="#FFF6E2"/><rect x="-93" y="-61" width="34" height="65" fill="#4A2414"/><path fill="#8C8577" d="M-108 4h64l8 10h-80zM-118 14h84l8 11h-100z"/></g>`;
+  }
+  const avenue = range(6, i => { const n = 5 - i, z = Math.pow(1.52, 5 - n), gap = 146 + 80 * z, h = 88 * z, b = 672 + 19 * z; return poplar(800 - gap, b, h, 19 * z, DUSK, 1) + poplar(800 + gap, b, h * rnd(.92, 1.06), 19 * z, DUSK, -1); });
+  $('#scene').innerHTML =
+    stage('p-sky', `<defs>${grad('k1', [[0, '#1F4F6B'], [.3, '#5C8A93'], [.5, '#EFA873'], [.68, '#FFD890'], [1, '#FFE7B4']])}<radialGradient id="k2"><stop stop-color="#FFF7DC"/><stop offset=".16" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset=".5" stop-color="#FFB45E" stop-opacity=".42"/><stop offset="1" stop-color="#FF9A4A" stop-opacity="0"/></radialGradient></defs><rect x="-400" y="-700" width="2400" height="1700" fill="#1F4F6B"/><rect x="-400" width="2400" height="900" fill="url(#k1)"/><circle cx="1010" cy="500" r="520" fill="url(#k2)"/>${cloud(120, 150, 420, '#FFD9A6', '#C77F6C')}${cloud(1090, 220, 380, '#FFE3B4', '#D98C6A')}${cloud(620, 90, 260, '#BFD0C6', '#6F97A0')}${cloud(-60, 380, 330, '#FFE1AE', '#DE9268')}`) +
+    `<span class="plane name" aria-hidden="true">El <br>Álamo</span>` +
+    stage('p-far', `${needles(150, 660, .9, '#C98E8A')}${needles(1010, 660, .95, '#CE9486')}` + massif('mh', 262, 664, .71, { lit: [[0, '#FFC07A'], [.45, '#E27C48'], [1, '#A9523F']], shade: [[0, '#6B3A5C'], [1, '#3E3357']], deep: '#231E3D', rim: '#FFDFA0', crack: '#5A2433', snow: '#C7B9CF', haze: '#F3B27C' })) +
+    stage('p-hill', `<defs>${grad('g1', [[0, '#6E7F56'], [1, '#2C4A3C']])}${grad('g2', [[0, '#B98A3F'], [.35, '#4C6440'], [1, '#1B3329']])}${grad('hb', [[0, '#3FA0B5'], [1, '#1F6A80']])}${grad('hw', [[0, '#FFE9A6'], [1, '#FFB648']])}${grad('pt', [[0, '#F6D79A'], [1, '#8E6440']])}</defs>
+      <path fill="#8A6A66" opacity=".75" d="M-400 640Q100 560 420 628T1040 610T1500 624T2000 600V1200H-400Z"/><path fill="url(#g1)" d="M-400 676Q60 600 430 652T1080 640T1560 640T2000 630V1200H-400Z"/><path fill="url(#g2)" d="M-400 690Q400 668 800 672T2000 690V1200H-400Z"/>
+      <path fill="url(#pt)" d="M764 684C742 716 700 760 560 900L420 1100H1240L1060 900C930 770 850 716 818 684Z"/><path fill="#5E3E2A" opacity=".45" d="M764 684C742 716 700 760 560 900L420 1100H520L660 900C730 790 760 730 780 684Z"/>${house(812, 688, .5)}`) +
+    stage('p-trees', avenue) +
+    stage('p-grass', `<defs>${grad('g3', [[0, '#12241D', 0], [.5, '#12241D', .9], [1, '#0B1713']])}</defs><rect x="-400" y="770" width="2400" height="430" fill="url(#g3)"/>${range(120, i => tuft(rnd(-60, 1660), rnd(850, 915), rnd(28, 70), i % 4 ? '#0E1D18' : '#6F6A37'))}`);
+
+  // Timber gate, drawn at the real pixel size so the planks never stretch
+  function plank(x1, y1, x2, y2, t, tone) {
+    const len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    const veins = range(4, i => { const y = t * (.2 + i * .2) + rnd(-1, 1); return `<path d="M${rnd(0, len * .2)} ${y}Q${len * rnd(.3, .6)} ${y + rnd(-t * .14, t * .14)} ${len * rnd(.75, 1)} ${y + rnd(-1, 1)}" fill="none" stroke="${i % 2 ? '#2C130A' : '#F0A865'}" stroke-width="${t * .035}" opacity="${i % 2 ? .5 : .3}"/>`; });
+    const knot = len > 90 ? `<ellipse cx="${len * rnd(.25, .75)}" cy="${t * .5}" rx="${t * .2}" ry="${t * .1}" fill="#2C130A" opacity=".55"/>` : '';
+    return `<g transform="translate(${x1} ${y1}) rotate(${ang}) translate(0 ${-t / 2})"><rect y="${t * .22}" x="${t * .1}" width="${len}" height="${t}" fill="#120805" opacity=".42"/><rect width="${len}" height="${t}" rx="${t * .06}" fill="url(#w${tone})"/>${veins}${knot}<rect width="${len}" height="${t * .09}" fill="#FFC98A" opacity=".6"/></g>`;
+  }
+  const bolt = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#1A1413"/><circle cx="${x - r * .28}" cy="${y - r * .3}" r="${r * .34}" fill="#A08B7C"/>`;
+  function gateLeaf(W, H, flip) {
+    const t = Math.max(17, H * .078), a = t / 2 + 2, b = H - t / 2 - 2, m = H * .5, c = W / 2;
+    const iron = y => `<rect x="0" y="${y - t * .22}" width="${W * .24}" height="${t * .44}" rx="${t * .2}" fill="#1A1413"/>${bolt(W * .06, y, t * .13)}${bolt(W * .19, y, t * .13)}`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="${flip ? 'transform:scaleX(-1)' : ''}"><defs>${grad('w0', [[0, '#A65A30'], [.5, '#7E3D20'], [1, '#4C2313']])}${grad('w1', [[0, '#8C4826'], [.5, '#693119'], [1, '#3C1A0E']])}</defs>
+      ${plank(a, a, c, m, t * .8, 1)}${plank(c, a, a, m, t * .8, 1)}${plank(c, a, W - a, m, t * .8, 1)}${plank(W - a, a, c, m, t * .8, 1)}${plank(a, m, c, b, t * .8, 1)}${plank(c, m, a, b, t * .8, 1)}${plank(c, m, W - a, b, t * .8, 1)}${plank(W - a, m, c, b, t * .8, 1)}
+      ${plank(c, 0, c, H, t, 1)}${plank(0, m, W, m, t, 0)}${plank(a, 0, a, H, t, 0)}${plank(W - a, 0, W - a, H, t, 0)}${plank(0, a, W, a, t, 0)}${plank(0, b, W, b, t, 0)}
+      ${iron(a)}${iron(b)}${bolt(c, m, t * .17)}${bolt(W - a, a, t * .14)}${bolt(W - a, m, t * .14)}${bolt(W - a, b, t * .14)}</svg>`;
+  }
+  const post = (w, h) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${grad('po', [[0, '#D08A50'], [.22, '#A65A30'], [.6, '#6A3219'], [1, '#2F150B']], false)}</defs><path fill="url(#po)" d="M0 ${w * .3}Q${w / 2} ${-w * .18} ${w} ${w * .3}V${h}H0Z"/><path fill="#F0B77C" opacity=".8" d="M0 ${w * .3}Q${w / 2} ${-w * .18} ${w} ${w * .3}Q${w / 2} ${w * .56} 0 ${w * .3}Z"/>${range(9, i => `<path d="M${w * rnd(.1, .92)} ${h * rnd(.1, .4)}q${rnd(-4, 4)} ${h * .2} ${rnd(-3, 3)} ${h * rnd(.3, .5)}" fill="none" stroke="#24100A" stroke-width="${w * .025}" opacity=".6"/>`)}</svg>`;
+  function drawGate() {
+    const box = $('.gate__wood'), W = box.offsetWidth, H = box.offsetHeight, side = Math.max(6, innerWidth * (innerWidth < 760 ? .03 : .17)), pw = Math.max(26, H * .115);
+    seed = 21;
+    const leafW = (W - side * 2 - pw * 2) / 2 - 2, lH = H * .86;
+    box.innerHTML = (side > 40 ? ['left', 'right'].map(s => `<div class="rail" style="${s}:0;width:${side + 4}px"><svg viewBox="0 0 ${side} ${H}" width="${side}" height="${H}">${[.24, .5, .76].map(y => plank(-6, H * y, side + 6, H * y, H * .075, 1)).join('')}${plank(side * .28, H * .1, side * .28, H, H * .085, 0)}</svg></div>`).join('') : '') +
+      `<div class="gl gl--l" style="left:${side + pw}px;width:${leafW}px;height:${lH}px">${gateLeaf(leafW, lH)}</div><div class="gl gl--r" style="right:${side + pw}px;width:${leafW}px;height:${lH}px">${gateLeaf(leafW, lH, true)}</div>` +
+      `<div class="post" style="left:${side}px">${post(pw, H * 1.12)}</div><div class="post" style="right:${side}px">${post(pw, H * 1.12)}</div>`;
+  }
+  drawGate();
+
+  // ---------- The trip. 1 unit = 0.1 svh; the scene is 1000 units tall ----------
+  const svg = (w, body) => `<svg width="${w}" viewBox="0 0 ${w} 1000" preserveAspectRatio="none" style="width:${w / 10}svh" aria-hidden="true">${body}</svg>`;
+  function mesa(w, y, amp, fill, edge, from = 0) {
+    let d = `M${from} 1000V${y}`, cliffs = '', x = from;
+    while (x < w) {
+      const a = rnd(190, 460), k = y - rnd(amp * .3, amp), e = y - rnd(0, amp * .2);
+      d += `L${x + 34} ${k + 12}L${x + 48} ${k}H${x + a}L${x + a + 14} ${k + 14}L${x + a + 70} ${e}`;
+      cliffs += `<path fill="${edge}" opacity=".5" d="M${x + a - 40} ${k}H${x + a}L${x + a + 14} ${k + 14}L${x + a + 70} ${e}H${x + a - 6}Z"/>`;
+      for (let i = 0; i < 5; i++) { const q = x + rnd(60, a - 30); cliffs += `<path stroke="${edge}" stroke-width="3" opacity=".45" d="M${q} ${k + 6}l${rnd(-8, 8)} ${(y - k) * rnd(.4, .9)}"/>`; }
+      cliffs += `<path stroke="#FFE6B8" stroke-width="4" opacity=".7" d="M${x + 48} ${k + 2}H${x + a}"/>`;
+      x += a + 70;
+    }
+    return `<path fill="${fill}" d="${d}V1000Z"/>${cliffs}`;
+  }
+  $('#clouds').innerHTML = svg(2600, cloud(330, 150, 420, '#F4FBF3', '#9CCFD0') + cloud(1010, 300, 330, '#F6F3DF', '#A9CFC6') + cloud(1230, 120, 470, '#FFF3D6', '#D9B98E') + cloud(1800, 260, 380, '#FFE9C0', '#E7A56B') + cloud(2140, 130, 330, '#FFE3B0', '#E08E55'));
+  $('#back').innerHTML = svg(3500, `<defs>${grad('b1', [[0, '#A7B9C4'], [1, '#D8DCC9']])}${grad('b2', [[0, '#D9A57A'], [1, '#EFCB98']])}</defs><circle cx="2560" cy="250" r="210" fill="#FFF1C9" opacity=".28"/><circle cx="2560" cy="250" r="165" fill="#FFF1C9" opacity=".35"/><circle cx="2560" cy="250" r="122" fill="#FFF6DC"/>${needles(120, 745, 1.15, 'url(#b1)')}${needles(1060, 745, .8, 'url(#b1)')}` + mesa(3500, 690, 90, 'url(#b2)', '#C58A62', 1500));
+  const farW = 4800;
+  $('#far').innerHTML = svg(farW, massif('mt', 420, 745, 1, { lit: [[0, '#FFB070'], [.5, '#E67E4A'], [1, '#C56A4B']], shade: [[0, '#6A3B5E'], [1, '#4A3E66']], deep: '#2B2246', rim: '#FFE0A6', crack: '#6B2C38', snow: '#BFD3DE', haze: '#C9DCCB' }) +
+    `<defs>${grad('f1', [[0, '#C98A5A'], [1, '#E9BC7E']])}${grad('f2', [[0, '#5F7C83'], [.35, '#8FA79B'], [1, '#C9C59A']])}</defs>` + mesa(farW, 722, 70, 'url(#f1)', '#8E4F35', 2150) +
+    `<path fill="url(#f2)" d="M0 704Q90 640 190 656T420 706T700 670T980 716T1280 668T1600 726T1900 738T2300 800V1000H0Z"/><path fill="none" stroke="#DCE7CE" stroke-width="5" opacity=".5" d="M0 704Q90 640 190 656T420 706T700 670T980 716T1280 668T1600 726T1900 738"/>`);
+  const midW = 6200, hump = (y0, amp, s) => { let d = '', y = y0; for (let x = 0; x <= midW; x += s) { const ny = y0 + rnd(-amp, amp) * .4; d += `Q${x + s / 2} ${y - amp * rnd(.5, 1.3)} ${x + s} ${ny}`; y = ny; } return d; };
+  seed = 90;
+  const h1 = hump(752, 52, 420), h2 = hump(788, 34, 290);
+  const forest = (from, n, step, pal) => range(n, i => poplar(from + i * step + rnd(-12, 12), 806 - (i % 3) * 8, rnd(160, 262), rnd(26, 38), pal, 1));
+  const shrubs = range(130, i => { const x = rnd(0, midW), dry = x > 2300 && x < 4300, y = rnd(806, 850), w = rnd(16, 42); return `<ellipse cx="${x}" cy="${y + 3}" rx="${w * 1.1}" ry="${w * .22}" fill="#1C2A1E" opacity=".3"/><path fill="${dry ? '#A5682A' : '#2F5A3B'}" d="M${x - w} ${y}q${w * .2} ${-w * .8} ${w} ${-w * .85}t${w} ${w * .85}z"/><path fill="${dry ? '#E8B45A' : '#7C9C56'}" opacity=".85" d="M${x - w * .1} ${y - w * .84}q${w * .7} ${w * .02} ${w * .95} ${w * .6}q${-w * .5} ${-w * .3} ${-w * .95} ${-w * .6}z"/>`; });
+  $('#mid').innerHTML = svg(midW, `<defs>${grad('m1', [[.18, '#6E9670'], [.4, '#E2B45C'], [.68, '#E2B45C'], [.86, '#A3A85C']], false)}${grad('m2', [[.18, '#4A7A50'], [.4, '#D4973A'], [.68, '#D4973A'], [.84, '#76873F']], false)}${grad('m3', [[0, '#FFFFFF', .22], [.3, '#FFFFFF', 0], [1, '#1B2A1C', .5]])}</defs>
+    <path fill="url(#m1)" d="M0 1000V752${h1}V1000Z"/><path fill="url(#m3)" d="M0 1000V752${h1}V1000Z"/>${forest(1180, 13, 44, GREEN)}${forest(3960, 11, 48, GREEN)}<path fill="url(#m2)" d="M0 1000V788${h2}V1000Z"/><path fill="url(#m3)" d="M0 1000V788${h2}V1000Z"/>${shrubs}`);
+
+  // Road, ground, guanacos, and the red bridge over the Santa Cruz river
+  const roadW = 7700, bA = 4180, bB = 5200, dryAt = x => x > 2500 && x < bA;
+  const guanaco = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})"><ellipse cx="36" cy="1" rx="58" ry="7" fill="#3A1E0C" opacity=".35"/><path fill="#5E2A15" d="M8 -46L16 -20L13 0H20L24 -22L26 -44ZM58 -44L62 -22L60 0H67L68 -24L70 -46Z"/><path fill="url(#gu)" d="M0 -62C10 -74 46 -74 62 -70C70 -84 72 -104 74 -120L68 -132L77 -128L80 -134L84 -127C94 -126 102 -122 104 -116C98 -111 92 -112 88 -110C88 -90 86 -66 76 -48C74 -42 72 -40 70 -38L72 0H65L60 -36L56 0H50L49 -40C36 -36 26 -37 18 -40L14 -22L17 0H10L7 -24L4 0H-3L-1 -30C-6 -44 -6 -54 0 -62Z"/><path fill="#FBE9C6" d="M8 -44C24 -36 44 -36 62 -44L60 -38C44 -33 24 -34 12 -39ZM79 -108C82 -92 80 -74 72 -58C80 -70 86 -90 87 -108Z"/><path fill="none" stroke="#FFD08A" stroke-width="3" stroke-linecap="round" d="M2 -63C12 -73 44 -73 60 -69M74 -112L72 -98"/><circle cx="90" cy="-119" r="2" fill="#1C120E"/></g>`;
+  let ground = '', dash = '', truss = '', back = '', gravel = '';
+  for (let i = 0; i < 230; i++) { const x = rnd(0, roadW), y = rnd(925, 1000); if (x > bA - 110 && x < bB + 110) continue; ground += tuft(x, y, rnd(22, 58), dryAt(x) ? (i % 3 ? '#8A4A1C' : '#F6CF7C') : (i % 3 ? '#1F3F2C' : '#93AB59')); }
+  for (let i = 0; i < 110; i++) { const x = rnd(0, roadW); if (x > bA - 60 && x < bB + 60) continue; ground += tuft(x, rnd(794, 822), rnd(16, 34), dryAt(x) ? '#A85F1F' : '#2F5A3B'); }
+  for (let i = 0; i < 420; i++) { const x = rnd(0, roadW); if (x > bA && x < bB) continue; gravel += `<ellipse cx="${x.toFixed(0)}" cy="${(i % 2 ? rnd(822, 832) : rnd(898, 916)).toFixed(0)}" rx="${rnd(2, 7).toFixed(1)}" ry="${rnd(1.2, 3).toFixed(1)}" fill="${i % 3 ? '#8B7565' : '#E7D3AE'}"/>`; }
+  for (let x = 20; x < roadW; x += 120) dash += `M${x} 864h58`;
+  for (let x = bA; x < bB; x += 85) { truss += `M${x} 908L${x + 42.5} 976L${x + 85} 908M${x + 42.5} 976V908`; back += `M${x + 24} 908L${x + 66} 962L${x + 109} 908`; }
+  $('#road').innerHTML += svg(roadW, `<defs>${grad('gr', [[.27, '#4F8056'], [.38, '#EBB04A'], [.55, '#EBB04A'], [.7, '#83964A']], false)}${grad('gd', [[0, '#FFFFFF', .18], [.18, '#FFFFFF', 0], [1, '#14110A', .55]])}${grad('wa', [[0, '#8FD0CF'], [.25, '#3C93A6'], [1, '#17546A']])}${grad('as', [[0, '#5A4742'], [.12, '#443330'], [1, '#2A1D1B']])}${grad('rd', [[0, '#F0483A'], [1, '#A81912']])}${grad('gu', [[0, '#C9743A'], [.55, '#9A4A22'], [1, '#6E3018']])}</defs>
+    <path fill="url(#gr)" d="M0 795H${bA - 40}L${bA + 70} 1000H0ZM${bB + 40} 795H${roadW}V1000H${bB - 70}Z"/><path fill="url(#gd)" d="M0 795H${bA - 40}L${bA + 70} 1000H0ZM${bB + 40} 795H${roadW}V1000H${bB - 70}Z"/>
+    <path fill="url(#wa)" d="M${bA - 34} 806H${bB + 34}L${bB - 70} 1000H${bA + 70}Z"/><path fill="#2B1C12" opacity=".45" d="M${bA - 40} 795L${bA + 70} 1000H${bA + 104}L${bA - 6} 800ZM${bB + 40} 795L${bB - 70} 1000H${bB - 100}L${bB + 8} 800Z"/>
+    <path fill="none" stroke="#D9F3EA" stroke-width="4" stroke-linecap="round" opacity=".8" d="M${bA + 90} 816h160M${bA + 300} 823h60M${bA + 420} 814h120M${bA + 760} 818h170M${bA + 640} 825h70M${bA + 210} 990h140M${bA + 600} 994h200M${bA + 420} 984h90"/>
+    ${guanaco(3130, 816, 1.3, 1)}${guanaco(3330, 806, .98, -1)}${guanaco(3480, 820, 1.42, 1)}${guanaco(3900, 806, .95, 1)}
+    <path fill="#8E8168" d="M${bA + 326} 900h24v100h-24zM${bA + 706} 900h24v100h-24z"/><path fill="#D8CBAE" d="M${bA + 296} 900h34v100h-34zM${bA + 676} 900h34v100h-34z"/>
+    <path fill="none" stroke="#7E1510" stroke-width="10" d="${back}"/>
+    ${gravel}<path fill="#1A100E" opacity=".35" d="M0 892H${roadW}V908H0Z"/><path fill="url(#as)" d="M0 830H${roadW}V897H0Z"/><path stroke="#F5E7C9" stroke-width="3" opacity=".75" d="M0 837H${roadW}M0 890H${roadW}"/><path stroke="#F2B544" stroke-width="5" d="${dash}"/>
+    <path fill="none" stroke="#5E0F0B" stroke-width="15" opacity=".5" transform="translate(5 6)" d="${truss}"/><path fill="none" stroke="#E0332A" stroke-width="13" stroke-linejoin="round" d="${truss}"/><path fill="none" stroke="#FF8B73" stroke-width="3" transform="translate(-3 -1)" d="${truss}"/>
+    <path fill="url(#rd)" d="M${bA - 40} 890H${bB + 40}V911H${bA - 40}ZM${bA - 10} 969H${bB + 10}V985H${bA - 10}Z"/><path stroke="#FF9D86" stroke-width="3" d="M${bA - 40} 892H${bB + 40}M${bA - 10} 971H${bB + 10}"/>
+    <path fill="none" stroke="#D7261E" stroke-width="7" d="M${bA - 30} 806H${bB + 30}${range(19, i => `M${bA - 20 + i * 58} 806V832`)}"/><path stroke="#FF9D86" stroke-width="2" d="M${bA - 30} 804H${bB + 30}"/>
+    ${ground}`);
+  // The drawing goes behind the boards
+  $('#road').prepend($('#road').lastElementChild);
+  $('#road').style.width = roadW / 10 + 'svh';
+  // Closest plane: dark grass and fence posts that rush past
+  const foreW = 9900;
+  $('#fore').innerHTML = `<svg viewBox="0 0 ${foreW} 150" preserveAspectRatio="none" style="width:${foreW / 10}svh" aria-hidden="true">${range(260, i => { const x = rnd(0, foreW), h = rnd(38, 92), l = rnd(-26, 26); return `<path fill="${i % 5 ? '#1B120A' : '#5C3A1C'}" d="M${x - 4} 150Q${x + l * .2} ${150 - h * .6} ${x + l} ${150 - h}Q${x + l * .4 + 5} ${150 - h * .5} ${x + 5} 150ZM${x + 6} 150Q${x + 10} ${150 - h * .4} ${x + 14 - l * .7} ${150 - h * .74}Q${x + 17} ${150 - h * .35} ${x + 14} 150Z"/>`; })}${range(9, i => { const x = 700 + i * 1120; return x > 5400 && x < 7000 ? '' : `<path fill="#1D120B" d="M${x} 30q14 -9 28 0V150h-28zM${x + 250} 40q14 -9 28 0V150h-28z"/><path fill="none" stroke="#1D120B" stroke-width="13" d="M${x - 130} 70L${x + 420} 78M${x - 130} 112L${x + 420} 116"/><path fill="none" stroke="#B9763C" stroke-width="2.5" opacity=".7" d="M${x - 130} 64L${x + 420} 72M${x - 130} 106L${x + 420} 110M${x + 2} 31V150M${x + 252} 41V150"/>`; })}</svg>`;
+  $('#grove').innerHTML = range(22, i => poplar(10 + i * 75 + rnd(-14, 14), 330, rnd(120, 210), rnd(26, 36), ['#7A2415', '#8F2E1A', '#B8482A'], 1)) + range(17, i => poplar(40 + i * 98 + rnd(-18, 18), 345, rnd(220, 335), rnd(38, 54), EMBER, 1));
+
+  // Scroll
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trip = $('#trip'), road = $('#road'), layers = [...document.querySelectorAll('.layer')], pins = [...document.querySelectorAll('[data-pin]')], views = [...document.querySelectorAll('[data-view]')], bar = $('#bar');
+  let travel = 0;
+  let lastW = innerWidth;
+  function size() { if (innerWidth !== lastW) { lastW = innerWidth; drawGate(); } travel = road.offsetWidth - innerWidth; if (!still) trip.style.height = travel * .95 + innerHeight + 'px'; ask(); }
+  function frame() {
+    ticking = false;
+    const vh = innerHeight;
+    for (const el of pins) { const r = el.getBoundingClientRect(); el.style.setProperty('--p', (still && el === trip ? 0 : clamp(-r.top / Math.max(1, r.height - vh))).toFixed(5)); }
+    if (!still) {
+      const p = +trip.style.getPropertyValue('--p');
+      road.style.transform = `translate3d(${-p * travel}px,0,0)`;
+      for (const l of layers) l.style.transform = `translate3d(${-p * travel * l.dataset.f}px,0,0)`;
+      trip.style.setProperty('--turn', (p * travel / vh * 1150).toFixed(1));
+      for (const el of views) { const r = el.getBoundingClientRect(); el.style.setProperty('--v', clamp((vh - r.top) / (vh + r.height)).toFixed(4)); }
+    }
+    bar.classList.toggle('show', scrollY > vh * 2.25);
+  }
+  let ticking = false;
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', size); addEventListener('load', size); size();
+
+  const go = y => scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
+  $('.gate__cta a').addEventListener('click', e => { e.preventDefault(); go($('.gate').offsetTop + innerHeight * 2.12); });
+  // Header links travel along the road instead of jumping to a section
+  const towns = document.querySelectorAll('.town');
+  for (const [hash, el] of [['#el-chalten', towns[0]], ['#piedra-buena', towns[2]]])
+    $(`a[href="${hash}"]`).addEventListener('click', e => {
+      e.preventDefault();
+      if (still) { go(trip.offsetTop); $('.trip .pin').scrollLeft = el.offsetLeft - 20; return; }
+      go(trip.offsetTop + clamp((el.offsetLeft - innerWidth * .04) / travel) * travel * .95 + 2);
+    });
+
+  // Booking
+  const place = $('#f-place'), fin = $('#f-in'), fout = $('#f-out');
+  document.querySelectorAll('[data-place]').forEach(a => a.addEventListener('click', () => { place.value = a.dataset.place; }));
   const today = new Date().toISOString().slice(0, 10);
-  fin.min = today; fout.min = today;
+  fin.min = fout.min = today;
   fin.addEventListener('change', () => { fout.min = fin.value || today; if (fout.value && fout.value <= fin.value) fout.value = ''; });
-
-  // Build the WhatsApp message
   const fmt = v => v ? v.split('-').reverse().join('/') : 'a definir';
-  document.getElementById('consult-form').addEventListener('submit', e => {
+  $('#consult-form').addEventListener('submit', e => {
     e.preventDefault();
-    const f = e.target;
-    const name = f.guest.value.trim();
-    const msg = [
-      `Hola${name ? ', soy ' + name : ''}. Quiero consultar disponibilidad en ${f.place.value}.`,
-      `Llegada: ${fmt(f.in.value)}`,
-      `Salida: ${fmt(f.out.value)}`,
-      `Personas: ${f.people.value || 'a definir'}`
-    ].join('\n');
+    const f = e.target, name = f.guest.value.trim();
+    const msg = [`Hola${name ? ', soy ' + name : ''}. Quiero consultar disponibilidad en ${f.place.value}.`, `Llegada: ${fmt(f.arrive.value)}`, `Salida: ${fmt(f.leave.value)}`, `Personas: ${f.people.value || 'a definir'}`].join('\n');
     window.open('https://wa.me/5492966722521?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 </script>
